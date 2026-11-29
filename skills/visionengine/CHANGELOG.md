@@ -2,6 +2,19 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.1.0 — 2026-11-29
+
+新增 `resources` 命令组（公共资源库：字体 / 图片 / 视频 / 3D）：
+
+- `resources search` 检索公开素材（kind / query / tags / category）；
+- `resources get` 查看详情与全部文件变体；
+- `resources download` 下载到工作区 `public/{fonts,images,videos,models}`；
+- `resources font-css` 输出 `@font-face` CSS（`--raw` 直接打印）。
+
+底层新增 MCP 包 `@visionengine/resources`：目录走 ve-backend `/api/v1/resources`
+（用户 `VEC_AI_API_KEY`，**不扣积分**），文件从公开桶 / CDN 直链下载。
+生成 Remotion 工程时优先用它取字体，替代 `@remotion/google-fonts`（避免渲染时拉外网）。
+
 ## 2.0.0 — 2026-11-13
 
 破坏性变更：
