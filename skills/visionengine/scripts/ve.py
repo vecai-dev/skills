@@ -79,6 +79,22 @@ def _add_wait(parser, default_off=True):
     )
 
 
+def _csv_list(value):
+    """逗号分隔字符串 → 去空白的列表（tags / subsets）。"""
+    return [part.strip() for part in str(value).split(",") if part.strip()]
+
+
+def _csv_int_list(value):
+    """逗号分隔整数列表（字体字重）。"""
+    items = []
+    for part in _csv_list(value):
+        try:
+            items.append(int(part))
+        except ValueError:
+            raise argparse.ArgumentTypeError(f"需要逗号分隔的整数：{value}") from None
+    return items
+
+
 def _leaf(subparsers, name, *, help_text=None, parents=None):
     return subparsers.add_parser(
         name,
@@ -426,6 +442,36 @@ def build_parser():
     p.add_argument("--wait-timeout", dest="wait_timeout", type=float, default=900)
     p.add_argument("--interval", type=float, default=5)
     _add_output(p)
+
+    # ---- resources ----------------------------------------------
+    resources = groups.add_parser(
+        "resources", parents=[common], help="公共资源库：字体 / 图片 / 视频 / 3D 模型"
+    )
+    resources_sub = resources.add_subparsers(
+        dest="action", required=True, metavar="<命令>"
+    )
+
+    p = _leaf(resources_sub, "search", help_text="检索公开素材")
+    p.add_argument("--kind", choices=["font", "image", "video", "model3d"])
+    p.add_argument("--query", help="关键词（中英文均可）")
+    p.add_argument("--tags", type=_csv_list, help="标签，逗号分隔，命中任一")
+    p.add_argument("--category", help="精确分类")
+    p.add_argument("--limit", type=int, default=20)
+
+    p = _leaf(resources_sub, "get", help_text="资源详情（含全部文件与授权）")
+    p.add_argument("--id-or-slug", dest="id_or_slug", required=True)
+
+    p = _leaf(resources_sub, "download", help_text="下载到工作区（默认 public/…）")
+    p.add_argument("--id-or-slug", dest="id_or_slug", required=True)
+    p.add_argument("--file", help="角色 / 格式 / 文件 id（缺省取主文件）")
+    p.add_argument("--target-dir", dest="target_dir", help="WORKDIR 下的目录")
+    p.add_argument("--file-name", dest="file_name", help="覆盖文件名")
+
+    p = _leaf(resources_sub, "font-css", help_text="输出 @font-face CSS")
+    p.add_argument("--slug", required=True, help="字体族 slug，如 noto-sans-sc")
+    p.add_argument("--weights", type=_csv_int_list, help="字重，逗号分隔，如 400,700")
+    p.add_argument("--subsets", type=_csv_list, help="子集，逗号分隔，如 latin")
+    p.add_argument("--raw", action="store_true", help="直接打印 CSS 文本（便于重定向）")
 
     return parser
 

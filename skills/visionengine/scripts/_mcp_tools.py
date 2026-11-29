@@ -55,6 +55,9 @@ SPECS = {
         "ve-remotion-file-bridge",
         "Remotion 工作区文件",
     ),
+    "resources": ServerSpec(
+        "resources", "@visionengine/resources", "ve-resources", "公共资源（字体/图片/视频/3D）"
+    ),
 }
 
 TIMEOUTS = {
@@ -75,6 +78,8 @@ TIMEOUTS = {
     "bridge-upload": 1800.0,
     "bridge-install": 900.0,
     "bridge-download": 600.0,
+    "resources": 60.0,
+    "resources-download": 600.0,
 }
 
 

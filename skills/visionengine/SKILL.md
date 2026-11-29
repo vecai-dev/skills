@@ -1,6 +1,6 @@
 ---
 name: visionengine
-description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、给视频配音、克隆音色、做数字人、生成字幕或转写、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
+description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、给视频配音、克隆音色、做数字人、生成字幕或转写、找字体或图库素材、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
 license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或云端预装的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
@@ -76,6 +76,7 @@ python <skill>/scripts/ve.py render context
 | `video` | `img2video\|text2video\|style-transfer\|recognize` × `submit\|query` | 视频生成与理解 | ⁴ |
 | `dh` | `clone\|voice\|lipsync` × `submit\|query` | 音色克隆 / 克隆音色合成 / 对口型 | ⁵ |
 | `files` | `workspaces` `quota` `create` `get` `rename` `install` `upload-project` `list` `read` `upload` `save` `download` `delete` | Remotion 工作区文件（VECONLINE/本地） | ⁶ |
+| `resources` | `search` `get` `download` `font-css` | 公共资源库：字体 / 图片 / 视频 / 3D 模型 | ⁸ |
 | `render` | `context` `detect` `submit` `query` `wait` `list` `cancel` `retry` `download` `run` | Remotion 云端渲染 | ⁶ |
 
 每个命令都支持 `--help`。通用开关：`--timeout`（单次 MCP 调用超时）、`--out`（产物目录）。
@@ -178,6 +179,25 @@ python <skill>/scripts/ve.py render wait --task-id <id>
 python <skill>/scripts/ve.py render download --task-id <id> --out ./ve-output
 ```
 
+### 7. 公共资源（字体 / 图片 / 视频 / 3D）
+
+**优先用平台资源库，不要用 `@remotion/google-fonts` 或外网图库**：渲染集群访问外网慢、
+经常 404；资源库在平台 CDN 上，可以落到 `public/` 后离线渲染。
+
+```bash
+python <skill>/scripts/ve.py resources search --kind font --query "黑体"
+python <skill>/scripts/ve.py resources download --id-or-slug noto-sans-sc --file font-700-normal-latin
+python <skill>/scripts/ve.py resources font-css --slug noto-sans-sc --weights 400,700
+python <skill>/scripts/ve.py resources font-css --slug noto-sans-sc --raw > public/fonts/noto.css
+
+python <skill>/scripts/ve.py resources search --kind image --tags 城市,夜景
+python <skill>/scripts/ve.py resources download --id-or-slug city-night-001   # → public/images/
+```
+
+默认落点：字体 `public/fonts/`、图片 `public/images/`、视频 `public/videos/`、
+3D `public/models/`；下载后用 `staticFile('<相对 public 的路径>')` 引用。
+所有资源都有授权字段（`license` / `attribution`），交付时按需在片尾或说明里署名。
+
 ## 通用约定
 
 - **异步任务**：`submit` 返回 `task_id`；`query --wait` 或 `wait` 轮询到 `done/failed/canceled`。
@@ -201,6 +221,7 @@ python <skill>/scripts/ve.py render download --task-id <id> --out ./ve-output
 5. [数字人能力参数](references/digital-human.md)
 6. [工作区文件与 Remotion 渲染](references/files-render.md)
 7. [CLI→MCP 全量映射](references/mcp-commands.md)
+8. [公共资源库参数](references/resources.md)
 
 ```non-md
 - [CLI 入口](scripts/ve.py)
@@ -210,6 +231,7 @@ python <skill>/scripts/ve.py render download --task-id <id> --out ./ve-output
 - [命令实现](scripts/_ve_commands.py)
 - [files 命令](scripts/_ve_cmd_files.py)
 - [render 命令](scripts/_ve_cmd_render.py)
+- [resources 命令](scripts/_ve_cmd_resources.py)
 - [离线音色目录](assets/voices.json)
 ```
 

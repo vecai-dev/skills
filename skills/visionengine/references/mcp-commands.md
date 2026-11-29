@@ -17,6 +17,7 @@
 | `text2video` | `@visionengine/text2video` | `ve-text2video` | `submit` `query` |
 | `video-recognize` | `@visionengine/video-recognize` | `ve-video-recognize` | `submit` `query` |
 | `digital-human` | `@visionengine/digital-human` | `ve-digital-human` | `clone_submit` `clone_query` `voice_submit` `voice_query` `lipsync_submit` `lipsync_query` |
+| `resources` | `@visionengine/resources` | `ve-resources` | `search_resources` `get_resource` `download_resource` `font_css` |
 | `render` | `@visionengine/render` | `ve-render` | `get_context` `detect` `submit` `query` `wait` `list` `cancel` `retry` |
 | `remotion-file-bridge` | `@visionengine/remotion-file-bridge` | `ve-remotion-file-bridge` | `list_workspaces` `get_workspace_quota` `create_workspace` `get_workspace` `rename_workspace` `upload_to_workspace` `install_workspace` `download_from_workspace` `list_files` `read_file` `download_file` `save_file` `delete_file` |
 
@@ -69,6 +70,10 @@
 | `render submit` | render | `submit` | `compositionId` + 渲染参数 + 上下文参数 |
 | `render query/wait` | render | `query` / `wait` | `taskId`、`timeoutSeconds`/`intervalSeconds` |
 | `render list/cancel/retry` | render | `list` / `cancel` / `retry` | `limit`/`system`/`workspaceId`、`taskId` |
+| `resources search` | resources | `search_resources` | `kind` `query` `tags` `category` `limit` |
+| `resources get` | resources | `get_resource` | `idOrSlug` |
+| `resources download` | resources | `download_resource` | `idOrSlug` `file` `targetDir` `fileName` |
+| `resources font-css` | resources | `font_css` | `slug` `weights` `subsets` |
 
 ## 子进程环境契约
 
@@ -95,6 +100,6 @@ CLI 为每个 MCP 子进程构造完整 env（继承 `os.environ` 后覆盖）�
 ## 版本与发布
 
 - 技能包 2.0.0 依赖 `@visionengine/*@latest`。
-- 12 个包均已发布到 npm，运行时统一从 `@latest` 拉取。
+- 各包均已发布到 npm，运行时统一从 `@latest` 拉取。
 - 媒体 MCP 的 `/save` 上传已补 `workspace_id` 并优先使用后端返回的 `root_path` 拼 `/shared`。
 - 所有 MCP 仅读取 `VEC_AI_API_KEY`，不再兼容旧 `API_KEY`。

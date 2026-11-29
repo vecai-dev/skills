@@ -29,6 +29,7 @@ from _mcp_tools import (
 )
 from _ve_cmd_files import cmd_files
 from _ve_cmd_render import cmd_render
+from _ve_cmd_resources import cmd_resources
 from _ve_context import (
     prepare_media_input,
     require_api_key,
@@ -953,4 +954,5 @@ COMMANDS = {
     "dh": cmd_dh,
     "files": cmd_files,
     "render": cmd_render,
+    "resources": cmd_resources,
 }
