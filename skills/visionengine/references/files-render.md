@@ -117,7 +117,7 @@ python <skill>/scripts/ve.py render run --composition-id MyVideo \
 | 命令 | MCP 工具 | 说明 |
 |---|---|---|
 | `files workspaces` | `list_workspaces` | 工作区列表 + 配额 |
-| `files quota` | `get_workspace_quota` | 免费 2 个、已购槽位、额外槽位价格 |
+| `files quota` | `get_workspace_quota` | 默认 5 个、已购槽位、额外槽位价格 |
 | `files create --name <名称> [--local-dir .]` | `create_workspace` | 创建工作区；`--local-dir` 写 `.ve-workspace.json` |
 | `files get` / `rename` / `install` | `get_workspace` / `rename_workspace` / `install_workspace` | 工作区状态/改名/安装依赖 |
 | `files upload-project --local-dir .` | `upload_to_workspace` | 整目录上传（排除 node_modules/.git/out 等）+ pnpm install |
@@ -143,7 +143,7 @@ workspaceId 解析顺序：`--workspace-id` → `VE_WORKSPACE_ID` → 向上 8 �
 | `INVALID_ROUND_TIMESTAMP` | 从用户消息末尾取 10 位秒；不要传毫秒 |
 | `IMAGE_SEQUENCE_UNSUPPORTED` | VECSKILL 改用 video/still/audio |
 | `INSUFFICIENT_CREDITS` | 渲染积分不足；提示用户充值 |
-| `WORKSPACE_QUOTA_EXCEEDED` | 免费 2 个工作区已满；提示用户购买或清空（清空前征得同意） |
+| `WORKSPACE_QUOTA_EXCEEDED` | 工作区配额已满（默认 5 个）；提示用户在 `https://veconline.visionengine-tech.com/` 云项目管理页面购买扩容，或清空工作区（清空前征得同意） |
 | `NO_RENDERABLE_PROJECT` | 工作区没有 package.json + 入口文件；先上传工程 |
 | `Entry point not found` | `.tsx/.ts` 上传到了错误目录；用 `--target-path src` |
 | 下载拿不到产物 | 任务未 `done`，或 `outputPath` 为空；先 `render wait` / `query` |

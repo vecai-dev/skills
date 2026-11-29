@@ -133,8 +133,8 @@ python <skill>/scripts/ve.py files upload ./bgm.mp3 --target-path public/audio
 python <skill>/scripts/ve.py files download --path out/demo.mp4 --out ./ve-output
 ```
 
-工作区免费 2 个（含主工作区），超额需在 `https://www.visionengine-tech.com/projects` 购买。
-没有可用工作区时先提示用户解锁或清空；**清空前必须征得用户同意**。VECSKILL 不使用文件桥，
+工作区默认 5 个（含主工作区），超额需在 `https://veconline.visionengine-tech.com/` 云项目管理页面购买扩容。
+没有可用工作区时先提示用户购买扩容或清空；**清空前必须征得用户同意**。VECSKILL 不使用文件桥，
 `files` 命令会直接拒绝。
 
 ### 5. 云端渲染（VECONLINE / VECSKILL）
@@ -188,7 +188,7 @@ python <skill>/scripts/ve.py render download --task-id <id> --out ./ve-output
 - **密钥**：只有 `VEC_AI_API_KEY`；不要打印、不要写文件、不要放进最终回复。
 - **路径**：不要把绝对 NAS 路径、`/vec/sys-*`、工作区内部路径写进最终回复；CLI 已做错误脱敏。
 - **VECSKILL 目录**：交付物放 `artifact/{id}/`；中间文件/日志放 `workspace/{id}/`，不要写 `/tmp`。
-- **VECONLINE 工作区**：默认 2 个；超额先提示用户购买或清空，清空必须征得同意。
+- **VECONLINE 工作区**：默认 5 个；超额先提示用户在 `https://veconline.visionengine-tech.com/` 云项目管理页面购买扩容或清空工作区，清空必须征得同意。
 - **MCP 启动**：优先 PATH 上的 `ve-*`（云端预装），本地回退 `npx -y @visionengine/<pkg>@latest`；
   首次运行可能下载包，属正常。
 

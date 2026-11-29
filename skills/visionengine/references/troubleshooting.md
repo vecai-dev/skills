@@ -73,7 +73,7 @@ python <skill>/scripts/ve.py env --probe
 | `UNSUPPORTED_IN_SKILLS` | VECSKILL 不使用 file bridge；直接用本地文件系统 |
 | `IMAGE_SEQUENCE_UNSUPPORTED` | VECSKILL 改用 video/still/audio |
 | `INSUFFICIENT_CREDITS` | 积分不足；提示用户充值 |
-| `WORKSPACE_QUOTA_EXCEEDED` | 免费 2 个工作区已满；提示购买或清空（清空前征得同意） |
+| `WORKSPACE_QUOTA_EXCEEDED` | 工作区配额已满（默认 5 个）；提示用户在 `https://veconline.visionengine-tech.com/` 云项目管理页面购买扩容，或清空工作区（清空前征得同意） |
 | `NO_RENDERABLE_PROJECT` | 工作区没有 package.json + 入口文件；先上传工程 |
 | `OUTPUT_NOT_FOUND` | 任务未 `done` 或 `outputPath` 为空；先 `render wait` |
 | `MCP_NETWORK_ERROR` | 网络/后端不可达；稍后重试或看 `VE_DEBUG=1` |
