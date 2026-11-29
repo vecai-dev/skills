@@ -27,14 +27,14 @@ cp -r skills/visionengine <项目根>/.claude/skills/visionengine   # 项目级
 所有技能共用一个密钥（服务地址有内置默认值，无需配置）：
 
 ```bash
-export VISION_ENGINE_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密钥>
+export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密钥>
 ```
 
 ## 可用技能
 
 ### /visionengine
 
-零依赖 Python CLI（仅标准库），覆盖图片生成/编辑/识别/反推、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/风格重绘/视频理解、数字人对口型、Remotion 工作区文件管理与远端渲染、LLM 文案生成。
+零依赖 Python CLI（仅标准库），覆盖图片生成/编辑/识别/反推、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片/视频/3D 模型）、Remotion 工作区文件管理与远端渲染、LLM 文案生成。
 
 示例提示词：
 
@@ -42,6 +42,7 @@ export VISION_ENGINE_API_KEY=<在 https://www.visionengine-tech.com/keys 获取�
 - 用这段说话视频克隆我的音色，再用这个音色念一段欢迎语
 - 把 ./bgm.mp3 上传到我的 Remotion 工作区，然后渲染 MyVideo 成片
 - 给这段视频生成中文字幕，并输出 .srt 文件
+- 在资源库里找一个粗黑体字体，用到我的 Remotion 工程里
 
 详见 [skills/visionengine/SKILL.md](skills/visionengine/SKILL.md)。
 

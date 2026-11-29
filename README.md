@@ -28,14 +28,14 @@ Developer Mode or administrator rights).
 All skills share a single API key. Service endpoints have built-in defaults, so no extra configuration is needed:
 
 ```bash
-export VISION_ENGINE_API_KEY=<get yours at https://www.visionengine-tech.com/keys>
+export VEC_AI_API_KEY=<get yours at https://www.visionengine-tech.com/keys>
 ```
 
 ## Available skills
 
 ### /visionengine
 
-A zero-dependency Python CLI (standard library only) covering image generation / editing / recognition / prompt reverse, text-to-speech and voice cloning, subtitle generation and forced alignment, image-to-video / text-to-video / style transfer / video understanding, digital-human lip sync, Remotion workspace file management and remote rendering, and LLM copywriting.
+A zero-dependency Python CLI (standard library only) covering image generation / editing / recognition / prompt reverse, text-to-speech and voice cloning, subtitle generation and forced alignment, image-to-video / text-to-video / style transfer / video understanding, digital-human lip sync, the public asset library (fonts / stock images / stock videos / 3D models), Remotion workspace file management and remote rendering, and LLM copywriting.
 
 Example prompts:
 
@@ -43,6 +43,7 @@ Example prompts:
 - Clone my voice from this talking-head video, then read a welcome message with it
 - Upload ./bgm.mp3 to my Remotion workspace, then render the MyVideo composition
 - Generate Chinese subtitles for this video and export a .srt file
+- Find a bold Chinese font in the asset library and use it in my Remotion project
 
 See [skills/visionengine/SKILL.md](skills/visionengine/SKILL.md) for details.
 
