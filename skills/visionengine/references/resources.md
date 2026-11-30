@@ -4,7 +4,7 @@
 与开源 Remotion 模板（`template`，MIT/Apache 许可证的 GitHub 仓库 ZIP）。
 所有资源都在平台 CDN 上，有明确的授权字段（`license` / `licenseUrl` / `attribution` / `sourceUrl`）。
 
-当前库存（2026-11-30）：字体 162、图片 196、视频 67、3D 22、音效 99、背景音乐 46、模板 2；
+当前库存（2026-11-30）：字体 162、图片 499、视频 155、3D 22、音效 99、背景音乐 46、模板 21；
 音效/BGM 来自 Mixkit（Mixkit License，免费商用、无需署名），模板为 MIT/Apache 开源 Remotion 仓库。
 
 **为什么要用它**：生成的 Remotion 工程如果走 `@remotion/google-fonts` 或外网图库，

@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或云端预装的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "2.3.0"
+  version: "2.4.0"
   homepage: "https://www.visionengine-tech.com"
 ---
 
