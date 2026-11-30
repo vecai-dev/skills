@@ -14,7 +14,8 @@
 - `references/resources.md` 补充音频使用示例与 Remotion `<Audio>` 用法。
 
 平台侧同步：公共资源库新增 `sfx` / `music` 两类（迁移 094），
-已从 Mixkit 导入 99 条音效 + 29 条 BGM；`@visionengine/resources` 升到 1.1.0。
+已从 Mixkit 导入 99 条音效 + 46 条 BGM，并补充 4 条横屏空镜 B-roll；
+`@visionengine/resources` 升到 1.1.0。
 
 ## 2.1.0 — 2026-11-29
 
