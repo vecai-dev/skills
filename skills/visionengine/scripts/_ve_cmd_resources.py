@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-_ve_cmd_resources.py —— 公共资源库命令（字体 / 图片 / 视频 / 3D / 音效 / 背景音乐）。
+_ve_cmd_resources.py —— 公共资源库命令（字体 / 图片 / 视频 / 3D / 音效 / 背景音乐 / 模板）。
 
 用途：在 VECONLINE / VECSKILL 工作区里检索并下载平台自建的公开素材，
 替代 `@remotion/google-fonts` 等外网来源（渲染集群访问慢、易 404）。

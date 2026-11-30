@@ -2,6 +2,14 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.3.0 — 2026-11-30
+
+`resources` 命令组支持开源 Remotion 模板：
+
+- `resources search --kind template`：检索 MIT/Apache 许可的 Remotion 模板；
+- `resources download` 新增默认落点 `public/templates/`，下载 ZIP 后解压使用；
+- 平台新增 `template` 类型（迁移 095），从 GitHub 导入 8 个开源模板/模板合集。
+
 ## 2.2.0 — 2026-11-30
 
 `resources` 命令组支持音效与背景音乐：
