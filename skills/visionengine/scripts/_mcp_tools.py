@@ -56,7 +56,10 @@ SPECS = {
         "Remotion 工作区文件",
     ),
     "resources": ServerSpec(
-        "resources", "@visionengine/resources", "ve-resources", "公共资源（字体/图片/视频/3D）"
+        "resources",
+        "@visionengine/resources",
+        "ve-resources",
+        "公共资源（字体/图片/视频/3D/音效/背景音乐）",
     ),
 }
 

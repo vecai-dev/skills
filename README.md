@@ -35,7 +35,7 @@ export VEC_AI_API_KEY=<get yours at https://www.visionengine-tech.com/keys>
 
 ### /visionengine
 
-A zero-dependency Python CLI (standard library only) covering image generation / editing / recognition / prompt reverse, text-to-speech and voice cloning, subtitle generation and forced alignment, image-to-video / text-to-video / style transfer / video understanding, digital-human lip sync, the public asset library (fonts / stock images / stock videos / 3D models), Remotion workspace file management and remote rendering, and LLM copywriting.
+A zero-dependency Python CLI (standard library only) covering image generation / editing / recognition / prompt reverse, text-to-speech and voice cloning, subtitle generation and forced alignment, image-to-video / text-to-video / style transfer / video understanding, digital-human lip sync, the public asset library (fonts / stock images / stock videos / 3D models / sound effects / background music), Remotion workspace file management and remote rendering, and LLM copywriting.
 
 Example prompts:
 
@@ -44,6 +44,7 @@ Example prompts:
 - Upload ./bgm.mp3 to my Remotion workspace, then render the MyVideo composition
 - Generate Chinese subtitles for this video and export a .srt file
 - Find a bold Chinese font in the asset library and use it in my Remotion project
+- Find a whoosh transition sound effect and a beat-driven background track for my short video
 
 See [skills/visionengine/SKILL.md](skills/visionengine/SKILL.md) for details.
 

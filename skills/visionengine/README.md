@@ -1,7 +1,7 @@
 # VisionEngine 技能包（visionengine）
 
 VisionEngine（视擎科技）平台能力的命令行技能包：零依赖 Python CLI + 平台 MCP（stdio）。
-覆盖图片、语音、字幕、视频、数字人、公共资源库（字体/图片/视频/3D）、Remotion 工作区与云端渲染，
+覆盖图片、语音、字幕、视频、数字人、公共资源库（字体/图片/视频/3D/音效/背景音乐）、Remotion 工作区与云端渲染，
 供 Claude Code / 任意 agent 调用。
 
 ## 安装
@@ -40,6 +40,8 @@ python <skill>/scripts/ve.py audio voices --gender female
 python <skill>/scripts/ve.py audio tts --text "你好，欢迎使用视擎"
 python <skill>/scripts/ve.py files workspaces
 python <skill>/scripts/ve.py resources search --kind font --query 黑体
+python <skill>/scripts/ve.py resources search --kind sfx --query 转场
+python <skill>/scripts/ve.py resources search --kind music --tags 卡点,电音
 ```
 
 所有命令输出统一 JSON（UTF-8、缩进 2）；失败时向 stderr 输出
@@ -57,7 +59,7 @@ python <skill>/scripts/ve.py resources search --kind font --query 黑体
 | `dh` | `clone` / `voice` / `lipsync` × `submit`/`query` | 音色克隆 / 克隆音色合成 / 对口型 |
 | `files` | `workspaces` `quota` `create` `get` `rename` `install` `upload-project` `list` `read` `upload` `save` `download` `delete` | Remotion 工作区文件（VECONLINE/本地） |
 | `render` | `context` `detect` `submit` `query` `wait` `list` `cancel` `retry` `download` `run` | Remotion 云端渲染 |
-| `resources` | `search` `get` `download` `font-css` | 公共资源库：字体 / 图片 / 视频 / 3D 模型 |
+| `resources` | `search` `get` `download` `font-css` | 公共资源库：字体 / 图片 / 视频 / 3D / 音效 / 背景音乐 |
 
 每个命令都支持 `--help`。
 

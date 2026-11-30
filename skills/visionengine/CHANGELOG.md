@@ -2,6 +2,20 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.2.0 — 2026-11-30
+
+`resources` 命令组支持音效与背景音乐：
+
+- `resources search --kind sfx`：短视频常用音效（转场 / 爆点 / 提示音 / 搞笑 / 掌声 /
+  游戏 / 魔法 / 故障 / 心跳 / 恐怖 / 伤感等，中文标签检索）；
+- `resources search --kind music`：背景音乐（嘻哈 / Trap / 电音 / 流行舞曲 / Lo-Fi /
+  放松 / 电影感 / 搞笑 / 史诗 / Vlog 等）；
+- `resources download` 新增默认落点 `public/sfx/`、`public/music/`；
+- `references/resources.md` 补充音频使用示例与 Remotion `<Audio>` 用法。
+
+平台侧同步：公共资源库新增 `sfx` / `music` 两类（迁移 094），
+已从 Mixkit 导入 99 条音效 + 29 条 BGM；`@visionengine/resources` 升到 1.1.0。
+
 ## 2.1.0 — 2026-11-29
 
 新增 `resources` 命令组（公共资源库：字体 / 图片 / 视频 / 3D）：

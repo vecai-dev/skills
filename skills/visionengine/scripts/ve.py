@@ -445,14 +445,14 @@ def build_parser():
 
     # ---- resources ----------------------------------------------
     resources = groups.add_parser(
-        "resources", parents=[common], help="公共资源库：字体 / 图片 / 视频 / 3D 模型"
+        "resources", parents=[common], help="公共资源库：字体 / 图片 / 视频 / 3D / 音效 / 背景音乐"
     )
     resources_sub = resources.add_subparsers(
         dest="action", required=True, metavar="<命令>"
     )
 
     p = _leaf(resources_sub, "search", help_text="检索公开素材")
-    p.add_argument("--kind", choices=["font", "image", "video", "model3d"])
+    p.add_argument("--kind", choices=["font", "image", "video", "model3d", "sfx", "music"])
     p.add_argument("--query", help="关键词（中英文均可）")
     p.add_argument("--tags", type=_csv_list, help="标签，逗号分隔，命中任一")
     p.add_argument("--category", help="精确分类")

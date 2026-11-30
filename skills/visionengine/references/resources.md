@@ -1,7 +1,10 @@
 # 公共资源库（`resources`）
 
-平台自建的公开素材库：字体、图片素材、视频素材、3D 模型。所有资源都在平台 CDN 上，
-有明确的授权字段（`license` / `licenseUrl` / `attribution` / `sourceUrl`）。
+平台自建的公开素材库：字体、图片素材、视频素材、3D 模型、音效（`sfx`）与背景音乐（`music`）。
+所有资源都在平台 CDN 上，有明确的授权字段（`license` / `licenseUrl` / `attribution` / `sourceUrl`）。
+
+当前库存（2026-11-30）：字体 162、图片 185、视频 40、3D 22、音效 99、背景音乐 29；
+音效/BGM 来自 Mixkit（Mixkit License，免费商用、无需署名）。
 
 **为什么要用它**：生成的 Remotion 工程如果走 `@remotion/google-fonts` 或外网图库，
 渲染集群访问慢、经常 404；落到工作区 `public/` 下再 `staticFile()` 引用，渲染快且可复现。
@@ -16,12 +19,14 @@
 ### `resources search`
 
 ```bash
-python ve.py resources search [--kind font|image|video|model3d] \
+python ve.py resources search [--kind font|image|video|model3d|sfx|music] \
   [--query 关键词] [--tags 标签1,标签2] [--category 分类] [--limit 20]
 ```
 
 - `--query`：中英文均可，后端按 `pg_bigm` 做两字以上匹配，命中名称/描述/标签/署名。
 - `--tags`：命中**任一**即可。
+- 音效用 `--kind sfx`（短视频转场 / 爆点 / 提示音 / 搞笑 / 掌声 / 游戏 / 魔法 / 故障等）；
+  背景音乐用 `--kind music`（嘻哈 / Trap / 电音 / 流行舞曲 / Lo-Fi / 放松 / 电影感等）。
 - 返回 `{ total, nextCursor, items[] }`；字体条目额外有 `cssUrl`。
 
 ### `resources get`
@@ -40,7 +45,8 @@ python ve.py resources download --id-or-slug <id或slug> \
 ```
 
 - 缺省下载主文件（`isPrimary`）；`--file` 可按角色选，如 `font-700-normal-latin`、`main`、`poster`。
-- 默认落点按资源类型：`public/fonts/`、`public/images/`、`public/videos/`、`public/models/`。
+- 默认落点按资源类型：`public/fonts/`、`public/images/`、`public/videos/`、`public/models/`、
+  `public/sfx/`、`public/music/`。
 - 返回 `localPath`（相对 WORKDIR）与公网 `url`；文件已带内容哈希，可长期缓存。
 
 ### `resources font-css`
@@ -59,4 +65,18 @@ python ve.py resources font-css --slug noto-sans-sc [--weights 400,700] [--subse
   Remotion 里用 `staticFile('fonts/xxx.woff2')`。
 - 图片/视频：下载到 `public/images` / `public/videos`，再用 `staticFile(...)`。
 - 3D：`.glb` 放 `public/models/`，交给 three.js / `@remotion/three` 加载。
+- 音效/BGM：下载到 `public/sfx` / `public/music`，Remotion 里用
+  `<Audio src={staticFile('sfx/xxx.wav')} />`；BGM 通常加 `volume` 压低到 0.2–0.4。
 - 授权：商业项目也要看 `license`；需要署名时用 `attribution` 生成片尾或说明。
+
+## 示例
+
+```bash
+# 音效：转场 / 爆点 / 提示音
+python ve.py resources search --kind sfx --query 转场 --limit 10
+python ve.py resources download --id-or-slug mixkit-sfx-1492      # → public/sfx/
+
+# 背景音乐：卡点电音 / 嘻哈 / Vlog
+python ve.py resources search --kind music --tags 卡点,电音
+python ve.py resources download --id-or-slug mixkit-music-738     # → public/music/
+```
