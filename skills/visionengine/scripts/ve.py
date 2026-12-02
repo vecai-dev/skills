@@ -280,6 +280,28 @@ def build_parser():
     submit.add_argument("--model")
     submit.add_argument("--no-wait", dest="no_wait", action="store_true", help="只提交，不等待结果")
 
+    # ---- matting ------------------------------------------------
+    matting = groups.add_parser("matting", parents=[common], help="图片/视频 AI 抠像（MODNet）")
+    matting_sub = matting.add_subparsers(dest="action", required=True, metavar="<操作>")
+
+    p = _leaf(matting_sub, "submit", help_text="提交图片或视频抠像")
+    p.add_argument("--image", help="输入图片（本地路径或 URL）")
+    p.add_argument("--video", help="输入视频（本地路径或 URL）")
+    p.add_argument("--alpha-format", dest="alpha_format",
+                   choices=["png", "ffv1", "png_zip", "prores4444"],
+                   help="图片仅 png；视频 ffv1（默认，无损单通道 .mkv）、png_zip 或 prores4444")
+    p.add_argument("--preview", action="store_true", help="视频额外生成预览 MP4")
+    p.add_argument("--duration", type=float, help="视频时长（秒，<=180），仅用于预扣")
+    p.add_argument("--model")
+    _add_output(p)
+
+    p = _leaf(matting_sub, "query", help_text="查询/等待抠像结果")
+    p.add_argument("--task-id", dest="task_id", required=True)
+    _add_wait(p)
+    p.add_argument("--download", dest="download", action="store_true", default=True)
+    p.add_argument("--no-download", dest="download", action="store_false")
+    _add_output(p)
+
     # ---- dh -----------------------------------------------------
     dh = groups.add_parser("dh", parents=[common], help="音色克隆 / 语音合成 / 对口型")
     dh_sub = dh.add_subparsers(dest="action", required=True, metavar="<能力>")

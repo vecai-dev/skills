@@ -40,6 +40,12 @@ SPECS = {
     "text2video": ServerSpec(
         "text2video", "@visionengine/text2video", "ve-text2video", "文生视频"
     ),
+    "video-matting": ServerSpec(
+        "video-matting",
+        "@visionengine/video-matting",
+        "ve-video-matting",
+        "图片/视频 AI 抠像（MODNet）",
+    ),
     "video-recognize": ServerSpec(
         "video-recognize", "@visionengine/video-recognize", "ve-video-recognize", "视频理解"
     ),
@@ -70,6 +76,8 @@ TIMEOUTS = {
     "subtitle": 700.0,
     "video-submit": 120.0,
     "video-query": 120.0,
+    "matting-submit": 120.0,
+    "matting-query": 1800.0,
     "dh-submit": 300.0,
     "dh-query": 120.0,
     "render-context": 60.0,

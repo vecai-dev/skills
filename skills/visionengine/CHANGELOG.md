@@ -2,6 +2,19 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.5.0 — 2026-12-02
+
+新增 `matting` 图片 / 视频 AI 抠像（MODNet v1 fp32，无需降质）：
+
+- `matting submit --image|--video`：提交异步任务；图片输出无损 RGBA PNG，
+  视频默认无损单通道 FFV1 alpha `.mkv`，可选 `png_zip` / `prores4444`；
+- `matting query --task-id [--wait] [--no-download]`：查询进度（`frames_done/frames_total`）
+  与结果；视频上限 180 秒；
+- 环境路由：VECONLINE / VECSKILL 下 MCP 自动识别工作区，结果由 worker 直接写入 NAS
+  `public/images/` 或 `public/videos/`，不经过 Supabase；standalone 仍走 Supabase 签名 URL；
+- 底层 MCP：`@visionengine/video-matting@1.0.0`（已发布 npm），ve-backend 新增
+  `/api/v1/video-matting/{submit,query,notify}`，独立 FC GPU 函数执行推理。
+
 ## 2.4.0 — 2026-11-30
 
 公共资源库库存扩充（命令与接口不变）：

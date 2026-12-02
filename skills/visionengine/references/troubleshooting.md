@@ -42,17 +42,17 @@ python <skill>/scripts/ve.py env --probe
 启动优先级：
 
 1. `VE_MCP_BIN_<KEY>`，例如 `VE_MCP_BIN_RENDER="node .../packages/render/dist/index.js"`；
-2. PATH 上的 `ve-render` / `ve-remotion-file-bridge` / `ve-image-generate` 等（云端 entrypoint 预装）；
+2. PATH 上的 `ve-render` / `ve-remotion-file-bridge` / `ve-image-generate` 等（若存在）；
 3. `npx -y @visionengine/<pkg>@latest`。
 
 常见问题：
 
 | 现象 | 处理 |
 |---|---|
-| `MCP_RUNTIME_MISSING` | 没有 Node.js/npx；安装 Node 18+，或使用云端预装命令 |
+| `MCP_RUNTIME_MISSING` | 没有 Node.js/npx；安装 Node 18+，或把对应 `ve-*` 命令放到 PATH |
 | 首次调用很慢 | npx 正在下载 MCP 包；后续会命中缓存 |
 | `MCP_EXITED` | 看 `VE_DEBUG=1` 的 stderr；常见于 npx 网络失败或包版本不兼容 |
-| `MCP_TOOL_MISSING` | npm 上的包版本过旧；使用 `@latest` 或升级预装包 |
+| `MCP_TOOL_MISSING` | npm 上的包版本过旧；使用 `@latest` 或升级 PATH 上的 `ve-*` 命令 |
 | `MCP_TIMEOUT` | 单次调用超时；用 `--timeout` 放宽，或改用 `query --task-id` 续查 |
 
 ## 密钥与鉴权

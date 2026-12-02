@@ -704,6 +704,118 @@ def _video_result(parsed, task_id, kind):
     }
 
 
+# ---------------------------------------------------------------- matting
+
+
+def cmd_matting(args):
+    ctx = _ctx(args)
+    api_key = _key()
+    op = args.action
+
+    if op == "submit":
+        has_image = bool(getattr(args, "image", None))
+        has_video = bool(getattr(args, "video", None))
+        if has_image == has_video:
+            raise VeError("--image 或 --video 二选一", code="MEDIA_REQUIRED")
+        payload = (
+            {"imagePath": args.image} if has_image else {"videoPath": args.video}
+        )
+        if getattr(args, "alpha_format", None):
+            payload["alphaFormat"] = args.alpha_format
+        if getattr(args, "preview", False):
+            payload["preview"] = True
+        if getattr(args, "duration", None) is not None:
+            payload["durationSeconds"] = args.duration
+        if getattr(args, "model", None):
+            payload["model"] = args.model
+        parsed, _ = call(
+            "video-matting", "submit", payload, ctx, api_key,
+            timeout=TIMEOUTS["matting-submit"],
+        )
+        task_id = pick(parsed, "taskId", "task_id")
+        emit(_matting_result(parsed, task_id))
+        return
+
+    task_id = getattr(args, "task_id", None)
+    if not task_id:
+        raise VeError("--task-id 必填", code="TASK_ID_REQUIRED")
+    if getattr(args, "wait", False):
+        parsed = _poll_matting(task_id, ctx, api_key, args)
+    else:
+        parsed, _ = call(
+            "video-matting", "query",
+            _matting_query_payload(task_id, getattr(args, "download", True), args),
+            ctx, api_key,
+            timeout=TIMEOUTS["matting-query"],
+            raise_on_failure=False,
+        )
+    emit(_matting_result(parsed, task_id))
+
+
+def _matting_query_payload(task_id, download, args):
+    payload = {"taskId": task_id, "downloadResult": download}
+    out = getattr(args, "out", None)
+    if out:
+        payload["outputPath"] = out
+    return payload
+
+
+def _poll_matting(task_id, ctx, api_key, args):
+    budget = float(getattr(args, "timeout", None) or getattr(args, "wait_timeout", None) or 1800)
+    deadline = time.time() + budget
+    interval = float(getattr(args, "interval", None) or 15)
+    last = {}
+    while True:
+        parsed, _ = call(
+            "video-matting", "query",
+            _matting_query_payload(task_id, False, args),
+            ctx, api_key,
+            timeout=TIMEOUTS["matting-query"],
+            raise_on_failure=False,
+        )
+        last = parsed or {}
+        status = _status(pick(last, "taskStatus", "task_status", "status"))
+        if status in VIDEO_DONE:
+            if getattr(args, "download", True):
+                parsed, _ = call(
+                    "video-matting", "query",
+                    _matting_query_payload(task_id, True, args),
+                    ctx, api_key,
+                    timeout=TIMEOUTS["matting-query"],
+                    raise_on_failure=False,
+                )
+                return parsed
+            return last
+        if status in VIDEO_FAILED:
+            return last
+        if time.time() >= deadline:
+            raise VeError(
+                f"轮询超时（{budget:.0f}s）。任务仍在运行，"
+                f"可稍后用 `matting query --task-id {task_id}` 继续查询。",
+                code="POLL_TIMEOUT",
+                payload=last,
+            )
+        time.sleep(interval)
+
+
+def _matting_result(parsed, task_id):
+    parsed = parsed or {}
+    status = pick(parsed, "taskStatus", "task_status", "status")
+    return {
+        "success": _status(status) in VIDEO_DONE,
+        "task_id": pick(parsed, "taskId", "task_id", "id") or task_id,
+        "status": status,
+        "media_kind": get_path(parsed, "result", "media_kind")
+        or pick(parsed, "mediaKind", "media_kind"),
+        "local_path": pick(parsed, "outputPath", "output_path", "local_path"),
+        "result_url": pick(parsed, "resultUrl", "result_url", "outputVideoUrl"),
+        "preview_url": pick(parsed, "previewUrl", "preview_url"),
+        "progress": pick(parsed, "progress"),
+        "result": pick(parsed, "result"),
+        "error": sanitize_text(pick(parsed, "error", "message")),
+    }
+
+
 # ---------------------------------------------------------------- digital human
 
 
@@ -951,6 +1063,7 @@ COMMANDS = {
     "audio": cmd_audio,
     "subtitle": cmd_subtitle,
     "video": cmd_video,
+    "matting": cmd_matting,
     "dh": cmd_dh,
     "files": cmd_files,
     "render": cmd_render,

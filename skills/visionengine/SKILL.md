@@ -1,11 +1,11 @@
 ---
 name: visionengine
-description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型/音效/背景音乐/开源 Remotion 模板）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、给视频配音、克隆音色、做数字人、生成字幕或转写、找字体或图库素材、找音效或背景音乐、找 Remotion 模板、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
+description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、图片/视频 AI 抠像（MODNet 去背景，无损 alpha）、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型/音效/背景音乐/开源 Remotion 模板）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、抠像/去背景、给视频配音、克隆音色、做数字人、生成字幕或转写、找字体或图库素材、找音效或背景音乐、找 Remotion 模板、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
 license: "MIT"
-compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或云端预装的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
+compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或 PATH 上已有的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "2.4.0"
+  version: "2.5.0"
   homepage: "https://www.visionengine-tech.com"
 ---
 
@@ -74,6 +74,7 @@ python <skill>/scripts/ve.py render context
 | `audio` | `tts` `voices` | 语音合成 / 音色目录 | ³ |
 | `subtitle` | `generate` `align` | 字幕生成 / 强制对齐 | ³ |
 | `video` | `img2video\|text2video\|style-transfer\|recognize` × `submit\|query` | 视频生成与理解 | ⁴ |
+| `matting` | `submit` / `query` | 图片/视频 AI 抠像（MODNet，无损 alpha） | ⁹ |
 | `dh` | `clone\|voice\|lipsync` × `submit\|query` | 音色克隆 / 克隆音色合成 / 对口型 | ⁵ |
 | `files` | `workspaces` `quota` `create` `get` `rename` `install` `upload-project` `list` `read` `upload` `save` `download` `delete` | Remotion 工作区文件（VECONLINE/本地） | ⁶ |
 | `resources` | `search` `get` `download` `font-css` | 公共资源库：字体 / 图片 / 视频 / 3D / 音效 / 背景音乐 / 模板 | ⁸ |
@@ -121,6 +122,19 @@ python <skill>/scripts/ve.py dh lipsync submit --video human.mp4 --audio speech.
 异步任务 `submit` 立即返回 `task_id`；`query` 默认只查一次，加 `--wait` 轮询到终态。
 超时不丢任务，用同一个 `task_id` 继续查。数字人 `voice submit --avatar-id` 会自动补全
 参考音频与逐字稿。
+
+### 3.1 图片 / 视频抠像（matting）
+
+```bash
+python <skill>/scripts/ve.py matting submit --image photo.png
+python <skill>/scripts/ve.py matting submit --video clip.mp4 --alpha-format ffv1 --preview
+python <skill>/scripts/ve.py matting query --task-id <id> --wait
+```
+
+- 图片：输出无损 RGBA `matte.png`；视频：默认无损单通道 FFV1 alpha `.mkv`，
+  可选 PNG 序列 zip 或 ProRes 4444。
+- 同一套 MODNet 模型、fp32、全帧、全分辨率，不降质；工作区路径可直接传。
+- 视频上限 3 分钟；结果默认下载到 `public/images` / `public/videos`。
 
 ### 4. 文件桥（本地 / VECONLINE）
 
@@ -208,6 +222,22 @@ python <skill>/scripts/ve.py resources download --id-or-slug github-template-rem
 模板是 ZIP，先解压到工作区再 `pnpm install` / `npx remotion`）。
 所有资源都有授权字段（`license` / `attribution`），交付时按需在片尾或说明里署名。
 
+### 8. 图片 / 视频抠像（去背景）
+
+```bash
+python <skill>/scripts/ve.py matting submit --image photo.png
+python <skill>/scripts/ve.py matting submit --video clip.mp4
+python <skill>/scripts/ve.py matting submit --video clip.mp4 --alpha-format png_zip --preview
+python <skill>/scripts/ve.py matting query --task-id <id> --wait
+```
+
+- 图片只支持 `png`（无损 RGBA PNG）；视频默认 `ffv1`（无损单通道 alpha `.mkv`），可选
+  `png_zip` 或 `prores4444`。
+- VECONLINE / VECSKILL 下 MCP 自动识别运行环境，结果由 worker 直接写入当前 NAS 工作区的
+  `public/images/` 或 `public/videos/`；`query` 返回 `workspacePath`，不会重复下载。
+- standalone 下结果走 Supabase 签名 URL，CLI 默认下载到 `--out` 或 `./ve-output`。
+- 视频上限 180 秒；质量固定为 MODNet v1 fp32，不降分辨率、不隔帧、不量化。
+
 ## 通用约定
 
 - **异步任务**：`submit` 返回 `task_id`；`query --wait` 或 `wait` 轮询到 `done/failed/canceled`。
@@ -219,7 +249,7 @@ python <skill>/scripts/ve.py resources download --id-or-slug github-template-rem
 - **路径**：不要把绝对 NAS 路径、`/vec/sys-*`、工作区内部路径写进最终回复；CLI 已做错误脱敏。
 - **VECSKILL 目录**：交付物放 `artifact/{id}/`；中间文件/日志放 `workspace/{id}/`，不要写 `/tmp`。
 - **VECONLINE 工作区**：默认 5 个；超额先提示用户在 `https://veconline.visionengine-tech.com/` 云项目管理页面购买扩容或清空工作区，清空必须征得同意。
-- **MCP 启动**：优先 PATH 上的 `ve-*`（云端预装），本地回退 `npx -y @visionengine/<pkg>@latest`；
+- **MCP 启动**：优先 PATH 上的 `ve-*`；没有时回退 `npx -y @visionengine/<pkg>@latest`；
   首次运行可能下载包，属正常。
 
 ## 参考文件
@@ -232,6 +262,7 @@ python <skill>/scripts/ve.py resources download --id-or-slug github-template-rem
 6. [工作区文件与 Remotion 渲染](references/files-render.md)
 7. [CLI→MCP 全量映射](references/mcp-commands.md)
 8. [公共资源库参数](references/resources.md)
+9. [图片/视频抠像参数](references/matting.md)
 
 ```non-md
 - [CLI 入口](scripts/ve.py)
@@ -247,7 +278,7 @@ python <skill>/scripts/ve.py resources download --id-or-slug github-template-rem
 
 ## 已知限制
 
-- 图片抠图（image-matting）与 `video-generate` 暂无对应 MCP 包，不提供命令。
+- `video-generate` 暂无对应 MCP 包，不提供命令；图片/视频抠像走 `matting` 组。
 - `video recognize` 的 MCP 没有 cancel 工具；`video recognize cancel` 会明确报错。
 - VECSKILL 渲染不支持 `image-sequence`。
 - VECONLINE 的技能动态装载 API 在当前版本可能不稳定；本技能只依赖启动时已发现的
