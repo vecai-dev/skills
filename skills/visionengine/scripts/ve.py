@@ -500,6 +500,20 @@ def build_parser():
     p.add_argument("--subsets", type=_csv_list, help="子集，逗号分隔，如 latin")
     p.add_argument("--raw", action="store_true", help="直接打印 CSS 文本（便于重定向）")
 
+    _leaf(resources_sub, "packs", help_text="列出管理员整包上传的资源包")
+
+    p = _leaf(resources_sub, "pack-files", help_text="浏览资源包内文件")
+    p.add_argument("--identifier", required=True, help="资源包标识符，如 video-shotcraft")
+    p.add_argument("--prefix", help="按包内路径前缀过滤，如 assets/audio/")
+    p.add_argument("--limit", type=int, default=100)
+    p.add_argument("--cursor", help="上一页返回的 nextCursor")
+
+    p = _leaf(resources_sub, "pack-download", help_text="按标识符 + 包内路径下载")
+    p.add_argument("--identifier", required=True, help="资源包标识符")
+    p.add_argument("--path", required=True, help="包内相对路径")
+    p.add_argument("--target-dir", dest="target_dir", help="WORKDIR 下的目录")
+    p.add_argument("--file-name", dest="file_name", help="覆盖最后一段文件名")
+
     return parser
 
 

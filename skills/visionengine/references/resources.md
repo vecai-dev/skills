@@ -1,7 +1,8 @@
 # 公共资源库（`resources`）
 
-平台自建的公开素材库：字体、图片素材、视频素材、3D 模型、音效（`sfx`）、背景音乐（`music`）
-与开源 Remotion 模板（`template`，MIT/Apache 许可证的 GitHub 仓库 ZIP）。
+平台自建的公开素材库：字体、图片素材、视频素材、3D 模型、音效（`sfx`）、背景音乐（`music`）、
+开源 Remotion 模板（`template`，MIT/Apache 许可证的 GitHub 仓库 ZIP），以及管理员整包上传的
+**资源包**（不按 kind 分类，用标识符 + 包内相对路径定位）。
 所有资源都在平台 CDN 上，有明确的授权字段（`license` / `licenseUrl` / `attribution` / `sourceUrl`）。
 
 当前库存（2026-11-30）：字体 162、图片 499、视频 155、3D 22、音效 99、背景音乐 46、模板 21；
@@ -60,6 +61,35 @@ python ve.py resources font-css --slug noto-sans-sc [--weights 400,700] [--subse
 - `--raw` 直接打印 CSS 文本，便于 `> public/fonts/xxx.css` 或粘进样式文件。
 - HTML 里也可以直接 `<link rel="stylesheet" href="{cssUrl}">`。
 
+### `resources packs`
+
+```bash
+python ve.py resources packs
+```
+
+列出已发布资源包（`identifier` / `name` / `fileCount` / `totalBytes`）。
+
+### `resources pack-files`
+
+```bash
+python ve.py resources pack-files --identifier video-shotcraft \
+  [--prefix assets/audio/] [--limit 100] [--cursor <nextCursor>]
+```
+
+返回包内文件 `{ total, nextCursor, items[] }`，每项含 `path`（包内逻辑路径）与 `url`（公开 CDN 直链）。
+
+### `resources pack-download`
+
+```bash
+python ve.py resources pack-download --identifier video-shotcraft \
+  --path assets/audio/bgm/bgm-tech-house.mp3 [--target-dir <目录>] [--file-name <文件名>]
+```
+
+- 默认落点 `public/resource-packs/{identifier}/{path}`，保留包内多级目录。
+- 返回 `localPath`（相对 WORKDIR）、`absolutePath`、`bytes`、`url`，并提示
+  `staticFile('resource-packs/{identifier}/{path}')`。
+- 资源包是管理员整包上传的素材，**不要**用 `search` 按 kind 查找；先 `packs` 看标识符。
+
 ## 使用约定
 
 - 字体：下载 `.woff2` 到 `public/fonts/`，在 CSS 里写 `@font-face` 或用 `font-css` 生成的 CSS；
@@ -70,6 +100,8 @@ python ve.py resources font-css --slug noto-sans-sc [--weights 400,700] [--subse
   `<Audio src={staticFile('sfx/xxx.wav')} />`；BGM 通常加 `volume` 压低到 0.2–0.4。
 - 模板：`--kind template` 下载的是 ZIP（GitHub 仓库打包），先解压到工作区再
   `pnpm install` / `npx remotion`；授权为 MIT/Apache，需保留原仓库 LICENSE。
+- 资源包：按标识符 + 包内路径下载到 `public/resource-packs/{identifier}/…`，用
+  `staticFile('resource-packs/{identifier}/…')` 引用；同路径再次上传会换 URL（内容哈希）。
 - 授权：商业项目也要看 `license`；需要署名时用 `attribution` 生成片尾或说明。
 
 ## 示例
@@ -86,4 +118,10 @@ python ve.py resources download --id-or-slug mixkit-music-738     # → public/m
 # Remotion 模板：MIT 许可的开源模板 ZIP
 python ve.py resources search --kind template --query 模板
 python ve.py resources download --id-or-slug github-template-remotion-dev-template-three # → public/templates/
+
+# 管理员整包上传的资源包：标识符 + 包内相对路径
+python ve.py resources packs
+python ve.py resources pack-files --identifier video-shotcraft --prefix assets/audio/
+python ve.py resources pack-download --identifier video-shotcraft \
+  --path assets/audio/bgm/bgm-tech-house.mp3  # → public/resource-packs/video-shotcraft/…
 ```

@@ -2,6 +2,18 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.6.0 — 2026-12-03
+
+`resources` 命令组支持管理员整包上传的资源包（不按 kind 分类，标识符 + 相对路径定位）：
+
+- `resources packs`：列出已发布资源包（标识符 / 文件数 / 总大小）；
+- `resources pack-files --identifier video-shotcraft [--prefix assets/audio/]`：浏览包内文件与公开直链；
+- `resources pack-download --identifier … --path assets/audio/bgm/bgm-tech-house.mp3`：下载到
+  `public/resource-packs/{identifier}/…`，保留包内多级目录；
+- 底层 MCP：`@visionengine/resources@1.3.0`（新增 `list_resource_packs` /
+  `list_resource_pack_files` / `download_resource_pack_file`），ve-backend 新增
+  `/api/v1/resource-packs`（迁移 109），ve-admin 新增「公共资源包」页。
+
 ## 2.5.0 — 2026-12-02
 
 新增 `matting` 图片 / 视频 AI 抠像（MODNet v1 fp32，无需降质）：

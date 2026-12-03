@@ -65,7 +65,7 @@ SPECS = {
         "resources",
         "@visionengine/resources",
         "ve-resources",
-        "公共资源（字体/图片/视频/3D/音效/背景音乐/模板）",
+        "公共资源（字体/图片/视频/3D/音效/背景音乐/模板/资源包）",
     ),
 }
 

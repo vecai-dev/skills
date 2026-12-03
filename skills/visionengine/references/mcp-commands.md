@@ -18,7 +18,7 @@
 | `video-matting` | `@visionengine/video-matting` | `ve-video-matting` | `submit` `query` |
 | `video-recognize` | `@visionengine/video-recognize` | `ve-video-recognize` | `submit` `query` |
 | `digital-human` | `@visionengine/digital-human` | `ve-digital-human` | `clone_submit` `clone_query` `voice_submit` `voice_query` `lipsync_submit` `lipsync_query` |
-| `resources` | `@visionengine/resources` | `ve-resources` | `search_resources` `get_resource` `download_resource` `font_css` |
+| `resources` | `@visionengine/resources` | `ve-resources` | `search_resources` `get_resource` `download_resource` `font_css` `list_resource_packs` `list_resource_pack_files` `download_resource_pack_file` |
 | `render` | `@visionengine/render` | `ve-render` | `get_context` `detect` `submit` `query` `wait` `list` `cancel` `retry` |
 | `remotion-file-bridge` | `@visionengine/remotion-file-bridge` | `ve-remotion-file-bridge` | `list_workspaces` `get_workspace_quota` `create_workspace` `get_workspace` `rename_workspace` `upload_to_workspace` `install_workspace` `download_from_workspace` `list_files` `read_file` `download_file` `save_file` `delete_file` |
 
@@ -77,6 +77,9 @@
 | `resources get` | resources | `get_resource` | `idOrSlug` |
 | `resources download` | resources | `download_resource` | `idOrSlug` `file` `targetDir` `fileName` |
 | `resources font-css` | resources | `font_css` | `slug` `weights` `subsets` |
+| `resources packs` | resources | `list_resource_packs` | — |
+| `resources pack-files` | resources | `list_resource_pack_files` | `identifier` `prefix` `limit` `cursor` |
+| `resources pack-download` | resources | `download_resource_pack_file` | `identifier` `path` `targetDir` `fileName` |
 
 ## 子进程环境契约
 
