@@ -6,3 +6,10 @@ __pycache__/
 temp/
 ve-output/
 .ve-cache/
+
+# 上游源码参考副本（不提交；技能内的 engine/ 已是脱网版本）
+vendor/
+
+.workbuddy
+
+
