@@ -47,6 +47,19 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 
 详见 [skills/visionengine/SKILL.md](skills/visionengine/SKILL.md)。
 
+### /visionengine-bgm
+
+给视频手搓原创 BGM：看懂画面和剪辑点，先推荐曲风，再用真实乐器采样写谱，调用开源 music-skill 引擎（FluidSynth + 约 4.5 GB 的 CC0 / 自由授权音色库）渲染，最后合成成片。渲染完全在本地完成，不需要 API Key；第一次使用需按 [skills/visionengine-bgm/references/setup.md](skills/visionengine-bgm/references/setup.md) 做一次性安装。
+
+示例提示词：
+
+- 给这条 9:16 视频配一段 Lo-fi BGM，重音要落在每个剪辑点上
+- 看看这段旅拍的情绪，推荐两三个曲风
+- 口播时把音乐压低，不要抢人声
+- 给这条产品发布片写一段史诗管弦短曲
+
+详见 [skills/visionengine-bgm/SKILL.md](skills/visionengine-bgm/SKILL.md)。
+
 ## 目录结构
 
 ```
@@ -54,14 +67,22 @@ skills/                       # 仓库根（GitHub: vecai-dev/skills）
 ├── README.md                 # 英文文档
 ├── README-zh.md              # 本文件
 ├── LICENSE                   # MIT
-└── skills/visionengine/      # 技能本体
-    ├── SKILL.md              # 触发说明、命令地图、核心工作流
-    ├── README.md             # 技能级说明（安装、配置、能力一览）
-    ├── CHANGELOG.md          # 更新记录
-    ├── icon.png              # 图标
-    ├── scripts/              # ve.py（入口）+ _ve_client.py / _ve_commands.py
-    ├── references/           # 按域拆分的详细文档
-    └── assets/               # 随包分发的离线音色目录
+├── skills/visionengine/      # 媒体 AI CLI 技能
+│   ├── SKILL.md              # 触发说明、命令地图、核心工作流
+│   ├── README.md             # 技能级说明（安装、配置、能力一览）
+│   ├── CHANGELOG.md          # 更新记录
+│   ├── icon.png              # 图标
+│   ├── scripts/              # ve.py（入口）+ _ve_client.py / _ve_commands.py
+│   ├── references/           # 按域拆分的详细文档
+│   └── assets/               # 随包分发的离线音色目录
+└── skills/visionengine-bgm/  # 画面配乐技能
+    ├── SKILL.md              # 主流程和硬规则
+    ├── README.md             # 安装、运行时、示例
+    ├── CREDITS.md            # 引擎与音色库授权
+    ├── genres/               # 11 份曲风配方
+    ├── examples/             # 每种曲风一份验证过的 compose.py
+    ├── scripts/              # 自检、分析、渲染、合成、口播工具
+    └── references/           # 安装、云端运行时、写谱速查
 ```
 
 ## 许可

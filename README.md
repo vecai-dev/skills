@@ -48,6 +48,19 @@ Example prompts:
 
 See [skills/visionengine/SKILL.md](skills/visionengine/SKILL.md) for details.
 
+### /visionengine-bgm
+
+Writes original BGM for a video with real sampled instruments: reads the picture and cuts, suggests a genre, composes a scored cue, renders it with the open-source music-skill engine (FluidSynth + about 4.5 GB of CC0 / freely licensed sound banks), and muxes the finished video. Rendering is fully local and needs no API key; the first use requires the one-time setup in [skills/visionengine-bgm/references/setup.md](skills/visionengine-bgm/references/setup.md).
+
+Example prompts:
+
+- Write a Lo-fi BGM for this 9:16 video and hit every cut on the beat
+- Read the mood of this travel clip and suggest two or three genres
+- Duck the music under the talking-head voice
+- Make a short epic orchestral cue for this product launch film
+
+See [skills/visionengine-bgm/SKILL.md](skills/visionengine-bgm/SKILL.md) for details.
+
 ## Repository layout
 
 ```
@@ -55,14 +68,22 @@ skills/                       # repo root (GitHub: vecai-dev/skills)
 ├── README.md                 # this file
 ├── README-zh.md              # Chinese documentation
 ├── LICENSE                   # MIT
-└── skills/visionengine/      # the skill
-    ├── SKILL.md              # triggers, command map, core workflows
-    ├── README.md             # skill-level docs (install, config, commands)
-    ├── CHANGELOG.md          # changelog
-    ├── icon.png              # icon
-    ├── scripts/              # ve.py (entry) + _ve_client.py / _ve_commands.py
-    ├── references/           # per-domain reference docs
-    └── assets/               # bundled offline voice catalog
+├── skills/visionengine/      # the media AI CLI skill
+│   ├── SKILL.md              # triggers, command map, core workflows
+│   ├── README.md             # skill-level docs (install, config, commands)
+│   ├── CHANGELOG.md          # changelog
+│   ├── icon.png              # icon
+│   ├── scripts/              # ve.py (entry) + _ve_client.py / _ve_commands.py
+│   ├── references/           # per-domain reference docs
+│   └── assets/               # bundled offline voice catalog
+└── skills/visionengine-bgm/  # the video-to-BGM skill
+    ├── SKILL.md              # workflow and hard rules
+    ├── README.md             # install, runtime, examples
+    ├── CREDITS.md            # engine and sound-bank licenses
+    ├── genres/               # 11 genre recipes
+    ├── examples/             # validated compose.py per genre
+    ├── scripts/              # doctor, analyze, pipeline, mux, voice tools
+    └── references/           # setup, cloud runtime, writing scores
 ```
 
 ## License
