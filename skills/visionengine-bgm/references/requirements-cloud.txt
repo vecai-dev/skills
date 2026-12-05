@@ -1,0 +1,12 @@
+# Platform (Alpine/musl) venv for the BGM skill's Python scripts.
+# music-skill's own requirements.txt pins numpy==2.1.2, which has no musllinux
+# wheel; these versions do have cp312 musllinux wheels and are tested with the
+# 0.12.1 engine. soundfile is pure Python and uses the system libsndfile.
+#
+#   python3 -m venv /opt/ve-bgm/venv
+#   /opt/ve-bgm/venv/bin/pip install --no-cache-dir --only-binary=:all: -r requirements-cloud.txt
+#
+numpy==2.2.6
+scipy==1.18.1
+pillow==13.0.0
+soundfile==0.14.0
