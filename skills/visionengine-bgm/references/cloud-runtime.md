@@ -123,13 +123,45 @@ flock。音色库很大且很少变，放在共享的 `soundbanks/`，不要每�
 - 回滚：在 ve-admin 激活上一个插件版本；保留上一份 `configs/<APP_VERSION>.json` 和镜像。
 - 不要删除旧运行时目录，直到确认没有旧会话/旧镜像在用。
 
-## 6. 资源注意
+## 6. 资源与单次时长上限
 
-- `ve-veconline-ai` 实测 **4 GB / 2 vCPU / 3600s**，instance concurrency 200；BGM 渲染是
-  CPU/内存密集型，`pipeline.py render` 默认 `--jobs 1`。大编制音色（数百 MB）并发加载会 OOM。
-- 重渲染可以考虑放到 `ve-veconline-ai-render-cpu`（16 vCPU / 24 GB），但需要额外接入。
-- NAS 是 hard mount；`doctor` 不要每次会话全量 hash 4.5 GB，只在 provisioning 时做。
-- 音色库可从 GitHub 重新下载，不需要单独备份；保留 `manifests/` 里的 URL/hash 即可。
+`ve-veconline-ai` 实测 **4 GB / 2 vCPU / 3600s**，instance concurrency 200。BGM 渲染是
+CPU/内存密集型，`pipeline.py render` 默认 `--jobs 1`，并由 `scripts/_resources.py`
+按 cgroup 内存上限强制卡住单次时长和并发。
+
+基准环境：本地镜像 `0.0.198`，Docker `--memory=4g --cpus=2`，真实 NAS 配置和音色库，
+9 声部大编制（vn1/va/vc/cb/hn/tp/timp/perc/keys），90 BPM，`studio.py render`：
+
+| 目标时长 | 实际音乐 | 墙钟 | 峰值 RSS | 输出+缓存 | 4GB FC |
+|---|---:|---:|---:|---:|---|
+| 30s | 32s | 87s | 768 MiB | 0.7 GB | 可跑 |
+| 3min | 193s | 281s | 1.91 GiB | 3.2 GB | 可跑，推荐舒适值 |
+| 5min | 313s | 433s | 2.42 GiB | 5.1 GB | 单会话上限 |
+| 10min | 609s | 894s | 4.00 GiB | 10.0 GB | 不可用（会 OOM） |
+
+结论：
+
+- **4GB FC 正式上限：单次 5min，推荐 3min。** 5min 峰值 2.42 GiB，加上 Node/nginx/MCP
+  约 3.0–3.3 GiB，单会话可跑但余量不大；同一容器并发第二个 render 会 OOM。
+- **10min 需要 8GB+。** 10min 峰值 4.00 GiB，距离 4 GiB cgroup 只剩约 3 MB，且这是
+  只有 BGM 渲染的容器；FC 的 4GB 容器还要跑后端，必然 OOM。
+- **10min 渲染约 15min，超过 Bash 单次 10min 上限**，必须后台运行。
+- **磁盘约 1.1 GB/分钟**（`r1/` + cache）；10min 约 10GB，交付后可清理 cache。
+- 重渲染可以考虑放到 `ve-veconline-ai-render-cpu`（16 vCPU / 24 GB），但需要额外接入；
+  上专用函数时把并发限制为 1。
+
+`scripts/_resources.py` 的判定：
+
+- 读 cgroup v2 `memory.max` / cgroup v1 `memory.limit_in_bytes`；读不到时，云端按 4 GiB
+  保守处理，本地用物理内存。
+- 实测峰值 × 1.2 安全系数 + 预留（云端 1 GiB / 本地 0.5 GiB）选最高可用档位；
+  10min 档硬性要求 ≥8 GiB。
+- 4GB → max 5min / safe 3min；8GB → max 10min / safe 5min；≤3.4GB → 30s；低于约 2GB 拒绝渲染。
+- `doctor.py` 会显示 `Runtime / Memory / CPU / Disk / Budget`；`resources.py --json`
+  可供运维脚本读取。**不提供提高上限的环境变量**，要放开只能改容器内存或改代码。
+
+NAS 是 hard mount；`doctor` 不要每次会话全量 hash 4.5 GB，只在 provisioning 时做。
+音色库可从 GitHub 重新下载，不需要单独备份；保留 `manifests/` 里的 URL/hash 即可。
 
 ## 7. 打包与发布
 
@@ -145,6 +177,7 @@ python <skill>/scripts/package_builtin.py --out dist/visionengine-bgm.zip
 ## 8. 安全检查清单
 
 - [ ] 镜像已装 `fluidsynth`，venv 依赖齐全。
+- [ ] `doctor.py` 的 `Budget` 与容器内存一致：4GB → 5min，8GB → 10min。
 - [ ] `/vec/tools/ve-bgm/{soundbanks,engines,configs}` 已就绪，`doctor` 通过。
 - [ ] 9:16 样例：`analyze → review → render --jobs 1 → sync_check → mux` 全链路通过，输出仍是 9:16。
 - [ ] 插件 ZIP 结构正确，以 merge 方式发布，激活前确认 NAS 就绪。

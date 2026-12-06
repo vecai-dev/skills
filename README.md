@@ -50,7 +50,7 @@ See [skills/visionengine/SKILL.md](skills/visionengine/SKILL.md) for details.
 
 ### /visionengine-bgm
 
-Writes original BGM for a video with real sampled instruments: reads the picture and cuts, suggests a genre, composes a scored cue, renders it with the open-source music-skill engine (FluidSynth + about 4.5 GB of CC0 / freely licensed sound banks), and muxes the finished video. Rendering is fully local and needs no API key; the first use requires the one-time setup in [skills/visionengine-bgm/references/setup.md](skills/visionengine-bgm/references/setup.md).
+Writes original BGM for a video with real sampled instruments: reads the picture and cuts, suggests a genre, composes a scored cue, renders it with the open-source music-skill engine (FluidSynth + about 4.5 GB of CC0 / freely licensed sound banks), and muxes the finished video. Rendering is fully local and needs no API key; the first use requires the one-time setup in [skills/visionengine-bgm/references/setup.md](skills/visionengine-bgm/references/setup.md). On the 4 GB cloud instance a single cue is capped at 5 min (3 min recommended); 10 min needs 8 GB+.
 
 Example prompts:
 

@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Python 3.10+；numpy/Pillow/scipy/soundfile；FluidSynth 2.x；FFmpeg 6+。云端由平台预置运行时，本地见 references/setup.md"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "0.2.0"
+  version: "0.2.1"
   engine: "music-skill 0.12.1 (commit 40e35e8)"
 ---
 
@@ -27,6 +27,8 @@ python <skill>/scripts/doctor.py
 - 云端失败：**不要** `git clone`、`pip install` 或改环境；直接告诉用户"配乐运行时未就绪，请联系平台管理员"。
 - 本地失败：按 `references/setup.md` 安装。
 
+`doctor.py` 还会打印 `Runtime / Memory / CPU / Disk / Budget`；`Budget` 是当前环境**单次渲染的硬上限**，先看它再决定素材长度（见下一节）。
+
 脚本会自动找到有 numpy/Pillow/scipy/soundfile 的 venv（云端 `/opt/ve-bgm/venv`、`/vec/tools/ve-bgm/venvs/*`，本地 `~/.music-skill/.venv`），也会自动找 music-skill 引擎和渲染配置；不需要手工设环境变量。
 
 ## 工作目录与产物
@@ -38,6 +40,30 @@ python <skill>/scripts/doctor.py
   - VECSKILL 使用轮（cwd 含 `sys-skills`）：`artifact/visionengine-bgm/<项目名>-bgm.mp4`
   - 本地：`bgm/<项目名>/out/<项目名>-bgm.mp4`
 - 不要覆盖原视频。
+
+## 环境与单次最大时长（硬上限）
+
+`doctor.py` 会打印 `Runtime / Memory / CPU / Disk / Budget`。`Budget` 是**当前容器单次渲染的硬上限**，`pipeline.py render` 会强制检查；不要绕过。
+
+当前 4GB / 2vCPU 云端实例的正式口径：
+
+| 目标时长 | 峰值内存 | 墙钟（2 vCPU） | 4GB FC |
+|---|---:|---:|---|
+| 30s | 0.75 GiB | ~1.5 min | 可跑 |
+| 3min | 1.91 GiB | ~5 min | 可跑（推荐舒适值） |
+| 5min | 2.42 GiB | ~7 min | **单会话上限**；不要并发 |
+| 10min | 4.00 GiB | ~15 min | **不可用**；需 8GB+ 或专用渲染函数 |
+
+规则：
+
+- 视频时长超过 `Budget` 的 `max`（4GB 上为 5min）时，**不要开始写谱/渲染**。先告诉用户：
+  1. 剪短到上限内；
+  2. 分段制作（每段单独渲染，最后拼接）；
+  3. 让管理员提高 `ve-veconline-ai` 内存（8 GiB 可支持单次 10min）。
+- 同一容器一次只跑一个 render；`--jobs 1`。4GB 上并发两个 render 会 OOM。
+- `pipeline.py` 会读 `an/analysis.json` 的视频时长和 `song.json` 的音乐时长，超过上限直接退出；看到这个报错就按上面三个选项处理，不要改脚本或绕过。
+- 5min 渲染约 7 分钟，10min 约 15 分钟；Bash 单次 10 分钟会超时，必须后台运行。
+- 本地：4GB 内存按 5min 上限、8GB 内存按 10min 上限；仍然 `--jobs 1`。`doctor.py` 会按本机内存自动算。
 
 ## 总流程（两处必须等用户确认）
 
@@ -52,6 +78,8 @@ python <skill>/scripts/analyze.py 视频.mp4 bgm/<项目名>/an
 - 每个镜头是什么、情绪是什么；
 - 情绪最高点在第几秒；
 - 有没有人声（口播），有就标出说话区间（口播区间用第 4 步的 `voice_segments.py`，不要猜）。
+
+分析完先读 `analysis.json` 的 `duration`，对照 `doctor.py` 的 `Budget`；超过就先按「环境与单次最大时长」处理，不要继续写谱。
 
 如果当前模型读不了图片，不要假装看过：直接读 `analysis.json` 的数字，并明确告诉用户"我看不到画面细节"，请用户确认曲风。
 
@@ -78,7 +106,7 @@ python <skill>/scripts/analyze.py 视频.mp4 bgm/<项目名>/an
 
 1. 在 `bgm/<项目名>/` 新建 `compose.py`。**从 `examples/` 里同曲风的范例改起**，不要从零写：范例里的乐器、音量、混音都是验证过的。复制到项目目录后再改，不要直接在 `examples/` 里写。
 2. 检查：`python <skill>/scripts/pipeline.py review bgm/<项目名>`。审阅会提问题（不协和、平行五度、计划和谱面不符……）。要么改音符，要么在 `decisions` 里写 `问题id: 理由` 说明是故意的。直到没有问题。
-3. 渲染：`python <skill>/scripts/pipeline.py render bgm/<项目名> --jobs 1`，得到 `r1/render/master.wav`。云端实例只有 4GB 内存 / 2 vCPU，**不要用默认并发**；一次只跑一个 render。
+3. 渲染：`python <skill>/scripts/pipeline.py render bgm/<项目名> --jobs 1`，得到 `r1/render/master.wav`。`pipeline.py` 会打印本次 Budget，并自动拒绝超长素材和同容器并发；云端一次只跑一个 render。
 4. 体检：`python <skill>/scripts/sync_check.py --render bgm/<项目名>/r1/render --bpm 速度 --analysis bgm/<项目名>/an/analysis.json`。每个剪辑点误差应在 ±50 ms 内；任何一轨标成 `CLIP?`，就降那一轨的力度或音量重渲（这是"呲"的爆音来源）。
 5. 合成：
    - 普通画面：`python <skill>/scripts/mux.py 视频.mp4 bgm/<项目名>/r1/render/master.wav 成片.mp4 --end 视频时长+3 --fade 2 --lufs -16 --black 视频时长`
@@ -96,8 +124,9 @@ python <skill>/scripts/analyze.py 视频.mp4 bgm/<项目名>/an
 ## 长任务
 
 - `analyze.py` 对长视频会逐帧抽图，`pipeline.py render` 通常几分钟；Bash 默认 2 分钟会超时。用 Bash 的 `timeout: 600000`，或放后台运行，轮询 `r1/render/master.wav` 是否出现；不要因为它暂时没输出就重跑。
-- `pipeline.py render` 会流式打印渲染进度；`--jobs 1` 是云端的默认建议。
-- 不要同时跑多个 render，也不要在同一项目里并发写 `song.json`。
+- 5min 渲染约 7 分钟；10min 约 15 分钟，超过 Bash 单次 10 分钟上限，必须后台运行。10min 只在 8GB+ 环境可用。
+- `pipeline.py render` 会流式打印渲染进度；`--jobs 1` 是所有环境的强制值（传 >1 会直接报错）。
+- 同一容器一次只跑一个 render：`pipeline.py` 用 `/tmp/ve-bgm-render.lock` 串行化；第二个会直接提示稍后重试，不要删锁文件硬跑。
 
 ## 硬规则（每一条都是踩过的坑）
 
@@ -111,6 +140,8 @@ python <skill>/scripts/analyze.py 视频.mp4 bgm/<项目名>/an
 - **铜管低音小心**：低音长号容易爆，低音用大号；同时注意各声部不要出现持续的小二度或小九度。
 - **不要写技能目录**：项目、`an/`、`r1/`、`voice.json`、成片都放工作区；`pipeline.py` 也会拒绝在技能目录/共享缓存里工作。
 - **云端不装引擎**：不要在会话里 `git clone`、`pip install`、升级 music-skill；版本已锁 0.12.1，`doctor.py` 会检查。
+- **不超预算渲染**：`doctor.py` 的 `Budget` 是硬上限（4GB FC 单次 5min，舒适 3min；10min 需 8GB+）。超长素材先剪短/分段/提内存，不要改 `pipeline.py` 或绕过检查。
+- **同一容器不并发**：一次只跑一个 render，`--jobs 1`；第二个 render 会被锁拒绝，等前一个结束再重试。
 - **宽高比**：`mux.py` / `cut.py` 默认保持源比例；交付前用 ffprobe 确认竖屏没有被拉成 16:9。
 - 素材版权：只用公有领域（NASA 等）或明确可商用的素材（Pexels 授权等）。
 
@@ -118,6 +149,6 @@ python <skill>/scripts/analyze.py 视频.mp4 bgm/<项目名>/an
 
 - `genres/`：11 种曲风配方（配器、速度、和声、鼓、混音、对点手法、适合和不适合的画面）。
 - `examples/`：每种曲风一份完整、验证过的 `compose.py`。
-- `scripts/`：`doctor.py` 自检 · `analyze.py` 看素材 · `tempo_fit.py` 找速度 · `cut.py` 按小节剪镜头 · `score.py`/`band.py` 写谱辅助 · `pipeline.py` 审阅和渲染 · `sync_check.py` 对拍和峰值体检 · `voice_segments.py` 找说话区间 · `voice_duck.py` 口播压低 · `mux.py` 合成。`_env.py`/`_bootstrap.py` 负责找运行时和 venv，不要手动改。
+- `scripts/`：`doctor.py` 自检 · `resources.py` 环境/时长预算 · `analyze.py` 看素材 · `tempo_fit.py` 找速度 · `cut.py` 按小节剪镜头 · `score.py`/`band.py` 写谱辅助 · `pipeline.py` 审阅和渲染 · `sync_check.py` 对拍和峰值体检 · `voice_segments.py` 找说话区间 · `voice_duck.py` 口播压低 · `mux.py` 合成。`_env.py`/`_bootstrap.py`/`_resources.py` 负责找运行时、venv 和资源预算，不要手动改。
 - `references/setup.md`：本地安装 music-skill 和音色库。`references/cloud-runtime.md`：云端运行时/NAS 约定（管理员看）。`references/writing-scores.md`：写谱速查。
 - `CREDITS.md`：引擎和每个音色库的出处与授权。

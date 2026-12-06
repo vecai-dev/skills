@@ -16,6 +16,17 @@
 
 Python 3.10 以上。引擎需要 NumPy、Pillow、SciPy、SoundFile；FFmpeg 6.0 以上。
 
+**内存与时长**（实测，9 声部大编制、`--jobs 1`）：
+
+| 内存 | 建议单次上限 | 说明 |
+|---|---:|---|
+| 4 GB | 5min（舒适 3min） | 30s 峰值 0.75 GiB，3min 1.91 GiB，5min 2.42 GiB |
+| 8 GB | 10min（舒适 5min） | 10min 峰值 4.00 GiB，墙钟约 15min |
+| < 2 GB | 不建议 | 30s 也只剩很少余量 |
+
+`doctor.py` 会按本机内存打印 `Budget`；`pipeline.py render` 会拒绝超长素材和同容器并发。
+同一台机器一次只跑一个 render，`--jobs 1`；磁盘按约 1.1 GB/分钟预留（10min 约 10GB）。
+
 ## 2. 取得 music-skill（锁版本）
 
 ```bash

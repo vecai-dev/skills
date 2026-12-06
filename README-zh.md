@@ -49,7 +49,7 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 
 ### /visionengine-bgm
 
-给视频手搓原创 BGM：看懂画面和剪辑点，先推荐曲风，再用真实乐器采样写谱，调用开源 music-skill 引擎（FluidSynth + 约 4.5 GB 的 CC0 / 自由授权音色库）渲染，最后合成成片。渲染完全在本地完成，不需要 API Key；第一次使用需按 [skills/visionengine-bgm/references/setup.md](skills/visionengine-bgm/references/setup.md) 做一次性安装。
+给视频手搓原创 BGM：看懂画面和剪辑点，先推荐曲风，再用真实乐器采样写谱，调用开源 music-skill 引擎（FluidSynth + 约 4.5 GB 的 CC0 / 自由授权音色库）渲染，最后合成成片。渲染完全在本地完成，不需要 API Key；第一次使用需按 [skills/visionengine-bgm/references/setup.md](skills/visionengine-bgm/references/setup.md) 做一次性安装。4GB 云端单次上限 5min（推荐 3min），10min 需要 8GB+。
 
 示例提示词：
 

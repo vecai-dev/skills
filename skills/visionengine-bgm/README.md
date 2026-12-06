@@ -46,18 +46,35 @@ python <skill>/scripts/doctor.py
 
 所以云端和本地可以用同一套命令；管理员侧的 NAS 约定见 [`references/cloud-runtime.md`](references/cloud-runtime.md)。
 
+## 时长与资源
+
+BGM 渲染是 CPU/内存密集型。`doctor.py` 会打印当前环境的 `Budget`，`pipeline.py render` 会按同一个预算拒绝超长素材和同容器并发。实测（9 声部大编制、`--jobs 1`、2 vCPU）：
+
+| 目标时长 | 峰值内存 | 墙钟 | 磁盘（含缓存） | 4GB 云端 |
+|---|---:|---:|---:|---|
+| 30s | 0.75 GiB | 87s | 0.7 GB | 可跑 |
+| 3min | 1.91 GiB | 281s | 3.2 GB | 可跑，推荐舒适值 |
+| 5min | 2.42 GiB | 433s | 5.1 GB | 单会话上限 |
+| 10min | 4.00 GiB | 894s | 10.0 GB | 不可用，需 8GB+ |
+
+- 当前 `ve-veconline-ai` 是 4GB / 2vCPU：正式上限 **单次 5min**，推荐 **3min**；10min 会 OOM，需要 8GB+ 或专用渲染函数。
+- 同一容器一次只跑一个 render，`--jobs 1`；第二个会被 `/tmp/ve-bgm-render.lock` 拦下。
+- 超过上限：先剪短、分段制作，或让管理员提高内存；`pipeline.py` 不会自动拆分。
+- 磁盘约 1.1 GB/分钟（含 `r1/` 和 cache），10min 约 10GB；交付后可清理缓存。
+- 本地：4GB 内存按 5min、8GB 内存按 10min；`doctor.py` 会按本机内存自动算。
+
 ## 目录
 
 - `SKILL.md`：主流程和硬规则
 - `genres/`：11 份曲风配方
 - `examples/`：每种曲风一份验证过的完整谱子
-- `scripts/`：自检、看素材、找速度、剪镜头、写谱辅助、审阅渲染、对拍和爆音检查、口播区间、口播压低、合成
+- `scripts/`：自检、资源/时长预算、看素材、找速度、剪镜头、写谱辅助、审阅渲染、对拍和爆音检查、口播区间、口播压低、合成
 - `references/`：安装说明、云端运行时、写谱速查
 - `CREDITS.md`：引擎和每个音色库的出处与授权
 
 ## 版本
 
-- Skill：0.2.0
+- Skill：0.2.1
 - 引擎：music-skill 0.12.1（commit 40e35e8，MIT）
 
 ## 版权

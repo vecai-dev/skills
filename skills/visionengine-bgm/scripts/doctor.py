@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check the BGM runtime before composing: Python deps, engine, config, tools.
+"""Check the BGM runtime before composing: Python deps, engine, config, tools,
+and the container's memory/CPU/disk budget (max cue length).
 
     python <skill>/scripts/doctor.py [--json]
 
@@ -18,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _bootstrap  # noqa: E402
 import _env  # noqa: E402
+import _resources  # noqa: E402
 
 CORE = ("numpy",)
 ANALYSIS = ("numpy", "PIL")
@@ -92,6 +94,7 @@ def main() -> int:
         tools["fluidsynth"] = _version(str(config["fluidsynth"].get("path", "fluidsynth")), ("--version",))
 
     font = _env.find_font()
+    resources = _resources.report(Path.cwd())
 
     soundbanks = []
     if config:
@@ -140,6 +143,7 @@ def main() -> int:
         default = config.get("soundfont")
         if not isinstance(default, dict) or not Path(str(default.get("path", ""))).is_file():
             critical_missing.append("default soundfont")
+    warnings.extend(resources["warnings"])
 
     report = {
         "ok": not critical_missing,
@@ -153,6 +157,7 @@ def main() -> int:
         "config": str(config_path) if config_path else None,
         "tools": tools,
         "font": str(font) if font else None,
+        "resources": resources,
         "soundbanks": soundbanks,
     }
     if engine_version and engine_version != "0.12.1":
@@ -175,6 +180,8 @@ def main() -> int:
         print(f"Engine:     {engine or 'MISSING'}")
         print(f"  version:  {engine_version or 'unknown (repo metadata not found)'}")
         print(f"Config:     {config_path or 'MISSING'}")
+        for line in _resources.describe(resources, include_warnings=False):
+            print(line)
         for name, info in tools.items():
             print(f"{name:11s} {info.get('first_line') or info.get('error') or 'MISSING'}")
         print(f"CJK font:   {font or 'not found (timestamps fall back to Pillow default)'}")
