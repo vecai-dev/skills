@@ -144,6 +144,8 @@ def main() -> int:
         if not isinstance(default, dict) or not Path(str(default.get("path", ""))).is_file():
             critical_missing.append("default soundfont")
     warnings.extend(resources["warnings"])
+    if resources["max_seconds"] <= 0:
+        critical_missing.append("render memory budget (need about 2 GiB)")
 
     report = {
         "ok": not critical_missing,
