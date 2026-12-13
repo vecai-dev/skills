@@ -28,14 +28,17 @@ python <skill>/scripts/ve.py svg generate --image logo.png --out public/images
 | `--temperature` | 0-1 | CAD/图表/线稿用 0-0.3（默认 0）；自然照片/场景用 0.5-0.8 |
 | `--max-new-tokens` | 4096-32768 | 生成预算，默认 30000；顶满会被截断失败并退款 |
 | `--model` | preset id | 可选；默认 `@preset/vec-1-0-image-to-svg` |
-| `--out` | 目录 | 产物目录；默认 `public/images`（MCP 默认），文件名为 `image_to_svg_<requestId>.svg` |
+| `--out` | 目录 | 产物目录；技能 CLI 默认 `./ve-output`，MCP 直接调用默认 `public/images`；文件名为 `image_to_svg_<requestId>.svg` |
 
 ## 产物
 
 - 一个结构化、可编辑的 `.svg` 文件（文本），已消毒（无 script / 事件处理器）。
 - CLI 输出 `svg_path`、`bytes`、`svg_chars`、`width`、`height`、`credits`、
   `precharge_credits`、`usage`、`request_id`。
-- 可在 Remotion 里用 `<Img src={staticFile('images/logo.svg')} />` 引用。
+- 默认写入 `--out` / `./ve-output`（MCP 直接调用时默认 `public/images`），
+  文件名为 `image_to_svg_<requestId>.svg`。
+- 落在 `public/images` 时可在 Remotion 里用
+  `<Img src={staticFile('images/image_to_svg_<id>.svg')} />` 引用。
 
 ## 限制
 

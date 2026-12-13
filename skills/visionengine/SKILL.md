@@ -150,8 +150,8 @@ python <skill>/scripts/ve.py svg generate --image logo.png --out public/images
   预扣 40 积分，成功后多退少补，失败自动退款。
 - `--temperature`：CAD/图表/线稿用 0-0.3（默认 0），自然照片/场景用 0.5-0.8。
 - 输入仅支持 JPG/JPEG/PNG/BMP（≤10MB、最长边 ≤8192px），不再支持 webp。
-- 结果由 MCP 写入工作区 `public/images/image_to_svg_<requestId>.svg`；
-  standalone 同样落 `--out` / `public/images`。复杂图可能耗时数分钟（超时 570s）。
+- 结果默认写入 `--out` / `./ve-output`（MCP 直接调用时默认 `public/images`），
+  文件名 `image_to_svg_<requestId>.svg`；复杂图可能耗时数分钟（超时 570s）。
 
 ### 4. 文件桥（本地 / VECONLINE）
 

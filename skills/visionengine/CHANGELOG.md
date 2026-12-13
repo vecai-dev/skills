@@ -11,7 +11,7 @@
 - 按实际 token 结算：输入 2 元/百万、输出 8 元/百万，×1.3 上浮，最低 10 积分；
   预扣 40 积分，成功后多退少补，失败自动退款；
 - 输入仅支持 JPG/JPEG/PNG/BMP；返回时 MCP 已把 SVG 写入
-  `public/images/image_to_svg_<requestId>.svg`；
+  `--out` / `ve-output`（MCP 直接调用为 `public/images`）；
 - 底层 MCP `@visionengine/image-to-svg@1.0.0` 工具改为 `generate`；ve-backend 改为
   `/api/v1/image-to-svg/generate`（迁移 132）；自托管 GPU 镜像与 FC 函数已删除。
 
