@@ -2,6 +2,19 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.7.0 — 2026-12-13
+
+新增 `svg` 图片转可编辑 SVG（Unlimited-SVG 矢量化）：
+
+- `svg submit --image <路径|URL> [--temperature 0-0.9] [--max-new-tokens 4096-30000]`：
+  提交异步任务；按张计费 390 积分/张；
+- `svg query --task-id <id> [--wait] [--no-download]`：查询进度与结果；
+- 环境路由：VECONLINE / VECSKILL 下结果由 worker 直接写入 NAS 工作区
+  `public/images/image_to_svg_<id>.svg`，不经过 Supabase；standalone 走 Supabase 签名 URL；
+- 底层 MCP：`@visionengine/image-to-svg@1.0.0`（工具 `submit` / `query`），
+  ve-backend 新增 `/api/v1/image-to-svg/{submit,query,notify}`（迁移 131），
+  `ve-model-images/unlimited-svg/` FC GPU 镜像（A10 24GB）执行推理。
+
 ## 2.6.0 — 2026-12-03
 
 `resources` 命令组支持管理员整包上传的资源包（不按 kind 分类，标识符 + 相对路径定位）：

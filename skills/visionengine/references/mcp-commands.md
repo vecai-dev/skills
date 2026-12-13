@@ -16,6 +16,7 @@
 | `img2video` | `@visionengine/img2video` | `ve-img2video` | `submit` `query` |
 | `text2video` | `@visionengine/text2video` | `ve-text2video` | `submit` `query` |
 | `video-matting` | `@visionengine/video-matting` | `ve-video-matting` | `submit` `query` |
+| `image-to-svg` | `@visionengine/image-to-svg` | `ve-image-to-svg` | `submit` `query` |
 | `video-recognize` | `@visionengine/video-recognize` | `ve-video-recognize` | `submit` `query` |
 | `digital-human` | `@visionengine/digital-human` | `ve-digital-human` | `clone_submit` `clone_query` `voice_submit` `voice_query` `lipsync_submit` `lipsync_query` |
 | `resources` | `@visionengine/resources` | `ve-resources` | `search_resources` `get_resource` `download_resource` `font_css` `list_resource_packs` `list_resource_pack_files` `download_resource_pack_file` |
@@ -48,6 +49,8 @@
 | `video text2video query` | text2video | `query` | `taskId` `downloadResult` `outputPath` |
 | `matting submit` | video-matting | `submit` | `imagePath` 或 `videoPath` `alphaFormat` `preview` `durationSeconds` `model` |
 | `matting query` | video-matting | `query` | `taskId` `downloadResult` `outputPath` |
+| `svg submit` | image-to-svg | `submit` | `imagePath` `temperature` `maxNewTokens` `model` |
+| `svg query` | image-to-svg | `query` | `taskId` `downloadResult` `outputPath` |
 | `video style-transfer submit` | video-style-transfer | `submit` | `videoPath` `style` `videoFps` `minLen` `animateEmotion` `useSR` |
 | `video style-transfer query` | video-style-transfer | `query` | `taskId` `downloadResult` `outputPath` |
 | `video recognize submit` | video-recognize | `submit` | `video` `taskType` `promptMode` `userPrompt` `analysisRange` `responseFormat` `stream` |

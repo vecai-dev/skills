@@ -35,11 +35,12 @@ export VEC_AI_API_KEY=<get yours at https://www.visionengine-tech.com/keys>
 
 ### /visionengine
 
-A zero-dependency Python CLI (standard library only) covering image generation / editing / recognition / prompt reverse, text-to-speech and voice cloning, subtitle generation and forced alignment, image-to-video / text-to-video / style transfer / video understanding, digital-human lip sync, the public asset library (fonts / stock images / stock videos / 3D models / sound effects / background music / Remotion templates), Remotion workspace file management and remote rendering, and LLM copywriting.
+A zero-dependency Python CLI (standard library only) covering image generation / editing / recognition / prompt reverse, image/video matting, image-to-editable-SVG vectorisation, text-to-speech and voice cloning, subtitle generation and forced alignment, image-to-video / text-to-video / style transfer / video understanding, digital-human lip sync, the public asset library (fonts / stock images / stock videos / 3D models / sound effects / background music / Remotion templates), Remotion workspace file management and remote rendering, and LLM copywriting.
 
 Example prompts:
 
 - Generate a 9:16 vertical cover image with a cyberpunk city night scene
+- Turn this logo image into an editable SVG
 - Clone my voice from this talking-head video, then read a welcome message with it
 - Upload ./bgm.mp3 to my Remotion workspace, then render the MyVideo composition
 - Generate Chinese subtitles for this video and export a .srt file

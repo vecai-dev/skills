@@ -46,6 +46,12 @@ SPECS = {
         "ve-video-matting",
         "图片/视频 AI 抠像（MODNet）",
     ),
+    "image-to-svg": ServerSpec(
+        "image-to-svg",
+        "@visionengine/image-to-svg",
+        "ve-image-to-svg",
+        "图片转可编辑 SVG（Unlimited-SVG）",
+    ),
     "video-recognize": ServerSpec(
         "video-recognize", "@visionengine/video-recognize", "ve-video-recognize", "视频理解"
     ),
@@ -78,6 +84,8 @@ TIMEOUTS = {
     "video-query": 120.0,
     "matting-submit": 120.0,
     "matting-query": 1800.0,
+    "svg-submit": 120.0,
+    "svg-query": 600.0,
     "dh-submit": 300.0,
     "dh-query": 120.0,
     "render-context": 60.0,
