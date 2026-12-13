@@ -1,6 +1,6 @@
 ---
 name: visionengine
-description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、图片/视频 AI 抠像（MODNet 去背景，无损 alpha）、图片转可编辑 SVG（Unlimited-SVG 矢量化）、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型/音效/背景音乐/开源 Remotion 模板/管理员整包上传的资源包）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、抠像/去背景、把图片转成 SVG 或矢量化、给视频配音、克隆音色、做数字人、生成字幕或转写、找字体或图库素材、找音效或背景音乐、找 Remotion 模板或资源包、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
+description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、图片/视频 AI 抠像（MODNet 去背景，无损 alpha）、图片转可编辑 SVG（Unlimited-SVG 矢量化：照片/插画/书法/科研图表/CAD/建筑户型图）、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型/音效/背景音乐/开源 Remotion 模板/管理员整包上传的资源包）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、抠像/去背景、把图片转成 SVG 或矢量化、给视频配音、克隆音色、做数字人、生成字幕或转写、找字体或图库素材、找音效或背景音乐、找 Remotion 模板或资源包、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
 license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或 PATH 上已有的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
@@ -75,7 +75,7 @@ python <skill>/scripts/ve.py render context
 | `subtitle` | `generate` `align` | 字幕生成 / 强制对齐 | ³ |
 | `video` | `img2video\|text2video\|style-transfer\|recognize` × `submit\|query` | 视频生成与理解 | ⁴ |
 | `matting` | `submit` / `query` | 图片/视频 AI 抠像（MODNet，无损 alpha） | ⁹ |
-| `svg` | `generate` | 图片转可编辑 SVG（Unlimited-SVG 矢量化） | ¹⁰ |
+| `svg` | `generate` | 图片转可编辑 SVG（照片/插画/书法/图表/CAD/户型图） | ¹⁰ |
 | `dh` | `clone\|voice\|lipsync` × `submit\|query` | 音色克隆 / 克隆音色合成 / 对口型 | ⁵ |
 | `files` | `workspaces` `quota` `create` `get` `rename` `install` `upload-project` `list` `read` `upload` `save` `download` `delete` | Remotion 工作区文件（VECONLINE/本地） | ⁶ |
 | `resources` | `search` `get` `download` `font-css` `packs` `pack-files` `pack-download` | 公共资源库：字体 / 图片 / 视频 / 3D / 音效 / 背景音乐 / 模板 / 资源包 | ⁸ |
@@ -145,13 +145,17 @@ python <skill>/scripts/ve.py svg generate --image photo.jpg --temperature 0.6
 python <skill>/scripts/ve.py svg generate --image logo.png --out public/images
 ```
 
-- 一次同步调用，后端代理百度千帆托管的 `unlimited-svg`；把位图重绘为结构化、可编辑的 `.svg`。
+- 一次同步调用，后端代理百度千帆托管的 `unlimited-svg`；把位图逐笔重绘为结构化、可编辑、
+  无损缩放的 `.svg`（不是简单描边）。
+- **适用场景**：风景/场景照片、人物/角色插画、书法/文字图形、科研图表/论文插图、
+  CAD 工程图、建筑户型图；常用于科研配图、设计资产生产、工程制图数字化、印刷出版与创意设计。
 - **按实际 token 计费**：输入 2 元/百万、输出 8 元/百万，×1.3 上浮，最低 **10 积分**；
   预扣 40 积分，成功后多退少补，失败自动退款。
 - `--temperature`：CAD/图表/线稿用 0-0.3（默认 0），自然照片/场景用 0.5-0.8。
 - 输入仅支持 JPG/JPEG/PNG/BMP（≤10MB、最长边 ≤8192px），不再支持 webp。
+- 写实人像与低对比度小字效果有限；复杂图可能耗时数分钟（超时 570s）。
 - 结果默认写入 `--out` / `./ve-output`（MCP 直接调用时默认 `public/images`），
-  文件名 `image_to_svg_<requestId>.svg`；复杂图可能耗时数分钟（超时 570s）。
+  文件名 `image_to_svg_<requestId>.svg`。
 
 ### 4. 文件桥（本地 / VECONLINE）
 

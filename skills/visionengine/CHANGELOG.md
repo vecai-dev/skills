@@ -12,6 +12,8 @@
   预扣 40 积分，成功后多退少补，失败自动退款；
 - 输入仅支持 JPG/JPEG/PNG/BMP；返回时 MCP 已把 SVG 写入
   `--out` / `ve-output`（MCP 直接调用为 `public/images`）；
+- 描述补充适用场景（风景/场景照片、人物/角色插画、书法/文字图形、科研图表/论文插图、
+  CAD 工程图、建筑户型图）与效果提示（写实人像、低对比度小字）；
 - 底层 MCP `@visionengine/image-to-svg@1.0.0` 工具改为 `generate`；ve-backend 改为
   `/api/v1/image-to-svg/generate`（迁移 132）；自托管 GPU 镜像与 FC 函数已删除。
 
