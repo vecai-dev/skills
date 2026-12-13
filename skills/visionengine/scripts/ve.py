@@ -306,20 +306,13 @@ def build_parser():
     svg = groups.add_parser("svg", parents=[common], help="图片转可编辑 SVG（Unlimited-SVG）")
     svg_sub = svg.add_subparsers(dest="action", required=True, metavar="<操作>")
 
-    p = _leaf(svg_sub, "submit", help_text="提交图片转 SVG")
+    p = _leaf(svg_sub, "generate", help_text="同步生成图片转 SVG")
     p.add_argument("--image", required=True, help="输入图片（本地路径或 URL）")
     p.add_argument("--temperature", type=float,
-                   help="采样温度 0-0.9：CAD/图表 0-0.3（默认 0），照片 0.5-0.8")
+                   help="采样温度 0-1：CAD/图表 0-0.3（默认 0），照片 0.5-0.8")
     p.add_argument("--max-new-tokens", dest="max_new_tokens", type=int,
-                   help="生成预算 4096-30000（默认 30000）")
+                   help="生成预算 4096-32768（默认 30000）")
     p.add_argument("--model")
-    _add_output(p)
-
-    p = _leaf(svg_sub, "query", help_text="查询/等待 SVG 结果")
-    p.add_argument("--task-id", dest="task_id", required=True)
-    _add_wait(p)
-    p.add_argument("--download", dest="download", action="store_true", default=True)
-    p.add_argument("--no-download", dest="download", action="store_false")
     _add_output(p)
 
     # ---- dh -----------------------------------------------------

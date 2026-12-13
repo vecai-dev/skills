@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或 PATH 上已有的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "2.7.0"
+  version: "2.8.0"
   homepage: "https://www.visionengine-tech.com"
 ---
 
@@ -75,7 +75,7 @@ python <skill>/scripts/ve.py render context
 | `subtitle` | `generate` `align` | 字幕生成 / 强制对齐 | ³ |
 | `video` | `img2video\|text2video\|style-transfer\|recognize` × `submit\|query` | 视频生成与理解 | ⁴ |
 | `matting` | `submit` / `query` | 图片/视频 AI 抠像（MODNet，无损 alpha） | ⁹ |
-| `svg` | `submit` / `query` | 图片转可编辑 SVG（Unlimited-SVG 矢量化） | ¹⁰ |
+| `svg` | `generate` | 图片转可编辑 SVG（Unlimited-SVG 矢量化） | ¹⁰ |
 | `dh` | `clone\|voice\|lipsync` × `submit\|query` | 音色克隆 / 克隆音色合成 / 对口型 | ⁵ |
 | `files` | `workspaces` `quota` `create` `get` `rename` `install` `upload-project` `list` `read` `upload` `save` `download` `delete` | Remotion 工作区文件（VECONLINE/本地） | ⁶ |
 | `resources` | `search` `get` `download` `font-css` `packs` `pack-files` `pack-download` | 公共资源库：字体 / 图片 / 视频 / 3D / 音效 / 背景音乐 / 模板 / 资源包 | ⁸ |
@@ -140,17 +140,18 @@ python <skill>/scripts/ve.py matting query --task-id <id> --wait
 ### 3.2 图片转可编辑 SVG（svg）
 
 ```bash
-python <skill>/scripts/ve.py svg submit --image logo.png
-python <skill>/scripts/ve.py svg submit --image photo.jpg --temperature 0.6
-python <skill>/scripts/ve.py svg query --task-id <id> --wait
+python <skill>/scripts/ve.py svg generate --image logo.png
+python <skill>/scripts/ve.py svg generate --image photo.jpg --temperature 0.6
+python <skill>/scripts/ve.py svg generate --image logo.png --out public/images
 ```
 
-- 把位图重绘为结构化、可编辑的 `.svg`（Unlimited-SVG）；按张计费 **390 积分/张**。
+- 一次同步调用，后端代理百度千帆托管的 `unlimited-svg`；把位图重绘为结构化、可编辑的 `.svg`。
+- **按实际 token 计费**：输入 2 元/百万、输出 8 元/百万，×1.3 上浮，最低 **10 积分**；
+  预扣 40 积分，成功后多退少补，失败自动退款。
 - `--temperature`：CAD/图表/线稿用 0-0.3（默认 0），自然照片/场景用 0.5-0.8。
-- VECONLINE / VECSKILL 下结果由 worker 直接写入当前工作区
-  `public/images/image_to_svg_<id>.svg`，`query` 返回 `workspace_path`；
-  standalone 走 Supabase 签名 URL，CLI 默认下载到 `--out` / `./ve-output`。
-- 复杂图可能超过 30000 token 预算 → `INVALID_SVG` 失败退款，换简单图重试。
+- 输入仅支持 JPG/JPEG/PNG/BMP（≤10MB、最长边 ≤8192px），不再支持 webp。
+- 结果由 MCP 写入工作区 `public/images/image_to_svg_<requestId>.svg`；
+  standalone 同样落 `--out` / `public/images`。复杂图可能耗时数分钟（超时 570s）。
 
 ### 4. 文件桥（本地 / VECONLINE）
 

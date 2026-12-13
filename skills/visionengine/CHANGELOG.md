@@ -2,6 +2,19 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.8.0 — 2026-12-13
+
+`svg` 改为同步生成（直连百度千帆托管 Unlimited-SVG，按实际 token 计费）：
+
+- **Breaking**：`svg submit` / `svg query` 合并为
+  `svg generate --image <路径|URL> [--temperature 0-1] [--max-new-tokens 4096-32768] [--out <path>]`；
+- 按实际 token 结算：输入 2 元/百万、输出 8 元/百万，×1.3 上浮，最低 10 积分；
+  预扣 40 积分，成功后多退少补，失败自动退款；
+- 输入仅支持 JPG/JPEG/PNG/BMP；返回时 MCP 已把 SVG 写入
+  `public/images/image_to_svg_<requestId>.svg`；
+- 底层 MCP `@visionengine/image-to-svg@1.0.0` 工具改为 `generate`；ve-backend 改为
+  `/api/v1/image-to-svg/generate`（迁移 132）；自托管 GPU 镜像与 FC 函数已删除。
+
 ## 2.7.0 — 2026-12-13
 
 新增 `svg` 图片转可编辑 SVG（Unlimited-SVG 矢量化）：
