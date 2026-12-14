@@ -62,6 +62,20 @@ Example prompts:
 
 See [skills/visionengine-bgm/SKILL.md](skills/visionengine-bgm/SKILL.md) for details.
 
+### /visionengine-blender
+
+Build 3D scenes with a real headless Blender in the cloud, driven through a zero-dependency Python CLI (standard library only; no local Blender or Node.js needed). It keeps a stateful Blender session alive so you can run `bpy` code step by step, render quick Cycles previews (`look`) to inspect and iterate, checkpoint/restore the scene, save a `.blend`, and submit 1080p/4K Cycles GPU final renders (stills, up to 4 cameras, or animation frames) with transparent credit pricing and automatic refunds for unused session time and failed renders. Session affinity (`ve_studio_sid`) is handled automatically from the workspace context.
+
+Example prompts:
+
+- Recreate a lakeside castle 3D scene in Blender and show me a preview first
+- Make a 3D product still: a frosted glass perfume bottle on a round pedestal with soft studio lighting
+- Change the roof of this low-poly house to red and add a warm sunset light
+- Write a bpy script that generates a procedural city block and save it as a .blend file
+- Render four camera angles of this scene at 4K — how many credits will it cost?
+
+See [skills/visionengine-blender/SKILL.md](skills/visionengine-blender/SKILL.md) for details.
+
 ## Repository layout
 
 ```
@@ -85,6 +99,15 @@ skills/                       # repo root (GitHub: vecai-dev/skills)
     ├── examples/             # validated compose.py per genre
     ├── scripts/              # doctor, analyze, pipeline, mux, voice tools
     └── references/           # setup, cloud runtime, writing scores
+└── skills/visionengine-blender/  # cloud Blender 3D modelling & rendering skill
+    ├── SKILL.md              # triggers, hard rules, workflow, error map
+    ├── README.md             # install, config, commands, examples
+    ├── CHANGELOG.md          # changelog
+    ├── icon.png              # icon
+    ├── scripts/              # ve_blender.py (entry) + client/context/cmd modules
+    ├── references/           # workflow, bpy cookbook, camera/lighting, look QA, troubleshooting, pricing
+    ├── templates/            # ready-to-exec scene starters (product studio, building, landscape)
+    └── examples/             # verified lakeside-castle step scripts, runner, preview & render
 ```
 
 ## License

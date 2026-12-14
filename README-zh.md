@@ -61,6 +61,20 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 
 详见 [skills/visionengine-bgm/SKILL.md](skills/visionengine-bgm/SKILL.md)。
 
+### /visionengine-blender
+
+在云端用无头 Blender 做 3D 建模与渲染：零依赖 Python CLI（仅标准库，无需本机安装 Blender 或 Node.js）。它维持一个有状态的云端 Blender 会话，可以分步执行 `bpy` 代码、用 `look` 渲染低清 Cycles 预览图看图迭代、`checkpoint`/`restore` 回滚、`save` 导出 `.blend`，并按需提交 1080p/4K 的 Cycles GPU 最终渲染（静帧、最多 4 机位或动画帧）。计费透明：会话按实际时长多退少补，渲染按交付单元结算，失败/取消自动退回；`ve_studio_sid` 会话亲和头按工作区上下文自动注入。
+
+示例提示词：
+
+- 在云端 Blender 里搭一个湖边城堡 3D 场景，先给我看预览图
+- 用 Blender 做一张 3D 产品静物图：磨砂玻璃香水瓶放在圆形展台上，柔光棚拍风
+- 把这个低多边形小房子的屋顶改成红色，再加一盏暖色夕阳灯
+- 帮我写一段 bpy 脚本生成一套程序化城市街区，保存成 .blend 文件
+- 渲染这个场景的四个机位 4K 静帧，大概需要多少积分？
+
+详见 [skills/visionengine-blender/SKILL.md](skills/visionengine-blender/SKILL.md)。
+
 ## 目录结构
 
 ```
@@ -84,6 +98,15 @@ skills/                       # 仓库根（GitHub: vecai-dev/skills）
     ├── examples/             # 每种曲风一份验证过的 compose.py
     ├── scripts/              # 自检、分析、渲染、合成、口播工具
     └── references/           # 安装、云端运行时、写谱速查
+└── skills/visionengine-blender/  # 云端 Blender 3D 建模与渲染技能
+    ├── SKILL.md              # 触发说明、硬规则、工作流、错误速查
+    ├── README.md             # 安装、配置、命令、示例提示词
+    ├── CHANGELOG.md          # 更新记录
+    ├── icon.png              # 图标
+    ├── scripts/              # ve_blender.py（入口）+ 客户端/上下文/命令模块
+    ├── references/           # 工作流、bpy 速查、相机灯光、预览自检、排错、计费限额
+    ├── templates/            # 可直接 exec 的起步模板（产品棚拍/建筑/地形）
+    └── examples/             # 验证过的湖边城堡分步示例（脚本、run.py、预览图与成图）
 ```
 
 ## 许可

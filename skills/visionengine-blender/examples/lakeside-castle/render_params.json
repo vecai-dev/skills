@@ -1,0 +1,19 @@
+{
+  "example": "lakeside-castle",
+  "camera": "LC_Cam_Main",
+  "extra_cameras": ["LC_Cam_Close", "LC_Cam_Wide"],
+  "preset": "1080p",
+  "samples": 96,
+  "device": "auto",
+  "animation_frames": [],
+  "preview": {
+    "mode": "camera",
+    "max_size": 640,
+    "samples": 16
+  },
+  "notes": [
+    "Run run.py (preview only) for a fast verification, or add --render 1080p --download-render for final stills.",
+    "Add --cameras LC_Cam_Main,LC_Cam_Close,LC_Cam_Wide for three 1080p deliverables in one render request (3 x 1080p units).",
+    "For animation tests, pass --frames 1,12,24 to the render command; frames are billed as frame_1080p units."
+  ]
+}
