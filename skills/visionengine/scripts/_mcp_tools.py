@@ -44,13 +44,13 @@ SPECS = {
         "video-matting",
         "@visionengine/video-matting",
         "ve-video-matting",
-        "图片/视频 AI 抠像（MODNet）",
+        "图片/视频 AI 抠像",
     ),
     "image-to-svg": ServerSpec(
         "image-to-svg",
         "@visionengine/image-to-svg",
         "ve-image-to-svg",
-        "图片转可编辑 SVG（Unlimited-SVG）",
+        "图片转可编辑 SVG",
     ),
     "video-recognize": ServerSpec(
         "video-recognize", "@visionengine/video-recognize", "ve-video-recognize", "视频理解"

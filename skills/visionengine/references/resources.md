@@ -6,9 +6,9 @@
 所有资源都在平台 CDN 上，有明确的授权字段（`license` / `licenseUrl` / `attribution` / `sourceUrl`）。
 
 当前库存（2026-11-30）：字体 162、图片 499、视频 155、3D 22、音效 99、背景音乐 46、模板 21；
-音效/BGM 来自 Mixkit（Mixkit License，免费商用、无需署名），模板为 MIT/Apache 开源 Remotion 仓库。
+音效/BGM 来自免费商用素材库（无需署名），模板为 MIT/Apache 开源 Remotion 仓库。
 
-**为什么要用它**：生成的 Remotion 工程如果走 `@remotion/google-fonts` 或外网图库，
+**为什么要用它**：生成的 Remotion 工程如果依赖外部字体包或外网图库，
 渲染集群访问慢、经常 404；落到工作区 `public/` 下再 `staticFile()` 引用，渲染快且可复现。
 
 ## 鉴权
@@ -109,15 +109,15 @@ python ve.py resources pack-download --identifier video-shotcraft \
 ```bash
 # 音效：转场 / 爆点 / 提示音
 python ve.py resources search --kind sfx --query 转场 --limit 10
-python ve.py resources download --id-or-slug mixkit-sfx-1492      # → public/sfx/
+python ve.py resources download --id-or-slug SFX_RESOURCE_ID       # → public/sfx/
 
 # 背景音乐：卡点电音 / 嘻哈 / Vlog
 python ve.py resources search --kind music --tags 卡点,电音
-python ve.py resources download --id-or-slug mixkit-music-738     # → public/music/
+python ve.py resources download --id-or-slug MUSIC_RESOURCE_ID     # → public/music/
 
 # Remotion 模板：MIT 许可的开源模板 ZIP
 python ve.py resources search --kind template --query 模板
-python ve.py resources download --id-or-slug github-template-remotion-dev-template-three # → public/templates/
+python ve.py resources download --id-or-slug TEMPLATE_SLUG # → public/templates/
 
 # 管理员整包上传的资源包：标识符 + 包内相对路径
 python ve.py resources packs

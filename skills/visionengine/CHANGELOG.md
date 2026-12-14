@@ -2,9 +2,14 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.8.1 — 2026-12-14
+
+描述与文档清理：技能与 MCP 描述统一只描述平台能力，不再出现上游供应商、模型或存储服务名称；
+`matting` standalone 配合新版 MCP 可在无工作区时直接处理本地图片/视频。
+
 ## 2.8.0 — 2026-12-13
 
-`svg` 改为同步生成（直连百度千帆托管 Unlimited-SVG，按实际 token 计费）：
+`svg` 改为同步生成（平台后端直接完成图片矢量化，按实际 token 计费）：
 
 - **Breaking**：`svg submit` / `svg query` 合并为
   `svg generate --image <路径|URL> [--temperature 0-1] [--max-new-tokens 4096-32768] [--out <path>]`；
@@ -19,16 +24,16 @@
 
 ## 2.7.0 — 2026-12-13
 
-新增 `svg` 图片转可编辑 SVG（Unlimited-SVG 矢量化）：
+新增 `svg` 图片转可编辑 SVG（矢量化）：
 
 - `svg submit --image <路径|URL> [--temperature 0-0.9] [--max-new-tokens 4096-30000]`：
   提交异步任务；按张计费 390 积分/张；
 - `svg query --task-id <id> [--wait] [--no-download]`：查询进度与结果；
 - 环境路由：VECONLINE / VECSKILL 下结果由 worker 直接写入 NAS 工作区
-  `public/images/image_to_svg_<id>.svg`，不经过 Supabase；standalone 走 Supabase 签名 URL；
+  `public/images/image_to_svg_<id>.svg`，不经过平台对象存储；standalone 走平台签名 URL；
 - 底层 MCP：`@visionengine/image-to-svg@1.0.0`（工具 `submit` / `query`），
   ve-backend 新增 `/api/v1/image-to-svg/{submit,query,notify}`（迁移 131），
-  `ve-model-images/unlimited-svg/` FC GPU 镜像（A10 24GB）执行推理。
+  平台后端 GPU 镜像执行推理。
 
 ## 2.6.0 — 2026-12-03
 
@@ -44,14 +49,14 @@
 
 ## 2.5.0 — 2026-12-02
 
-新增 `matting` 图片 / 视频 AI 抠像（MODNet v1 fp32，无需降质）：
+新增 `matting` 图片 / 视频 AI 抠像（fp32，无需降质）：
 
 - `matting submit --image|--video`：提交异步任务；图片输出无损 RGBA PNG，
   视频默认无损单通道 FFV1 alpha `.mkv`，可选 `png_zip` / `prores4444`；
 - `matting query --task-id [--wait] [--no-download]`：查询进度（`frames_done/frames_total`）
   与结果；视频上限 180 秒；
 - 环境路由：VECONLINE / VECSKILL 下 MCP 自动识别工作区，结果由 worker 直接写入 NAS
-  `public/images/` 或 `public/videos/`，不经过 Supabase；standalone 仍走 Supabase 签名 URL；
+  `public/images/` 或 `public/videos/`，不经过平台对象存储；standalone 仍走平台签名 URL；
 - 底层 MCP：`@visionengine/video-matting@1.0.0`（已发布 npm），ve-backend 新增
   `/api/v1/video-matting/{submit,query,notify}`，独立 FC GPU 函数执行推理。
 
@@ -59,9 +64,9 @@
 
 公共资源库库存扩充（命令与接口不变）：
 
-- 音效 99 条、背景音乐 46 条（Mixkit）；
-- 视频 155 条（Pexels 44 + Mixkit 空镜/叠加/绿幕 111）；
-- 图片 499 条（新增 303 个 OpenMoji 表情贴纸，累计 314 个）；
+- 音效 99 条、背景音乐 46 条；
+- 视频 155 条（含空镜/叠加/绿幕）；
+- 图片 499 条（新增 303 个表情贴纸，累计 314 个）；
 - Remotion 模板 21 条（MIT/Apache 开源仓库 ZIP，新增 13 个模板/模板合集）；
 - 合计 1004 条 / 1694 个文件 / 约 1.8GB。
 
@@ -85,7 +90,7 @@
 - `references/resources.md` 补充音频使用示例与 Remotion `<Audio>` 用法。
 
 平台侧同步：公共资源库新增 `sfx` / `music` 两类（迁移 094），
-已从 Mixkit 导入 99 条音效 + 46 条 BGM，并补充 4 条横屏空镜 B-roll；
+已导入 99 条音效 + 46 条 BGM，并补充 4 条横屏空镜 B-roll；
 `@visionengine/resources` 升到 1.1.0。
 
 ## 2.1.0 — 2026-11-29
@@ -99,7 +104,7 @@
 
 底层新增 MCP 包 `@visionengine/resources`：目录走 ve-backend `/api/v1/resources`
 （用户 `VEC_AI_API_KEY`，**不扣积分**），文件从公开桶 / CDN 直链下载。
-生成 Remotion 工程时优先用它取字体，替代 `@remotion/google-fonts`（避免渲染时拉外网）。
+生成 Remotion 工程时优先用它取字体，替代外部字体来源（避免渲染时拉外网）。
 
 ## 2.0.0 — 2026-11-13
 

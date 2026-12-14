@@ -281,7 +281,7 @@ def build_parser():
     submit.add_argument("--no-wait", dest="no_wait", action="store_true", help="只提交，不等待结果")
 
     # ---- matting ------------------------------------------------
-    matting = groups.add_parser("matting", parents=[common], help="图片/视频 AI 抠像（MODNet）")
+    matting = groups.add_parser("matting", parents=[common], help="图片/视频 AI 抠像")
     matting_sub = matting.add_subparsers(dest="action", required=True, metavar="<操作>")
 
     p = _leaf(matting_sub, "submit", help_text="提交图片或视频抠像")
@@ -303,7 +303,7 @@ def build_parser():
     _add_output(p)
 
     # ---- svg ----------------------------------------------------
-    svg = groups.add_parser("svg", parents=[common], help="图片转可编辑 SVG（Unlimited-SVG）")
+    svg = groups.add_parser("svg", parents=[common], help="图片转可编辑 SVG")
     svg_sub = svg.add_subparsers(dest="action", required=True, metavar="<操作>")
 
     p = _leaf(svg_sub, "generate", help_text="同步生成图片转 SVG")

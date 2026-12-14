@@ -17,7 +17,7 @@ python <skill>/scripts/ve.py matting query --task-id <id> [--wait] [--no-downloa
 - `submit` 立即返回 `task_id` 并预扣积分；`query` 默认只查一次，`--wait` 轮询到终态。
 - 图片与视频二选一；同时给会报 `MEDIA_REQUIRED`。
 - 本地路径在 VECONLINE / VECSKILL 下由 MCP 转成当前工作区的 `/shared` URL 提交，
-  不需要先上传 Supabase；standalone 的本地文件按 MCP `FILE_MODE` 处理（默认经 `/save` 上传）。
+  不需要先上传平台对象存储；standalone 的本地文件按 MCP `FILE_MODE` 处理（默认经 `/save` 上传）。
 - 也支持直接传公开 http(s) URL。
 
 ## 参数
@@ -40,12 +40,12 @@ python <skill>/scripts/ve.py matting query --task-id <id> [--wait] [--no-downloa
 - VECONLINE / VECSKILL：worker 直接写入当前 NAS 工作区
   `public/images/matting_<taskId>.png` 或 `public/videos/matting_<taskId>.{mkv,zip,mov}`；
   `query` 返回 `workspacePath`，CLI 不重复下载。
-- standalone：结果上传 Supabase，`query` 返回 1 小时签名 `result_url`；CLI 默认下载到
+- standalone：结果上传平台对象存储，`query` 返回 1 小时签名 `result_url`；CLI 默认下载到
   `--out` 或 `./ve-output`。
 
 ## 限制
 
-- 模型固定 MODNet v1 fp32；不降分辨率、不隔帧、不量化。
+- 模型固定 fp32；不降分辨率、不隔帧、不量化。
 - 视频上限 180 秒；VFR / HDR / 10-bit 暂不支持。
 - PNG 序列 zip 体积较大（3 分钟可达数 GB），生产需配 bucket TTL 清理。
 - 进度通过 `progress.frames_done/frames_total` 返回；前端可订阅

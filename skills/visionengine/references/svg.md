@@ -15,9 +15,9 @@ python <skill>/scripts/ve.py svg generate --image photo.jpg --temperature 0.6
 python <skill>/scripts/ve.py svg generate --image logo.png --out public/images
 ```
 
-- 一次同步调用，后端代理百度千帆托管的 `unlimited-svg`，返回时 SVG 已生成。
+- 一次同步调用，由平台后端完成图片矢量化，返回时 SVG 已生成。
 - 本地路径在 VECONLINE / VECSKILL 下由 MCP 转成当前工作区的 `/shared` URL 提交，
-  不需要先上传 Supabase；standalone 的本地文件按 MCP `FILE_MODE` 处理（默认经 `/save` 上传，
+  不需要先上传平台对象存储；standalone 的本地文件按 MCP `FILE_MODE` 处理（默认经 `/save` 上传，
   需要 `VE_WORKSPACE_ID`）。
 - 也支持直接传公开 http(s) URL。
 
@@ -57,7 +57,7 @@ python <skill>/scripts/ve.py svg generate --image logo.png --out public/images
 
 - **按实际 token 计费**：输入 2 元/百万 tokens、输出 8 元/百万 tokens，×1.3 上浮，
   **最低 10 积分**（0.10 元）；调用前预扣 40 积分，成功后多退少补。
-- 官方示例 1036 输入 + 18742 输出 ≈ 19.76 积分；简单图触底 10 积分。
+- 典型用量示例 1036 输入 + 18742 输出 ≈ 19.76 积分；简单图触底 10 积分。
 - 同步调用最长约 570s（后端上游超时 480s）；复杂图可能接近上限，超时会自动退款。
 - 输出截断（`finish_reason=length`）按失败处理并退款，换简单图或提高 `--max-new-tokens`。
 - 输入图由上游重绘/矢量化，不保证逐像素还原。

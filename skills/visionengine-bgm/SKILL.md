@@ -143,7 +143,7 @@ python <skill>/scripts/analyze.py 视频.mp4 bgm/<项目名>/an
 - **不超预算渲染**：`doctor.py` 的 `Budget` 是硬上限（4GB FC 单次 5min，舒适 3min；10min 需 8GB+）。超长素材先剪短/分段/提内存，不要改 `pipeline.py` 或绕过检查。
 - **同一容器不并发**：一次只跑一个 render，`--jobs 1`；第二个 render 会被锁拒绝，等前一个结束再重试。
 - **宽高比**：`mux.py` / `cut.py` 默认保持源比例；交付前用 ffprobe 确认竖屏没有被拉成 16:9。
-- 素材版权：只用公有领域（NASA 等）或明确可商用的素材（Pexels 授权等）。
+- 素材版权：只用公有领域（NASA 等）或明确可商用的素材（保留可商用授权说明）。
 
 ## 文件
 

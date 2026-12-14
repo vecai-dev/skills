@@ -1,11 +1,11 @@
 ---
 name: visionengine
-description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、图片/视频 AI 抠像（MODNet 去背景，无损 alpha）、图片转可编辑 SVG（Unlimited-SVG 矢量化：照片/插画/书法/科研图表/CAD/建筑户型图）、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型/音效/背景音乐/开源 Remotion 模板/管理员整包上传的资源包）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、抠像/去背景、把图片转成 SVG 或矢量化、给视频配音、克隆音色、做数字人、生成字幕或转写、找字体或图库素材、找音效或背景音乐、找 Remotion 模板或资源包、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
+description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、图片/视频 AI 抠像（去背景，无损 alpha）、图片转可编辑 SVG（矢量化：照片/插画/书法/科研图表/CAD/建筑户型图）、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型/音效/背景音乐/开源 Remotion 模板/管理员整包上传的资源包）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、抠像/去背景、把图片转成 SVG 或矢量化、给视频配音、克隆音色、做数字人、生成字幕或转写、找字体或图库素材、找音效或背景音乐、找 Remotion 模板或资源包、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
 license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或 PATH 上已有的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "2.8.0"
+  version: "2.8.1"
   homepage: "https://www.visionengine-tech.com"
 ---
 
@@ -74,7 +74,7 @@ python <skill>/scripts/ve.py render context
 | `audio` | `tts` `voices` | 语音合成 / 音色目录 | ³ |
 | `subtitle` | `generate` `align` | 字幕生成 / 强制对齐 | ³ |
 | `video` | `img2video\|text2video\|style-transfer\|recognize` × `submit\|query` | 视频生成与理解 | ⁴ |
-| `matting` | `submit` / `query` | 图片/视频 AI 抠像（MODNet，无损 alpha） | ⁹ |
+| `matting` | `submit` / `query` | 图片/视频 AI 抠像（无损 alpha） | ⁹ |
 | `svg` | `generate` | 图片转可编辑 SVG（照片/插画/书法/图表/CAD/户型图） | ¹⁰ |
 | `dh` | `clone\|voice\|lipsync` × `submit\|query` | 音色克隆 / 克隆音色合成 / 对口型 | ⁵ |
 | `files` | `workspaces` `quota` `create` `get` `rename` `install` `upload-project` `list` `read` `upload` `save` `download` `delete` | Remotion 工作区文件（VECONLINE/本地） | ⁶ |
@@ -134,7 +134,7 @@ python <skill>/scripts/ve.py matting query --task-id <id> --wait
 
 - 图片：输出无损 RGBA `matte.png`；视频：默认无损单通道 FFV1 alpha `.mkv`，
   可选 PNG 序列 zip 或 ProRes 4444。
-- 同一套 MODNet 模型、fp32、全帧、全分辨率，不降质；工作区路径可直接传。
+- 同一套抠像模型、fp32、全帧、全分辨率，不降质；工作区路径可直接传。
 - 视频上限 3 分钟；结果默认下载到 `public/images` / `public/videos`。
 
 ### 3.2 图片转可编辑 SVG（svg）
@@ -145,7 +145,7 @@ python <skill>/scripts/ve.py svg generate --image photo.jpg --temperature 0.6
 python <skill>/scripts/ve.py svg generate --image logo.png --out public/images
 ```
 
-- 一次同步调用，后端代理百度千帆托管的 `unlimited-svg`；把位图逐笔重绘为结构化、可编辑、
+- 一次同步调用，由平台后端完成图片矢量化；把位图逐笔重绘为结构化、可编辑、
   无损缩放的 `.svg`（不是简单描边）。
 - **适用场景**：风景/场景照片、人物/角色插画、书法/文字图形、科研图表/论文插图、
   CAD 工程图、建筑户型图；常用于科研配图、设计资产生产、工程制图数字化、印刷出版与创意设计。
@@ -216,7 +216,7 @@ python <skill>/scripts/ve.py render download --task-id <id> --out ./ve-output
 
 ### 7. 公共资源（字体 / 图片 / 视频 / 3D / 音效 / 背景音乐 / 模板 / 资源包）
 
-**优先用平台资源库，不要用 `@remotion/google-fonts` 或外网图库**：渲染集群访问外网慢、
+**优先用平台资源库，不要依赖外部字体包或外网图库**：渲染集群访问外网慢、
 经常 404；资源库在平台 CDN 上，可以落到 `public/` 后离线渲染。
 
 ```bash
@@ -229,12 +229,12 @@ python <skill>/scripts/ve.py resources search --kind image --tags 城市,夜景
 python <skill>/scripts/ve.py resources download --id-or-slug city-night-001   # → public/images/
 
 python <skill>/scripts/ve.py resources search --kind sfx --query 转场
-python <skill>/scripts/ve.py resources download --id-or-slug mixkit-sfx-1492  # → public/sfx/
+python <skill>/scripts/ve.py resources download --id-or-slug SFX_RESOURCE_ID  # → public/sfx/
 python <skill>/scripts/ve.py resources search --kind music --tags 卡点,电音
-python <skill>/scripts/ve.py resources download --id-or-slug mixkit-music-738 # → public/music/
+python <skill>/scripts/ve.py resources download --id-or-slug MUSIC_RESOURCE_ID # → public/music/
 
 python <skill>/scripts/ve.py resources search --kind template --query 模板
-python <skill>/scripts/ve.py resources download --id-or-slug github-template-remotion-dev-template-three
+python <skill>/scripts/ve.py resources download --id-or-slug TEMPLATE_SLUG
 
 # 管理员整包上传的资源包：标识符 + 包内相对路径，不按 kind 分类
 python <skill>/scripts/ve.py resources packs
@@ -262,8 +262,8 @@ python <skill>/scripts/ve.py matting query --task-id <id> --wait
   `png_zip` 或 `prores4444`。
 - VECONLINE / VECSKILL 下 MCP 自动识别运行环境，结果由 worker 直接写入当前 NAS 工作区的
   `public/images/` 或 `public/videos/`；`query` 返回 `workspacePath`，不会重复下载。
-- standalone 下结果走 Supabase 签名 URL，CLI 默认下载到 `--out` 或 `./ve-output`。
-- 视频上限 180 秒；质量固定为 MODNet v1 fp32，不降分辨率、不隔帧、不量化。
+- standalone 下结果走平台签名 URL，CLI 默认下载到 `--out` 或 `./ve-output`。
+- 视频上限 180 秒；质量固定为 fp32，不降分辨率、不隔帧、不量化。
 
 ## 通用约定
 

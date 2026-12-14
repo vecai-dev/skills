@@ -52,7 +52,7 @@ delivery key：新增 key 要改 DB check、TS union、ve-admin 常量和 FlowLi
 ```dockerfile
 RUN apk add --no-cache fluidsynth \
  && python3 -m venv /opt/ve-bgm/venv \
- && PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ \
+ && PIP_INDEX_URL=${PIP_INDEX_URL:-https://pypi.org/simple/} \
     /opt/ve-bgm/venv/bin/pip install --no-cache-dir --only-binary=:all: \
       numpy==2.2.6 scipy==1.18.1 pillow==13.0.0 soundfile==0.14.0
 ```

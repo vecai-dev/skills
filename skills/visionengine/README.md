@@ -59,7 +59,7 @@ python <skill>/scripts/ve.py resources search --kind template --query 模板
 | `audio` | `tts` `voices` | 语音合成 / 音色目录 |
 | `subtitle` | `generate` `align` | 字幕生成 / 强制对齐 |
 | `video` | `img2video` `text2video` `style-transfer` `recognize` × `submit`/`query` | 视频生成与理解 |
-| `matting` | `submit` / `query` | 图片/视频 AI 抠像（MODNet，无损 alpha） |
+| `matting` | `submit` / `query` | 图片/视频 AI 抠像（无损 alpha） |
 | `dh` | `clone` / `voice` / `lipsync` × `submit`/`query` | 音色克隆 / 克隆音色合成 / 对口型 |
 | `files` | `workspaces` `quota` `create` `get` `rename` `install` `upload-project` `list` `read` `upload` `save` `download` `delete` | Remotion 工作区文件（VECONLINE/本地） |
 | `render` | `context` `detect` `submit` `query` `wait` `list` `cancel` `retry` `download` `run` | Remotion 云端渲染 |
