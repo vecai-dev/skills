@@ -25,6 +25,9 @@ SPECS = {
     "audio-tts": ServerSpec(
         "audio-tts", "@visionengine/audio-tts", "ve-audio-tts", "语音合成"
     ),
+    "audio-generate": ServerSpec(
+        "audio-generate", "@visionengine/audio-generate", "ve-audio-generate", "音频生成"
+    ),
     "subtitle-generate": ServerSpec(
         "subtitle-generate", "@visionengine/subtitle-generate", "ve-subtitle-generate", "字幕"
     ),
@@ -79,6 +82,7 @@ TIMEOUTS = {
     "initialize": 120.0,
     "image": 180.0,
     "tts": 600.0,
+    "audio-generate": 620.0,
     "subtitle": 700.0,
     "video-submit": 120.0,
     "video-query": 120.0,

@@ -345,7 +345,123 @@ def cmd_audio(args):
         emit({"success": True, "local_path": local, "raw": parsed})
         return
 
+    if action == "generate":
+        api_key = _key()
+        ref_audios = [
+            prepare_media_input(value, ctx, "audio")
+            for value in (getattr(args, "reference_audio", None) or [])
+        ]
+        payload = {
+            "prompt": args.prompt,
+            "outputFormat": args.format,
+            "outputDir": str(ctx.output_dir),
+            **({"referenceAudios": ref_audios} if ref_audios else {}),
+            **(
+                {"referenceImage": prepare_media_input(args.reference_image, ctx, "image")}
+                if getattr(args, "reference_image", None)
+                else {}
+            ),
+            **(
+                {"referenceVideo": prepare_media_input(args.reference_video, ctx, "video")}
+                if getattr(args, "reference_video", None)
+                else {}
+            ),
+            **({"sampleRate": args.sample_rate} if getattr(args, "sample_rate", None) is not None else {}),
+            **({"speechRate": args.speech_rate} if getattr(args, "speech_rate", None) is not None else {}),
+            **({"loudnessRate": args.loudness_rate} if getattr(args, "loudness_rate", None) is not None else {}),
+            **({"pitchRate": args.pitch_rate} if getattr(args, "pitch_rate", None) is not None else {}),
+            **({"include": args.include} if getattr(args, "include", None) else {}),
+            **({"modelId": args.model} if getattr(args, "model", None) else {}),
+        }
+        parsed, _ = call(
+            "audio-generate",
+            "audio_generate",
+            payload,
+            ctx,
+            api_key,
+            timeout=TIMEOUTS["audio-generate"],
+        )
+        emit({"success": True, "local_paths": _audio_result_paths(parsed), "raw": parsed})
+        return
+
+    if action == "separate":
+        api_key = _key()
+        payload = {
+            "prompt": args.prompt,
+            "audio": prepare_media_input(args.audio, ctx, "audio"),
+            "outputFormat": args.format,
+            "outputDir": str(ctx.output_dir),
+            **({"sampleRate": args.sample_rate} if getattr(args, "sample_rate", None) is not None else {}),
+            **({"modelId": args.model} if getattr(args, "model", None) else {}),
+        }
+        parsed, _ = call(
+            "audio-generate",
+            "audio_separate",
+            payload,
+            ctx,
+            api_key,
+            timeout=TIMEOUTS["audio-generate"],
+        )
+        emit({"success": True, "local_paths": _audio_result_paths(parsed), "raw": parsed})
+        return
+
+    if action == "dub":
+        api_key = _key()
+        glossaries = []
+        for raw in getattr(args, "glossary", None) or []:
+            if "=" in raw:
+                source, target = raw.split("=", 1)
+            else:
+                source, target = raw, None
+            entry = {"source": source.strip()}
+            if target and target.strip():
+                entry["target"] = target.strip()
+            glossaries.append(entry)
+        include = getattr(args, "include", None)
+        if include is None and getattr(args, "no_video", False):
+            include = []
+        payload = {
+            "video": prepare_media_input(args.video, ctx, "video"),
+            "targetLanguage": args.target_language,
+            "outputFormat": args.format,
+            "outputDir": str(ctx.output_dir),
+            **(
+                {"customSubtitle": prepare_media_input(args.custom_subtitle, ctx, "audio")}
+                if getattr(args, "custom_subtitle", None)
+                else {}
+            ),
+            **({"dialogueEnhancement": args.dialogue_enhancement} if getattr(args, "dialogue_enhancement", None) else {}),
+            **({"glossaries": glossaries} if glossaries else {}),
+            **({"include": include} if include is not None else {}),
+            **({"sampleRate": args.sample_rate} if getattr(args, "sample_rate", None) is not None else {}),
+            **({"modelId": args.model} if getattr(args, "model", None) else {}),
+        }
+        parsed, _ = call(
+            "audio-generate",
+            "audio_dub",
+            payload,
+            ctx,
+            api_key,
+            timeout=TIMEOUTS["audio-generate"],
+        )
+        emit({"success": True, "local_paths": _audio_result_paths(parsed), "raw": parsed})
+        return
+
     raise VeError(f"未知的 audio 命令：{action}", code="UNKNOWN_ACTION")
+
+
+def _audio_result_paths(parsed):
+    if not isinstance(parsed, dict):
+        return []
+    paths = []
+    for key in ("audios", "subtitles", "subtitlesSource"):
+        for item in parsed.get(key) or []:
+            if isinstance(item, dict) and item.get("localPath"):
+                paths.append(item["localPath"])
+    video = parsed.get("video")
+    if isinstance(video, dict) and video.get("localPath"):
+        paths.append(video["localPath"])
+    return paths
 
 
 def _emit_voices(args):

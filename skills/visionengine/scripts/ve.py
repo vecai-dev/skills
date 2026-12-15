@@ -198,6 +198,55 @@ def build_parser():
     p.add_argument("--gender", choices=["male", "female"])
     p.add_argument("--offline", action="store_true", help="只读随包音色目录")
 
+    dub_languages = [
+        "zh", "en", "ja", "ko", "de", "fr", "pt-BR", "th", "id", "vi",
+        "ms", "fil", "it", "ru", "nl", "pl", "tr", "sv", "es-ES", "es-MX",
+        "ar", "pt-PT", "fi", "da", "no", "cs", "hu", "el", "ro", "hi",
+    ]
+    audio_formats = ["mp3", "wav", "pcm", "ogg_opus"]
+    sample_rates = [8000, 16000, 24000, 32000, 44100, 48000]
+
+    p = _leaf(audio_sub, "generate", help_text="文生音频 / 多模态参考生音频")
+    p.add_argument("--prompt", required=True, help="描述人声/台词/音乐/环境声/音效/时间线")
+    p.add_argument("--reference-audio", dest="reference_audio", action="append",
+                   help="参考音频（本地文件/URL/音色ID），可重复，最多 6 段")
+    p.add_argument("--reference-image", dest="reference_image", help="参考图片（本地文件或 URL，与音视频互斥）")
+    p.add_argument("--reference-video", dest="reference_video", help="参考视频（本地文件或 URL）")
+    p.add_argument("--format", default="mp3", choices=audio_formats)
+    p.add_argument("--sample-rate", dest="sample_rate", type=int, choices=sample_rates)
+    p.add_argument("--speech-rate", dest="speech_rate", type=int)
+    p.add_argument("--loudness-rate", dest="loudness_rate", type=int)
+    p.add_argument("--pitch-rate", dest="pitch_rate", type=int)
+    p.add_argument("--include", action="append",
+                   choices=["video_url", "subtitles.srt", "subtitles.jsonl"])
+    p.add_argument("--model")
+    _add_output(p)
+
+    p = _leaf(audio_sub, "separate", help_text="音频分轨（最多 6 条音轨）")
+    p.add_argument("--audio", required=True, help="待分轨音频（本地文件或 URL）")
+    p.add_argument("--prompt", required=True, help="分轨要求，如“分成人声、背景音乐、音效三轨”")
+    p.add_argument("--format", default="mp3", choices=audio_formats)
+    p.add_argument("--sample-rate", dest="sample_rate", type=int, choices=sample_rates)
+    p.add_argument("--model")
+    _add_output(p)
+
+    p = _leaf(audio_sub, "dub", help_text="视频翻配（自动翻译或按字幕配音）")
+    p.add_argument("--video", required=True, help="待翻配视频（本地文件或 URL）")
+    p.add_argument("--target-language", dest="target_language", required=True, choices=dub_languages)
+    p.add_argument("--custom-subtitle", dest="custom_subtitle",
+                   help="目标语言 SRT 字幕（本地文件或 URL；传入后跳过翻译）")
+    p.add_argument("--dialogue-enhancement", dest="dialogue_enhancement",
+                   choices=["off", "low", "medium", "high"])
+    p.add_argument("--glossary", action="append", help="术语/热词，格式 源词=目标词 或 热词（可重复，最多 20）")
+    p.add_argument("--include", action="append",
+                   choices=["video_url", "subtitles.srt", "subtitles.jsonl",
+                            "subtitles_source.srt", "subtitles_source.jsonl"])
+    p.add_argument("--no-video", dest="no_video", action="store_true", help="不返回翻配视频，仅返回音频/字幕")
+    p.add_argument("--format", default="mp3", choices=audio_formats)
+    p.add_argument("--sample-rate", dest="sample_rate", type=int, choices=sample_rates)
+    p.add_argument("--model")
+    _add_output(p)
+
     # ---- subtitle -----------------------------------------------
     subtitle = groups.add_parser("subtitle", parents=[common], help="字幕生成与强制对齐")
     subtitle_sub = subtitle.add_subparsers(dest="action", required=True, metavar="<命令>")

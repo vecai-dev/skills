@@ -1,11 +1,11 @@
 ---
 name: visionengine
-description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、图片/视频 AI 抠像（去背景，无损 alpha）、图片转可编辑 SVG（矢量化：照片/插画/书法/科研图表/CAD/建筑户型图）、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型/音效/背景音乐/开源 Remotion 模板/管理员整包上传的资源包）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、抠像/去背景、把图片转成 SVG 或矢量化、给视频配音、克隆音色、做数字人、生成字幕或转写、找字体或图库素材、找音效或背景音乐、找 Remotion 模板或资源包、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
+description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、图片/视频 AI 抠像（去背景，无损 alpha）、图片转可编辑 SVG（矢量化：照片/插画/书法/科研图表/CAD/建筑户型图）、语音合成与音色克隆、音频生成（文生音频/多模态参考生音频/音频分轨/视频翻配）、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型/音效/背景音乐/开源 Remotion 模板/管理员整包上传的资源包）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、抠像/去背景、把图片转成 SVG 或矢量化、给视频配音、克隆音色、生成创意音频/音效/配乐、音频分轨、视频翻配（翻译配音）、做数字人、生成字幕或转写、找字体或图库素材、找音效或背景音乐、找 Remotion 模板或资源包、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
 license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或 PATH 上已有的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "2.8.1"
+  version: "2.9.0"
   homepage: "https://www.visionengine-tech.com"
 ---
 
@@ -71,7 +71,7 @@ python <skill>/scripts/ve.py render context
 |---|---|---|---|
 | `env` | `env` / `env --probe` | 诊断运行环境、MCP、Key | ¹ |
 | `image` | `generate` `edit` `edit-advanced` `generate-from-images` `recognize` `prompt-reverse` | 图片生成/编辑/识别/反推 | ² |
-| `audio` | `tts` `voices` | 语音合成 / 音色目录 | ³ |
+| `audio` | `tts` `voices` `generate` `separate` `dub` | 语音合成 / 音色目录 / 音频生成 / 音频分轨 / 视频翻配 | ³ |
 | `subtitle` | `generate` `align` | 字幕生成 / 强制对齐 | ³ |
 | `video` | `img2video\|text2video\|style-transfer\|recognize` × `submit\|query` | 视频生成与理解 | ⁴ |
 | `matting` | `submit` / `query` | 图片/视频 AI 抠像（无损 alpha） | ⁹ |
@@ -103,6 +103,9 @@ python <skill>/scripts/ve.py image prompt-reverse --image a.png --output-languag
 ```bash
 python <skill>/scripts/ve.py audio voices --gender female
 python <skill>/scripts/ve.py audio tts --text "你好，欢迎使用视擎" --speaker zh_female_vv_uranus_bigtts
+python <skill>/scripts/ve.py audio generate --prompt "女声旁白，钢琴配乐，播报开场白……"
+python <skill>/scripts/ve.py audio separate --audio mix.wav --prompt "分成人声、背景音乐、音效三轨"
+python <skill>/scripts/ve.py audio dub --video talk.mp4 --target-language en
 python <skill>/scripts/ve.py subtitle generate --audio talk.mp4 --language zh-CN
 ```
 

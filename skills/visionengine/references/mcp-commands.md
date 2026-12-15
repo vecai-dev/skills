@@ -11,6 +11,7 @@
 | `image-edit` | `@visionengine/image-edit` | `ve-image-edit` | `edit` |
 | `image-recognize` | `@visionengine/image-recognize` | `ve-image-recognize` | `visual` `text` `prompt_reverse` |
 | `audio-tts` | `@visionengine/audio-tts` | `ve-audio-tts` | `tts` `list-voices` |
+| `audio-generate` | `@visionengine/audio-generate` | `ve-audio-generate` | `audio_generate` `audio_separate` `audio_dub` |
 | `subtitle-generate` | `@visionengine/subtitle-generate` | `ve-subtitle-generate` | `subtitle_generate` `subtitle_align` |
 | `video-style-transfer` | `@visionengine/video-style-transfer` | `ve-video-style-transfer` | `submit` `query` |
 | `img2video` | `@visionengine/img2video` | `ve-img2video` | `submit` `query` |
@@ -41,6 +42,9 @@
 | `image prompt-reverse` | image-recognize | `prompt_reverse` | `imagePath` `outputLanguage` `userPrompt` |
 | `audio tts` | audio-tts | `tts` | `text` `speaker` `format` `sampleRate` `speechRate` `loudnessRate` `emotion` `emotionScale` `pitch` `contextTexts` `explicitLanguage` `disableMarkdownFilter` `outputPath` |
 | `audio voices` | audio-tts | `list-voices` | `language`；`--offline` 只读本地目录 |
+| `audio generate` | audio-generate | `audio_generate` | `prompt` `referenceAudios` `referenceImage` `referenceVideo` `outputFormat` `sampleRate` `speechRate` `loudnessRate` `pitchRate` `include` `modelId` `outputDir` |
+| `audio separate` | audio-generate | `audio_separate` | `prompt` `audio` `outputFormat` `sampleRate` `modelId` `outputDir` |
+| `audio dub` | audio-generate | `audio_dub` | `video` `targetLanguage` `customSubtitle` `dialogueEnhancement` `glossaries` `include` `outputFormat` `sampleRate` `modelId` `outputDir` |
 | `subtitle generate` | subtitle-generate | `subtitle_generate` | `audioPath` `language` `wordsPerLine` `maxLines` `useItn` `captionType` `usePunc` `useDdc` `withSpeakerInfo` |
 | `subtitle align` | subtitle-generate | `subtitle_align` | `audioPath` `subtitleText` `captionType` `staPuncMode` |
 | `video img2video submit` | img2video | `submit` | `imagePath` `prompt` `negativePrompt` `audioPath` `duration` `resolution` `audio` `shotType` `promptExtend` `watermark` `seed` |

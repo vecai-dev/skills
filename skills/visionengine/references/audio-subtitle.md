@@ -3,6 +3,9 @@
 目录
 - [audio voices](#audio-voices)
 - [audio tts](#audio-tts)
+- [audio generate](#audio-generate)
+- [audio separate](#audio-separate)
+- [audio dub](#audio-dub)
 - [subtitle generate](#subtitle-generate)
 - [subtitle align](#subtitle-align)
 - [常见错误](#常见错误)
@@ -43,6 +46,74 @@ python <skill>/scripts/ve.py audio tts --text "..." --speaker zh_male_m191_uranu
 
 产物默认落 `./ve-output/tts-<时间戳>.<ext>`；`--out` 可覆盖。
 
+## audio generate
+
+文生音频 / 多模态参考生音频（提示词可描述人声、台词、配乐、环境声、音效与时间线）。
+
+```bash
+python <skill>/scripts/ve.py audio generate --prompt "女声旁白，钢琴配乐，播报开场白"
+python <skill>/scripts/ve.py audio generate --prompt "旁白用 @音频1 的音色……" \
+  --reference-audio voice.wav --reference-video scene.mp4 \
+  --include video_url --include subtitles.srt
+python <skill>/scripts/ve.py audio generate --prompt "旁白，年轻女声" \
+  --reference-audio zh_female_vv_uranus_bigtts
+```
+
+| 参数 | 取值 | 说明 |
+|---|---|---|
+| `--prompt` | 必填，≤10000 字 | 声音与内容描述 |
+| `--reference-audio` | 本地文件 / URL / 音色 ID | 可重复，最多 6 段；音色 ID 可用 `audio voices` 查询，自动转为 `speaker://` |
+| `--reference-image` | 本地文件 / URL | 1 张，与参考音视频互斥 |
+| `--reference-video` | 本地文件 / URL | 1 段；含参考视频按 6 倍档计费 |
+| `--format` | `mp3 \| wav \| pcm \| ogg_opus` | 默认 mp3 |
+| `--sample-rate` | 8000–48000 | `ogg_opus` 仅支持 48000 |
+| `--speech-rate` / `--loudness-rate` | -50–100 | 可选 |
+| `--pitch-rate` | -12–12 | 可选 |
+| `--include` | `video_url` `subtitles.srt` `subtitles.jsonl` | 可重复；`video_url` 需有参考视频 |
+
+产物落 `./ve-output/`（`generate-*.mp3`，有参考视频+`video_url` 时另有 `*-video.mp4` 与 `*-subtitles-*.srt`）。
+
+## audio separate
+
+把一段音频拆成最多 6 条音轨（人声/音效/背景音乐/复合轨）。
+
+```bash
+python <skill>/scripts/ve.py audio separate --audio mix.wav \
+  --prompt "分成人声、背景音乐、音效三轨"
+```
+
+| 参数 | 取值 | 说明 |
+|---|---|---|
+| `--audio` | 本地文件 / URL | 2–360 秒，wav/mp3，≤90MB |
+| `--prompt` | 必填 | 分轨要求；可要求把多个类别合并成复合轨 |
+| `--format` / `--sample-rate` | 同 `audio generate` | 不支持语速/音量/音调 |
+
+每条产物命名为 `separate-*-track-<n>-<type>.<ext>`，返回中带 `type`（`speaker`/`sfx`/`bgm`/`composite`）与 `description`。
+
+## audio dub
+
+视频翻配：自动翻译源视频语音并配音，或用外部目标语言 SRT 字幕配音。
+
+```bash
+python <skill>/scripts/ve.py audio dub --video talk.mp4 --target-language en
+python <skill>/scripts/ve.py audio dub --video talk.mp4 --target-language fr \
+  --custom-subtitle fr.srt --dialogue-enhancement medium --no-video
+python <skill>/scripts/ve.py audio dub --video talk.mp4 --target-language en \
+  --glossary "火山方舟=ModelArk" --glossary "视擎科技" --include subtitles.srt
+```
+
+| 参数 | 取值 | 说明 |
+|---|---|---|
+| `--video` | 本地文件 / URL | 4–360 秒，mp4/mov，≤200MB |
+| `--target-language` | 30 种语言代码 | 必填：`zh en ja ko de fr pt-BR th id vi ms fil it ru nl pl tr sv es-ES es-MX ar pt-PT fi da no cs hu el ro hi` |
+| `--custom-subtitle` | 本地 SRT / URL | 与 `--glossary` 互斥；传入后跳过翻译且不返回字幕 |
+| `--glossary` | `源词=目标词` 或 `热词` | 可重复，最多 20 条 |
+| `--dialogue-enhancement` | `off \| low \| medium \| high` | 人声增强，默认 off |
+| `--include` | 五类附加产物 | 默认返回 `video_url`；`--no-video` 仅返回音频/字幕 |
+| `--format` / `--sample-rate` | 同 `audio generate` | 不支持语速/音量/音调 |
+
+产物：`dub-*-audio-1.<ext>`、`dub-*-video.mp4`、`dub-*-subtitles-*.srt`、`dub-*-subtitles-source-*.srt`。
+
 ## subtitle generate
 
 ```bash
@@ -77,6 +148,8 @@ python <skill>/scripts/ve.py subtitle align --audio voice.mp3 --text-file transc
 |---|---|
 | `MISSING_API_KEY` | VECSKILL 走平台授权卡；本地 / VECONLINE 先向用户询问 Key，再以 `VEC_AI_API_KEY=...` 重试 |
 | TTS 返回错误 | 文本含不支持字符（过长/纯符号），或音色 ID 拼错 |
+| 音频生成超时 | 长音频/视频需数分钟；检查 FC 函数超时与 `REQUEST_TIMEOUT_MS`，重试前确认未重复扣费 |
+| 参考图片报互斥 | `--reference-image` 不能与 `--reference-audio` / `--reference-video` 同用 |
 | 字幕一直没有 `utterances` | 音频无人声（纯音乐/静音），或语言参数与音频不匹配 |
 | `subtitle align` 参数错误 | 必须给 `--caption-type speech|singing` 与逐字稿 |
 | 字幕文件没落盘 | MCP 未返回 `subtitleFile`；先看 stderr/`VE_DEBUG=1` |
