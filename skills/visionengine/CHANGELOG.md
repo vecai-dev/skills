@@ -2,6 +2,14 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.9.1 — 2026-12-15
+
+补充音频生成能力边界与提示词指引：
+
+- 新增 `references/audio-prompt-templates.md`：完整声场、纯口播干声、音频分轨与 6 轨复杂拆分模板，以及台词时间窗、排他声明、音效描写等铁律
+- `references/audio-subtitle.md` 明确 6 分钟上限、提示词驱动特性、纯口播建议用 TTS、视频翻配不自动对口型、分轨依赖提示词定义等边界
+- `SKILL.md` 参考文件列表加入音频提示词模板
+
 ## 2.9.0 — 2026-12-15
 
 新增音频生成能力（`@visionengine/audio-generate` MCP）：

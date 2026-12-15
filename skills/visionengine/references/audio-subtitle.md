@@ -6,6 +6,7 @@
 - [audio generate](#audio-generate)
 - [audio separate](#audio-separate)
 - [audio dub](#audio-dub)
+- [音频提示词模板](#音频提示词模板)
 - [subtitle generate](#subtitle-generate)
 - [subtitle align](#subtitle-align)
 - [常见错误](#常见错误)
@@ -73,6 +74,14 @@ python <skill>/scripts/ve.py audio generate --prompt "旁白，年轻女声" \
 
 产物落 `./ve-output/`（`generate-*.mp3`，有参考视频+`video_url` 时另有 `*-video.mp4` 与 `*-subtitles-*.srt`）。
 
+能力边界与提示词要点：
+
+- 单次最长 6 分钟；提示词驱动，台词、时间窗、声线、排他要求要写清，否则可能加入多余配乐/音效
+- 文本生成是效果最稳的玩法，适合广播剧、有声书、带配乐/音效的内容型口播
+- 纯干声口播、逐字稿、数字人驱动优先用 `audio tts` / `voice_clone`
+- 参考视频只生成/替换音频，不改变口型
+- 详细模板见[音频提示词模板](audio-prompt-templates.md)
+
 ## audio separate
 
 把一段音频拆成最多 6 条音轨（人声/音效/背景音乐/复合轨）。
@@ -89,6 +98,9 @@ python <skill>/scripts/ve.py audio separate --audio mix.wav \
 | `--format` / `--sample-rate` | 同 `audio generate` | 不支持语速/音量/音调 |
 
 每条产物命名为 `separate-*-track-<n>-<type>.<ext>`，返回中带 `type`（`speaker`/`sfx`/`bgm`/`composite`）与 `description`。
+
+- 最多 6 轨；分轨质量取决于提示词对每轨“包含什么、排除什么”的定义
+- 6 轨或按性别/乐器等复杂拆分可能需要重试，偶有轻微串轨；提示词模板见[音频提示词模板](audio-prompt-templates.md)
 
 ## audio dub
 
@@ -113,6 +125,14 @@ python <skill>/scripts/ve.py audio dub --video talk.mp4 --target-language en \
 | `--format` / `--sample-rate` | 同 `audio generate` | 不支持语速/音量/音调 |
 
 产物：`dub-*-audio-1.<ext>`、`dub-*-video.mp4`、`dub-*-subtitles-*.srt`、`dub-*-subtitles-source-*.srt`。
+
+- 支持 30 种语言、最长 6 分钟，可还原原视频的音色、情绪并与原 BGM/音效融合
+- **不会自动对口型**：需要口型同步时另接数字人或对口型能力
+
+## 音频提示词模板
+
+`audio generate` 与 `audio separate` 的提示词建议采用结构化写法：全局设定、角色声线、显式排他声明、全程铺底轨、分段时间轴。常用模板（完整声场、纯口播干声、分轨、复杂 6 轨）与撰写铁律见
+[音频提示词模板](audio-prompt-templates.md)。
 
 ## subtitle generate
 

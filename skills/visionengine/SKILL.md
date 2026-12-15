@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或 PATH 上已有的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "2.9.0"
+  version: "2.9.1"
   homepage: "https://www.visionengine-tech.com"
 ---
 
@@ -294,6 +294,7 @@ python <skill>/scripts/ve.py matting query --task-id <id> --wait
 8. [公共资源库参数](references/resources.md)
 9. [图片/视频抠像参数](references/matting.md)
 10. [图片转 SVG 参数](references/svg.md)
+11. [音频提示词模板](references/audio-prompt-templates.md)
 
 ```non-md
 - [CLI 入口](scripts/ve.py)
