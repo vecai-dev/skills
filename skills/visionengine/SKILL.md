@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或 PATH 上已有的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "2.9.1"
+  version: "2.9.2"
   homepage: "https://www.visionengine-tech.com"
 ---
 
@@ -103,13 +103,14 @@ python <skill>/scripts/ve.py image prompt-reverse --image a.png --output-languag
 ```bash
 python <skill>/scripts/ve.py audio voices --gender female
 python <skill>/scripts/ve.py audio tts --text "你好，欢迎使用视擎" --speaker zh_female_vv_uranus_bigtts
-python <skill>/scripts/ve.py audio generate --prompt "女声旁白，钢琴配乐，播报开场白……"
+python <skill>/scripts/ve.py audio generate --prompt "女声旁白，钢琴配乐，播报开场白……"  # 旁白听感/情绪优先
 python <skill>/scripts/ve.py audio separate --audio mix.wav --prompt "分成人声、背景音乐、音效三轨"
 python <skill>/scripts/ve.py audio dub --video talk.mp4 --target-language en
 python <skill>/scripts/ve.py subtitle generate --audio talk.mp4 --language zh-CN
 ```
 
 字幕 MCP 内部同步轮询；`--no-wait` 无法提前返回。字幕文件会落到 `./ve-output`。
+旁白配音选择：追求真人感、情绪层次时用 `audio generate`（纯口播时用干声模板 + 参考音色）；要求逐字准确、低成本、数字人口型驱动或频繁改字时用 `audio tts` / `voice_clone`。
 
 ### 3. 视频与数字人
 

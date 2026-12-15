@@ -47,6 +47,8 @@ python <skill>/scripts/ve.py audio tts --text "..." --speaker zh_male_m191_uranu
 
 产物默认落 `./ve-output/tts-<时间戳>.<ext>`；`--out` 可覆盖。
 
+适用定位：逐字准确、稳定复现、成本敏感的长文本旁白，或驱动数字人口型；如果更看重旁白的真人感和情绪层次，用 `audio generate` 的“纯口播干声”模板配合参考音色。
+
 ## audio generate
 
 文生音频 / 多模态参考生音频（提示词可描述人声、台词、配乐、环境声、音效与时间线）。
@@ -78,7 +80,8 @@ python <skill>/scripts/ve.py audio generate --prompt "旁白，年轻女声" \
 
 - 单次最长 6 分钟；提示词驱动，台词、时间窗、声线、排他要求要写清，否则可能加入多余配乐/音效
 - 文本生成是效果最稳的玩法，适合广播剧、有声书、带配乐/音效的内容型口播
-- 纯干声口播、逐字稿、数字人驱动优先用 `audio tts` / `voice_clone`
+- **旁白/口播听感优先时优先用本服务**：情绪、呼吸、语气和真人感明显强于 TTS；纯旁白配合“纯口播干声”模板 + `--reference-audio` 固定音色
+- **逐字准确、低成本、数字人驱动或需要频繁改字重录时**用 `audio tts` / `voice_clone`；新服务偶尔会增减语气词或改变停顿，字幕严格对齐时需复核
 - 参考视频只生成/替换音频，不改变口型
 - 详细模板见[音频提示词模板](audio-prompt-templates.md)
 
