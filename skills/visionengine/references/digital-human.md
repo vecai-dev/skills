@@ -70,7 +70,8 @@ python <skill>/scripts/ve.py dh lipsync query --task-id <id> --wait --download
 ```
 
 - `--video` 数字人视频、`--audio` 驱动音频；都接受本地路径 / URL / 存储路径。
-- 预扣 500 积分，按输出秒结算；失败自动回滚。
+- 提交时按服务端配置预扣积分（金额以服务端配置为准，成功提交后响应返回 `prechargeCredits`；
+  余额须不低于预扣额，否则直接报额度不足、不会建任务也不会扣费），按输出秒结算；失败自动回滚。
 - 产物为 mp4，`query --download`（默认开）直接落盘到 `./ve-output`。
 
 ## 计费与耗时
@@ -79,7 +80,7 @@ python <skill>/scripts/ve.py dh lipsync query --task-id <id> --wait --download
 |---|---|---|
 | `dh clone` | 免费 | 数十秒 |
 | `dh voice` | 按字数 | 30–180s（首次含 GPU 冷启动约 175s） |
-| `dh lipsync` | 预扣 500，按输出秒结算 | 数分钟 |
+| `dh lipsync` | 按服务端配置预扣（响应返回 `prechargeCredits`），按输出秒结算 | 数分钟 |
 
 ## 常见错误
 
@@ -90,3 +91,4 @@ python <skill>/scripts/ve.py dh lipsync query --task-id <id> --wait --download
 | 本地视频/音频上传失败 | 没有可用 VECONLINE 工作区，或 `VE_WORKSPACE_ID` 缺失；先 `files create/upload-project` |
 | 合成耗时很久 | GPU 冷启动约 175s，属正常；用 `--wait-timeout 480` 轮询 |
 | 音频 URL 打不开 | 签名 URL 约 1h 过期；用 `resultStoragePath` 重新取，或重跑 query |
+| `dh lipsync` 报额度不足（`INSUFFICIENT_CREDITS`） | 当前余额低于服务端配置的预扣额（预扣额≠实际成片费用，实际按输出秒结算、多退少补）；本次不会建任务也不会扣费，充值或确认余额足够后再试 |
