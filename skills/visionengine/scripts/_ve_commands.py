@@ -1202,6 +1202,11 @@ def _dh_result(parsed, local_path=None):
         "status": pick(parsed, "status", "taskStatus", "task_status"),
         "local_path": local_path
         or pick(parsed, "outputFilePath", "output_file_path", "local_path"),
+        "precharge_credits": pick(parsed, "prechargeCredits", "precharge_credits"),
+        "precharge_basis": pick(parsed, "prechargeBasis", "precharge_basis"),
+        "estimated_audio_seconds": pick(
+            parsed, "estimatedAudioSeconds", "estimated_audio_seconds"
+        ),
         "result_url": pick(parsed, "resultUrl", "result_url"),
         "result_storage_path": pick(
             parsed, "resultStoragePath", "result_storage_path"
