@@ -24,7 +24,7 @@ python <skill>/scripts/ve_blender.py <command> [options]
 ## 硬规则（必须遵守）
 
 1. **只通过 `ve_blender.py` 访问服务**：禁止绕过脚本直接 `curl` 后端，也不要假设/尝试在本地安装或调用 Blender。云端 Blender 在服务侧，本机只需要 Python 3.9+。
-2. **会话亲和由脚本自动处理**：不要手动伪造、覆盖或指定他人的 `workspaceId` / `ve_studio_sid`；上下文中的 `conv-<uuid>` 会由脚本自动注入 `ve_studio_sid` 请求头。standalone 没有 workspace 时由服务端回退到你的默认亲和键。
+2. **会话亲和由服务端自动处理**：不要手动伪造、覆盖或指定他人的 `workspaceId` / `ve_studio_sid`；`ve_studio_sid` 由服务端按当前 API Key 对应的用户派生，与工作区无关（同一用户始终命中同一会话实例）。
 3. **标准流程**：`doctor` → `capabilities`（看价格/限额）→ `session ensure` → 小步 `exec` → `look` 看图修正 → `checkpoint` → `save` → 按需 `render` → **`session close`**。
 4. **成本透明**：
    - 会话按**实际存续秒数**计费（启动即预扣，关闭时多退少补）；`look` 预览不单独计费，但会占用会话时间。

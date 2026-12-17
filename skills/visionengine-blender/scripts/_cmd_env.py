@@ -3,6 +3,7 @@
 """env / doctor / capabilities / estimate commands."""
 from __future__ import annotations
 
+import os
 import sys
 
 from _client import BlenderClient
@@ -106,9 +107,9 @@ def cmd_doctor(args, ctx: BlenderContext, paths: ProjectPaths):
         "name": "affinity_sid",
         "ok": True,
         "detail": (
-            f"ve_studio_sid will be sent automatically from {ctx.workspace_id_source}"
-            if ctx.workspace_id
-            else "no workspace id in this context; the server will fall back to your default workspace affinity key"
+            "ve_studio_sid 将使用 VE_STUDIO_SID 环境变量"
+            if (os.environ.get("VE_STUDIO_SID") or "").strip()
+            else "服务端按登录用户（API Key）派生用户级 ve_studio_sid，与工作区无关"
         ),
     })
     state = load_state(paths)
@@ -172,7 +173,7 @@ def cmd_capabilities(args, ctx: BlenderContext, paths: ProjectPaths):
     return {
         **caps,
         "base_url": ctx.base_url,
-        "affinity_header": "ve_studio_sid" if ctx.workspace_id else None,
+        "affinity_header": "ve_studio_sid" if (os.environ.get("VE_STUDIO_SID") or "").strip() else None,
     }
 
 

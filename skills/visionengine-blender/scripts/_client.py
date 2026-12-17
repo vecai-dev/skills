@@ -3,12 +3,14 @@
 """Zero-dependency HTTP client for the VisionEngine Blender service.
 
 Only uses urllib.request from the standard library. Sends Authorization: Bearer
-VEC_AI_API_KEY and, when the workspace context has a conv-<uuid> workspace id,
-the automatic ve_studio_sid affinity header. Never logs or persists the key.
+VEC_AI_API_KEY; the server derives the user-level ve_studio_sid affinity key
+from the authenticated user (workspace id is no longer sent as affinity header).
+Never logs or persists the key.
 """
 from __future__ import annotations
 
 import json
+import os
 import socket
 import time
 import urllib.error
@@ -35,8 +37,10 @@ class BlenderClient:
             "Accept": "application/json",
             "User-Agent": USER_AGENT,
         }
-        if self.ctx.workspace_id:
-            headers["ve_studio_sid"] = self.ctx.workspace_id
+        # 可选：运行时/宿主显式注入用户级亲和键；否则由服务端按用户计算。
+        sid = (os.environ.get("VE_STUDIO_SID") or "").strip()
+        if sid:
+            headers["ve_studio_sid"] = sid
         return headers
 
     def request(

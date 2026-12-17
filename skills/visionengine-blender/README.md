@@ -40,7 +40,7 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 | `VE_BLENDER_PROJECT` | cwd 目录名 | 项目名（等价于 `--project`） |
 | `VEC_AI_BLENDER_OUTPUT_DIR` | 按环境 | 最终产物目录覆盖（等价于 `--output-dir`） |
 
-云端（VECONLINE / VECSKILL）会在工作区上下文里自动注入 `VE_WORKSPACE_ID`（`conv-<uuid>`），CLI 会把它作为 `ve_studio_sid` 请求头发送；standalone 没有工作区时不发送该头，由服务端按你的默认工作区兜底，保证同一用户仍稳定命中同一会话实例。
+云端（VECONLINE / VECSKILL）会在工作区上下文里自动注入 `VE_WORKSPACE_ID`（`conv-<uuid>`），仅用于工作区/文件上下文；`ve_studio_sid` 会话亲和键由服务端按登录用户（API Key）派生，同一用户所有工作区/产品命中同一会话实例（若环境变量显式提供 `VE_STUDIO_SID` 则透传该值）。
 
 ## 快速开始
 

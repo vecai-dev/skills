@@ -63,7 +63,7 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 
 ### /visionengine-blender
 
-在云端用无头 Blender 做 3D 建模与渲染：零依赖 Python CLI（仅标准库，无需本机安装 Blender 或 Node.js）。它维持一个有状态的云端 Blender 会话，可以分步执行 `bpy` 代码、用 `look` 渲染低清 Cycles 预览图看图迭代、`checkpoint`/`restore` 回滚、`save` 导出 `.blend`，并按需提交 1080p/4K 的 Cycles GPU 最终渲染（静帧、最多 4 机位或动画帧）。计费透明：会话按实际时长多退少补，渲染按交付单元结算，失败/取消自动退回；`ve_studio_sid` 会话亲和头按工作区上下文自动注入。
+在云端用无头 Blender 做 3D 建模与渲染：零依赖 Python CLI（仅标准库，无需本机安装 Blender 或 Node.js）。它维持一个有状态的云端 Blender 会话，可以分步执行 `bpy` 代码、用 `look` 渲染低清 Cycles 预览图看图迭代、`checkpoint`/`restore` 回滚、`save` 导出 `.blend`，并按需提交 1080p/4K 的 Cycles GPU 最终渲染（静帧、最多 4 机位或动画帧）。计费透明：会话按实际时长多退少补，渲染按交付单元结算，失败/取消自动退回；`ve_studio_sid` 会话亲和键由服务端按用户派生（与工作区无关）。
 
 示例提示词：
 

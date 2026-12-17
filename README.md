@@ -64,7 +64,7 @@ See [skills/visionengine-bgm/SKILL.md](skills/visionengine-bgm/SKILL.md) for det
 
 ### /visionengine-blender
 
-Build 3D scenes with a real headless Blender in the cloud, driven through a zero-dependency Python CLI (standard library only; no local Blender or Node.js needed). It keeps a stateful Blender session alive so you can run `bpy` code step by step, render quick Cycles previews (`look`) to inspect and iterate, checkpoint/restore the scene, save a `.blend`, and submit 1080p/4K Cycles GPU final renders (stills, up to 4 cameras, or animation frames) with transparent credit pricing and automatic refunds for unused session time and failed renders. Session affinity (`ve_studio_sid`) is handled automatically from the workspace context.
+Build 3D scenes with a real headless Blender in the cloud, driven through a zero-dependency Python CLI (standard library only; no local Blender or Node.js needed). It keeps a stateful Blender session alive so you can run `bpy` code step by step, render quick Cycles previews (`look`) to inspect and iterate, checkpoint/restore the scene, save a `.blend`, and submit 1080p/4K Cycles GPU final renders (stills, up to 4 cameras, or animation frames) with transparent credit pricing and automatic refunds for unused session time and failed renders. Session affinity (`ve_studio_sid`) is derived server-side per user (independent of workspace).
 
 Example prompts:
 

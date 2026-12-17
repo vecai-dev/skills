@@ -3,8 +3,9 @@
 """Runtime context resolution for the visionengine-blender skill.
 
 Mirrors the VisionEngine skill conventions: usage type (standalone / veconline /
-skills), workspace id (conv-<uuid>, sent as the ve_studio_sid affinity header),
-API key (VEC_AI_API_KEY only) and the public service URL.
+skills), workspace id (conv-<uuid>, file/workspace context only), API key
+(VEC_AI_API_KEY only) and the public service URL. The user-level ve_studio_sid
+affinity key is derived server-side from the authenticated user.
 """
 from __future__ import annotations
 
@@ -184,7 +185,7 @@ def context_summary(ctx: BlenderContext) -> dict:
         "system": ctx.system,
         "workspace_id": ctx.workspace_id,
         "workspace_id_source": ctx.workspace_id_source,
-        "affinity_header": "ve_studio_sid" if ctx.workspace_id else None,
+        "affinity_header": "ve_studio_sid" if (os.environ.get("VE_STUDIO_SID") or "").strip() else None,
         "api_key_present": bool(ctx.api_key),
         "api_key_source": ctx.api_key_source or None,
         "base_url": ctx.base_url,
