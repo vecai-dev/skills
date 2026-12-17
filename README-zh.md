@@ -75,6 +75,43 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 
 详见 [skills/visionengine-blender/SKILL.md](skills/visionengine-blender/SKILL.md)。
 
+### /visionengine-happywan
+
+通过零依赖 Python CLI 调用 HappyWan 全能参考视频模型：文生、首尾帧、多参考（最多 50 图 / 10 视频 / 10 音频）、视频编辑与延长，单次最长 45 秒。支持 `doctor`、`capabilities`、`estimate` 试算、`submit`、`query`/`wait` 与下载；预扣按上限冻结（`duration=-1` 按 45 秒、带参考视频再按 45 秒输入），成功后按实际用量多退少补，失败自动退款。与同仓库的 `visionengine-happywan-pe`（提示词优化）和 `visionengine-happywan-clay-render`（白模预演）配合使用。
+
+示例提示词：
+
+- 用 HappyWan 生成一段 10 秒雨夜屋顶橘猫奔跑的视频，720P，先告诉我大概多少积分
+- 参考这三张图和一段运镜视频，做一个 15 秒的短片，镜头 2 的运镜照参考视频来
+- 把这段视频的办公室背景换成海边玻璃房，人物和口播别动
+- 把这段 6 秒的视频往后延长 5 秒
+
+详见 [skills/visionengine-happywan/SKILL.md](skills/visionengine-happywan/SKILL.md)。
+
+### /visionengine-happywan-pe
+
+纯指令的 HappyWan 提示词优化技能（不联网、无脚本）：把创意、分镜草稿或已有提示词改写成结构化提示词，绑定 `@图1`/`@视频1`/`@音频1` 参考素材，覆盖文生、首尾帧、多参考、白模、音频驱动、编辑与延长。
+
+示例提示词：
+
+- 帮我优化这段 HappyWan 提示词：一只猫在雨夜屋顶奔跑
+- 把这个 3 镜分镜写成 HappyWan 能直接用的提示词，15 秒，9:16
+- 女主参考 @图1，场景参考 @图2，镜头 2 的运镜照 @视频1 来写
+
+详见 [skills/visionengine-happywan-pe/SKILL.md](skills/visionengine-happywan-pe/SKILL.md)。
+
+### /visionengine-happywan-clay-render
+
+白模预演工作流：先把创意拆成空间布局、走位、动作节拍和机位，用低分辨率显式时长生成白模预演；确认后再把预演视频作为参考生成正式成片。默认用 HappyWan 自生成白模；环境装有 `visionengine-blender` 时可用云端 Blender 搭简模渲染关键帧做精确走位。自带 HappyWan CLI。
+
+示例提示词：
+
+- 先帮我用白模预演一个 8 秒镜头：红色人偶从门口走到桌边，蓝色人偶坐在桌子另一侧
+- 这个白模预演确认了，用 @视频1 的走位配角色图生成正式成片
+- 这段分镜怕抽卡，先出一版白模看看构图和机位
+
+详见 [skills/visionengine-happywan-clay-render/SKILL.md](skills/visionengine-happywan-clay-render/SKILL.md)。
+
 ## 目录结构
 
 ```
@@ -107,6 +144,17 @@ skills/                       # 仓库根（GitHub: vecai-dev/skills）
     ├── references/           # 工作流、bpy 速查、相机灯光、预览自检、排错、计费限额
     ├── templates/            # 可直接 exec 的起步模板（产品棚拍/建筑/地形）
     └── examples/             # 验证过的湖边城堡分步示例（脚本、run.py、预览图与成图）
+├── skills/visionengine-happywan/            # HappyWan 全能参考视频 CLI 技能
+│   ├── SKILL.md / README.md / CHANGELOG.md
+│   ├── scripts/ve_happywan.py               # 零依赖 CLI（doctor/estimate/submit/query/wait…）
+│   └── references/                          # 模式、素材规格、计费与预扣
+├── skills/visionengine-happywan-pe/         # 纯指令提示词优化技能
+│   ├── SKILL.md / README.md / CHANGELOG.md
+│   └── references/                          # 镜头语言、声音记号、示例
+└── skills/visionengine-happywan-clay-render/ # 白模预演工作流（自带 CLI 副本）
+    ├── SKILL.md / README.md / CHANGELOG.md
+    ├── scripts/ve_happywan.py
+    └── references/clay-prompts.md
 ```
 
 ## 许可

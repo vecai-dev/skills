@@ -76,6 +76,40 @@ Example prompts:
 
 See [skills/visionengine-blender/SKILL.md](skills/visionengine-blender/SKILL.md) for details.
 
+### /visionengine-happywan
+
+Call HappyWan, the all-in-one reference video model, through a zero-dependency Python CLI: text-to-video, first/last-frame, multi-reference (up to 50 images / 10 videos / 10 audios), video edit and extend, up to 45 seconds per task. Commands cover `doctor`, `capabilities`, no-charge `estimate`, `submit`, `query`/`wait` and download. Precharge is an upper bound (`duration=-1` holds 45 seconds, any reference video holds up to 45 input seconds); successful tasks settle against actual usage and failures refund in full. Pairs with `visionengine-happywan-pe` (prompt optimization) and `visionengine-happywan-clay-render` (previz).
+
+Example prompts:
+
+- Generate a 10-second rainy rooftop cat chase with HappyWan at 720P and tell me the credits first
+- Use these three images and a camera-move clip to make a 15-second video; shot 2 follows the reference camera move
+- Replace the office background in this video with a seaside glass room; keep the person and lip-sync unchanged
+
+See [skills/visionengine-happywan/SKILL.md](skills/visionengine-happywan/SKILL.md) for details.
+
+### /visionengine-happywan-pe
+
+Instruction-only HappyWan prompt optimization skill (no network, no scripts): turns a brief, storyboard, or draft prompt into a structured HappyWan prompt bound to `@图1` / `@视频1` / `@音频1` references, covering text, frames, multi-reference, clay previz, audio-driven, edit and extend.
+
+Example prompts:
+
+- Optimize this HappyWan prompt: a cat runs on a rainy rooftop
+- Turn this three-shot storyboard into a HappyWan prompt, 15 seconds, 9:16
+
+See [skills/visionengine-happywan-pe/SKILL.md](skills/visionengine-happywan-pe/SKILL.md) for details.
+
+### /visionengine-happywan-clay-render
+
+White-model previz workflow: break a brief into layout, blocking, beats and camera; produce a cheap low-resolution previz clip; then feed it back as a reference to generate the final video. Defaults to HappyWan-generated clay previz; when `visionengine-blender` is installed, cloud Blender can build simple models and render key blocking frames. Bundles the HappyWan CLI.
+
+Example prompts:
+
+- Make an 8-second clay previz: the red puppet walks from the door to the table while the blue puppet sits across
+- The previz is approved; use its blocking and camera as reference to generate the final video
+
+See [skills/visionengine-happywan-clay-render/SKILL.md](skills/visionengine-happywan-clay-render/SKILL.md) for details.
+
 ## Repository layout
 
 ```
@@ -108,6 +142,17 @@ skills/                       # repo root (GitHub: vecai-dev/skills)
     ├── references/           # workflow, bpy cookbook, camera/lighting, look QA, troubleshooting, pricing
     ├── templates/            # ready-to-exec scene starters (product studio, building, landscape)
     └── examples/             # verified lakeside-castle step scripts, runner, preview & render
+├── skills/visionengine-happywan/            # HappyWan all-in-one video CLI skill
+│   ├── SKILL.md / README.md / CHANGELOG.md
+│   ├── scripts/ve_happywan.py               # zero-dependency CLI
+│   └── references/                          # modes, media specs, pricing & precharge
+├── skills/visionengine-happywan-pe/         # instruction-only prompt optimization skill
+│   ├── SKILL.md / README.md / CHANGELOG.md
+│   └── references/                          # camera language, sound notation, examples
+└── skills/visionengine-happywan-clay-render/ # clay previz workflow (bundled CLI copy)
+    ├── SKILL.md / README.md / CHANGELOG.md
+    ├── scripts/ve_happywan.py
+    └── references/clay-prompts.md
 ```
 
 ## License
