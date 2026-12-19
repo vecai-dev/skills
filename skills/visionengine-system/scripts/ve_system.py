@@ -32,7 +32,8 @@ HINTS = {
     "AUTH_UNAVAILABLE": "鉴权服务暂时不可用，稍后重试。",
     "INVALID_PACKAGE": "按 problems 逐条修改技能包后重新上传。",
     "TAXONOMY_REQUIRED": "请在 SKILL.md 的 metadata 中补全 scene 与 artifact_form（格式见 references/skill-upload.md），或稍后重试。",
-    "SKILL_NAME_CONFLICT": "修改 SKILL.md 的 name（同一账号下不能重名），或先在技能工坊处理已有同名技能包。",
+    "SKILL_NAME_CONFLICT": "加 --replace 覆盖更新同名技能包，或修改 SKILL.md 的 name / 先在技能工坊处理已有同名包。",
+    "SKILL_ARCHIVED": "该技能包已归档，请先在技能工坊恢复后再覆盖更新。",
     "INSUFFICIENT_CREDITS": "分类所需积分不足，请充值后再上传。",
     "PROVIDER_BALANCE_INSUFFICIENT": "平台分类服务暂时不可用，请稍后重试。",
     "RATE_LIMITED": "稍等片刻后重试。",
@@ -42,7 +43,7 @@ HINTS = {
     "PACKAGE_TOO_LARGE": "解压后整包不能超过 50MB，请删减素材。",
     "FILE_TOO_LARGE": "单个文件不能超过 30MB，请删减或拆分。",
     "TOO_MANY_FILES": "技能包文件数不能超过 2000 个。",
-    "IMPORT_ABORTED": "上传中断且已回滚，确认网络后重试一次。",
+    "IMPORT_ABORTED": "上传或更新中断且已回滚，确认网络后重试一次。",
     "INTERNAL_ERROR": "服务异常，稍后重试。",
     "NETWORK_ERROR": "检查网络连接与 VEC_AI_API_URL 后重试。",
 }
@@ -254,9 +255,10 @@ def read_archive_input(raw_path):
 def cmd_skill_upload(args):
     key = require_api_key()
     archive = read_archive_input(args.path)
+    path = IMPORT_PATH + ("?replace=true" if args.replace else "")
     _, result = http_request(
         "POST",
-        IMPORT_PATH,
+        path,
         data=archive,
         headers={
             "Authorization": "Bearer " + key,
@@ -271,7 +273,11 @@ def cmd_skill_upload(args):
         print(json.dumps(output, ensure_ascii=False, indent=2))
         return 0
 
-    print("已上传到「我的技能」（未发布）")
+    updated = bool(result.get("updated"))
+    if updated:
+        print("已覆盖更新「我的技能」中的技能包")
+    else:
+        print("已上传到「我的技能」（未发布）")
     print("名称：{}".format(result.get("name", "")))
     print("ID：{}".format(result.get("id", "")))
     taxonomy = result.get("taxonomy") or {}
@@ -290,7 +296,10 @@ def cmd_skill_upload(args):
         for item in warnings:
             print("  - {}".format(item))
     print("链接：{}".format(result.get("url", "")))
-    print("该技能包尚未发布，如需上架请到技能工坊操作。")
+    if result.get("visibility") == "public" or result.get("status") == "published":
+        print("该技能包当前已发布，内容已更新；如需调整价格或展示信息请到技能工坊操作。")
+    else:
+        print("该技能包尚未发布，如需上架请到技能工坊操作。")
     return 0
 
 
@@ -342,6 +351,11 @@ def build_parser():
     skill_sub = skill.add_subparsers(dest="skill_command", required=True)
     upload = skill_sub.add_parser("upload", help="上传技能包到「我的技能」")
     upload.add_argument("path", help="技能文件夹、.zip 或 .skill 路径")
+    upload.add_argument(
+        "--replace",
+        action="store_true",
+        help="同名技能包已存在时覆盖更新（保留包 ID、展示、价格与发布设置）",
+    )
     upload.add_argument("--json", action="store_true", help="输出 JSON")
     upload.set_defaults(func=cmd_skill_upload)
     return parser

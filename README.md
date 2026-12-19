@@ -112,12 +112,13 @@ See [skills/visionengine-happywan-clay-render/SKILL.md](skills/visionengine-happ
 
 ### /visionengine-system
 
-Interact with VisionEngine platform system features. Currently it uploads a local skill package (folder, `.zip` or `.skill`) to **My Skills** in VEC AI Skills as an unpublished private package, using only `VEC_AI_API_KEY`. Missing taxonomy labels are filled in automatically by the platform (this uses classification credits). It does not publish, edit or run packages.
+Interact with VisionEngine platform system features. Currently it uploads a local skill package (folder, `.zip` or `.skill`) to **My Skills** in VEC AI Skills as an unpublished private package, using only `VEC_AI_API_KEY`. Same-name packages can be overwritten in place with `--replace`, keeping the package ID, price, visibility and publish status. Missing taxonomy labels are filled in automatically by the platform (this uses classification credits). It does not publish or run packages.
 
 Example prompts:
 
 - Upload ./my-skill to My Skills
 - Import this .skill package into VEC AI Skills as a private skill
+- Re-upload ./my-skill with --replace to update the existing package
 - Add my new skill folder to My Skills without publishing it
 
 See [skills/visionengine-system/SKILL.md](skills/visionengine-system/SKILL.md) for details.

@@ -65,8 +65,21 @@ metadata:
 
 - 新建一个状态为 `ready`、可见性为 `private` 的包，来源标记为上传；**不会自动发布** 到技能广场。
 - 展示名先使用 `name`，简介取 `SKILL.md` 的 `description`；之后可在技能工坊改名称、简介、定价并发布。
-- 同名包（包括已归档的同名包）会被拒绝，返回 `SKILL_NAME_CONFLICT`。
+- 同名包默认被拒绝，返回 `SKILL_NAME_CONFLICT`（409）。
 - 写入存储失败时会删除包行和已上传对象，不留下残缺包。
+
+## 覆盖更新（`--replace`）
+
+`skill upload <path> --replace` 对应接口 `POST /api/v1/skills/import?replace=true`：
+
+- 按 `SKILL.md` 的 `name` 查找当前账号的同名包：存在则**原位覆盖更新**，保留包 ID、展示名、价格、可见性、发布状态、产物示例等设置；不存在则按新包创建。
+- 只更新内容派生字段：`current/` 下的文件、简介（取新 `SKILL.md` 的 `description`）、三轴分类与风控标签、`updated_at`。
+- 旧包中存在但新包里没有的文件会被删除；同名文件整文件替换。
+- 新 `SKILL.md` 没有完整三轴分类时会重新自动分类（消耗分类积分）。
+- 已发布的包也可以覆盖更新，更新后仍是已发布状态；如需改价或改展示信息请到技能工坊操作。
+- 已归档的包不能覆盖，返回 `SKILL_ARCHIVED`（409），需先在技能工坊恢复。
+- 更新的 `name` 若与旧包不同，会按新名字新建一个包，旧包保留。
+- 写入前会快照旧文件；上传、清理旧文件或写库任一步失败都会恢复旧文件并返回 `IMPORT_ABORTED`，旧包保持原样。
 
 ## 错误码
 
@@ -88,8 +101,9 @@ metadata:
 | `TOO_MANY_FILES` | 413 | 文件数超过 2000 |
 | `INVALID_PACKAGE` | 400 | 整包校验未通过，`problems` 列出全部原因 |
 | `TAXONOMY_REQUIRED` | 400 | 自动分类未给出完整三轴，导入取消 |
-| `SKILL_NAME_CONFLICT` | 409 | 已有同名技能包 |
-| `IMPORT_ABORTED` | 500 | 上传中断，已回滚，可重试 |
+| `SKILL_NAME_CONFLICT` | 409 | 已有同名技能包，且未使用 `--replace` |
+| `SKILL_ARCHIVED` | 409 | 同名技能包已归档，不能覆盖更新 |
+| `IMPORT_ABORTED` | 500 | 上传 / 更新中断，已回滚（覆盖更新会恢复旧文件），可重试 |
 | `RATE_LIMITED` | 429 | 上传过于频繁，按 `retry_after` 等待 |
 | `INSUFFICIENT_CREDITS` / `PROVIDER_BALANCE_INSUFFICIENT` | 402 | 分类所需积分 / 上游余额不足 |
 | `CLASSIFY_TIMEOUT` / `CLASSIFY_RATE_LIMITED` / 其他分类错误 | 4xx/5xx | 分类服务失败，按 `retryable` 判断是否重试 |
@@ -114,6 +128,8 @@ metadata:
   "risk_labels": {"api_key": "不需要"},
   "warnings": [],
   "classified": false,
+  "updated": false,
+  "action": "created",
   "url": "https://skills.visionengine-tech.com/skills/…",
   "created_at": "…",
   "updated_at": "…"

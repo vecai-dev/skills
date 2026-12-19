@@ -114,13 +114,14 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 
 ### /visionengine-system
 
-与 VisionEngine 平台系统功能交互。当前支持把一个本地技能包（文件夹、`.zip` 或 `.skill`）上传到 VEC AI Skills 的「我的技能」，创建为未发布的私有包，只需要 `VEC_AI_API_KEY`。缺少三轴分类时由平台自动补全（会消耗分类积分）。不负责发布、改价、编辑或运行技能包。
+与 VisionEngine 平台系统功能交互。当前支持把一个本地技能包（文件夹、`.zip` 或 `.skill`）上传到 VEC AI Skills 的「我的技能」，创建为未发布的私有包，只需要 `VEC_AI_API_KEY`。同名包可用 `--replace` 原位覆盖更新，保留包 ID、价格、可见性与发布状态。缺少三轴分类时由平台自动补全（会消耗分类积分）。不负责发布或运行技能包。
 
 示例提示词：
 
 - 把 ./my-skill 上传到我的技能
 - 把这个 .skill 技能包导入到 VEC AI Skills，先别发布
 - 帮我把这个技能文件夹传到我的技能里
+- 重新上传 ./my-skill 并用 --replace 覆盖更新我的技能里的同名包
 
 详见 [skills/visionengine-system/SKILL.md](skills/visionengine-system/SKILL.md)。
 
