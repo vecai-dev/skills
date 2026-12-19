@@ -112,6 +112,18 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 
 详见 [skills/visionengine-happywan-clay-render/SKILL.md](skills/visionengine-happywan-clay-render/SKILL.md)。
 
+### /visionengine-system
+
+与 VisionEngine 平台系统功能交互。当前支持把一个本地技能包（文件夹、`.zip` 或 `.skill`）上传到 VEC AI Skills 的「我的技能」，创建为未发布的私有包，只需要 `VEC_AI_API_KEY`。缺少三轴分类时由平台自动补全（会消耗分类积分）。不负责发布、改价、编辑或运行技能包。
+
+示例提示词：
+
+- 把 ./my-skill 上传到我的技能
+- 把这个 .skill 技能包导入到 VEC AI Skills，先别发布
+- 帮我把这个技能文件夹传到我的技能里
+
+详见 [skills/visionengine-system/SKILL.md](skills/visionengine-system/SKILL.md)。
+
 ## 目录结构
 
 ```
@@ -155,6 +167,10 @@ skills/                       # 仓库根（GitHub: vecai-dev/skills）
     ├── SKILL.md / README.md / CHANGELOG.md
     ├── scripts/ve_happywan.py
     └── references/clay-prompts.md
+└── skills/visionengine-system/              # 平台系统操作（上传技能包到「我的技能」）
+    ├── SKILL.md / CHANGELOG.md
+    ├── scripts/ve_system.py                 # 零依赖 CLI（只用 VEC_AI_API_KEY）
+    └── references/skill-upload.md           # 打包规则、分类写法与错误码
 ```
 
 ## 许可

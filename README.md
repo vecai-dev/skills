@@ -110,6 +110,18 @@ Example prompts:
 
 See [skills/visionengine-happywan-clay-render/SKILL.md](skills/visionengine-happywan-clay-render/SKILL.md) for details.
 
+### /visionengine-system
+
+Interact with VisionEngine platform system features. Currently it uploads a local skill package (folder, `.zip` or `.skill`) to **My Skills** in VEC AI Skills as an unpublished private package, using only `VEC_AI_API_KEY`. Missing taxonomy labels are filled in automatically by the platform (this uses classification credits). It does not publish, edit or run packages.
+
+Example prompts:
+
+- Upload ./my-skill to My Skills
+- Import this .skill package into VEC AI Skills as a private skill
+- Add my new skill folder to My Skills without publishing it
+
+See [skills/visionengine-system/SKILL.md](skills/visionengine-system/SKILL.md) for details.
+
 ## Repository layout
 
 ```
@@ -153,6 +165,10 @@ skills/                       # repo root (GitHub: vecai-dev/skills)
     ├── SKILL.md / README.md / CHANGELOG.md
     ├── scripts/ve_happywan.py
     └── references/clay-prompts.md
+└── skills/visionengine-system/              # platform system actions (upload to My Skills)
+    ├── SKILL.md / CHANGELOG.md
+    ├── scripts/ve_system.py                 # zero-dependency CLI (only uses VEC_AI_API_KEY)
+    └── references/skill-upload.md           # package rules, taxonomy and error codes
 ```
 
 ## License
