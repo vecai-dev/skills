@@ -21,13 +21,13 @@ cp -r skills/visionengine <项目根>/.claude/skills/visionengine   # 项目级
 # 方式三：作为插件安装（一个插件包含全部技能）
 # Claude Code
 /plugin marketplace add vecai-dev/skills
-/plugin install visionengine@visionengine
+/plugin install vecai@vecai
 # 或一步安装（Claude Code 2.1.275+）
-/plugin install visionengine --marketplace vecai-dev/skills
+/plugin install vecai --marketplace vecai-dev/skills
 
 # Codex CLI（v0.117+）
 codex plugin marketplace add vecai-dev/skills
-codex plugin add visionengine@visionengine
+codex plugin add vecai@vecai
 ```
 
 交互式安装会询问装到哪些 agent、装哪些技能；加 `-y` 跳过询问，加 `--copy` 以复制代替符号链接

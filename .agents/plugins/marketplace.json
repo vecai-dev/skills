@@ -1,11 +1,11 @@
 {
-  "name": "visionengine",
+  "name": "vecai",
   "interface": {
     "displayName": "VisionEngine Skills"
   },
   "plugins": [
     {
-      "name": "visionengine",
+      "name": "vecai",
       "source": {
         "source": "local",
         "path": "./"

@@ -21,13 +21,13 @@ cp -r skills/visionengine <project>/.claude/skills/visionengine  # project-level
 # Option 3: install as a plugin (one plugin bundles all skills)
 # Claude Code
 /plugin marketplace add vecai-dev/skills
-/plugin install visionengine@visionengine
+/plugin install vecai@vecai
 # or one-step install (Claude Code 2.1.275+)
-/plugin install visionengine --marketplace vecai-dev/skills
+/plugin install vecai --marketplace vecai-dev/skills
 
 # Codex CLI (v0.117+)
 codex plugin marketplace add vecai-dev/skills
-codex plugin add visionengine@visionengine
+codex plugin add vecai@vecai
 ```
 
 Interactive install asks which agents and which skills to install. Add `-y` to skip the prompts, and
