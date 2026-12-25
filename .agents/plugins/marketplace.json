@@ -1,0 +1,20 @@
+{
+  "name": "visionengine",
+  "interface": {
+    "displayName": "VisionEngine Skills"
+  },
+  "plugins": [
+    {
+      "name": "visionengine",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

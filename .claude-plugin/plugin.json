@@ -1,0 +1,25 @@
+{
+  "name": "visionengine",
+  "displayName": "VisionEngine Skills",
+  "version": "1.0.0",
+  "description": "VisionEngine（视擎科技）媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、HappyWan 视频、原创 BGM 与技能包上传，共 7 个技能。",
+  "author": {
+    "name": "VisionEngine 视擎科技",
+    "url": "https://www.visionengine-tech.com"
+  },
+  "homepage": "https://www.visionengine-tech.com",
+  "repository": "https://github.com/vecai-dev/skills",
+  "license": "MIT",
+  "icon": "./skills/visionengine/icon.png",
+  "keywords": [
+    "visionengine",
+    "video",
+    "image",
+    "ai",
+    "tts",
+    "subtitles",
+    "blender",
+    "bgm",
+    "happywan"
+  ]
+}
