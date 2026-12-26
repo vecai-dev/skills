@@ -18,17 +18,23 @@ npx skills add vecai-dev/skills --skill visionengine --agent claude-code --copy 
 cp -r skills/visionengine ~/.claude/skills/visionengine          # user-level
 cp -r skills/visionengine <project>/.claude/skills/visionengine  # project-level
 
-# Option 3: install as a plugin (one plugin bundles all skills)
+# Option 3: install as a plugin (all-in-one or grouped plugins)
 # Claude Code
 /plugin marketplace add vecai-dev/skills
-/plugin install vecai@vecai
+/plugin install vecai@vecai                 # all 7 skills
+/plugin install vecai-media@vecai           # group: visionengine, visionengine-bgm, visionengine-blender
+/plugin install vecai-happywan@vecai        # group: visionengine-happywan, -pe, -clay-render
+/plugin install vecai-system@vecai          # group: visionengine-system
 # or one-step install (Claude Code 2.1.275+)
 /plugin install vecai --marketplace vecai-dev/skills
 
 # Codex CLI (v0.117+)
 codex plugin marketplace add vecai-dev/skills
-codex plugin add vecai@vecai
+codex plugin add vecai@vecai                # all 7 skills
+codex plugin add vecai-media@vecai          # grouped plugin; vecai-happywan / vecai-system also available
 ```
+
+Grouped plugins: `vecai-media` (visionengine, visionengine-bgm, visionengine-blender), `vecai-happywan` (visionengine-happywan, visionengine-happywan-pe, visionengine-happywan-clay-render), `vecai-system` (visionengine-system); `vecai` bundles all 7 skills.
 
 Interactive install asks which agents and which skills to install. Add `-y` to skip the prompts, and
 `--copy` to copy files instead of symlinking (recommended on Windows, where symlinks require

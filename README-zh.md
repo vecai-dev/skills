@@ -18,17 +18,23 @@ npx skills add vecai-dev/skills --skill visionengine --agent claude-code --copy 
 cp -r skills/visionengine ~/.claude/skills/visionengine          # 用户级
 cp -r skills/visionengine <项目根>/.claude/skills/visionengine   # 项目级
 
-# 方式三：作为插件安装（一个插件包含全部技能）
+# 方式三：作为插件安装（支持整包安装或按分组安装）
 # Claude Code
 /plugin marketplace add vecai-dev/skills
-/plugin install vecai@vecai
+/plugin install vecai@vecai                 # 全部 7 个技能
+/plugin install vecai-media@vecai           # 分组：visionengine、visionengine-bgm、visionengine-blender
+/plugin install vecai-happywan@vecai        # 分组：visionengine-happywan、-pe、-clay-render
+/plugin install vecai-system@vecai          # 分组：visionengine-system
 # 或一步安装（Claude Code 2.1.275+）
 /plugin install vecai --marketplace vecai-dev/skills
 
 # Codex CLI（v0.117+）
 codex plugin marketplace add vecai-dev/skills
-codex plugin add vecai@vecai
+codex plugin add vecai@vecai                # 全部 7 个技能
+codex plugin add vecai-media@vecai          # 分组插件，同样支持 vecai-happywan / vecai-system
 ```
+
+分组插件：`vecai-media`（visionengine、visionengine-bgm、visionengine-blender）、`vecai-happywan`（visionengine-happywan、visionengine-happywan-pe、visionengine-happywan-clay-render）、`vecai-system`（visionengine-system）；`vecai` 是包含全部 7 个技能的总包。
 
 交互式安装会询问装到哪些 agent、装哪些技能；加 `-y` 跳过询问，加 `--copy` 以复制代替符号链接
 （Windows 上符号链接需要开发者模式或管理员权限，推荐用 `--copy`）。

@@ -1,6 +1,6 @@
 {
   "name": "vecai",
-  "description": "VEC AI 官方技能市场：一个插件包含全部 7 个媒体 AI 技能。",
+  "description": "VEC AI 官方技能市场：可整包安装全部 7 个媒体 AI 技能，或按分组（媒体创作 / HappyWan / 平台系统）按需安装。",
   "owner": {
     "name": "VEC AI",
     "url": "https://www.visionengine-tech.com"
@@ -8,14 +8,142 @@
   "plugins": [
     {
       "name": "vecai",
+      "displayName": "VEC AI Skills",
+      "version": "1.0.0",
+      "description": "VEC AI 媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、HappyWan 视频、原创 BGM 与技能包上传，共 7 个技能。",
       "source": "./",
-      "description": "VEC AI 媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、HappyWan 视频、原创 BGM 与技能包上传。",
+      "strict": false,
+      "author": {
+        "name": "VEC AI",
+        "url": "https://www.visionengine-tech.com"
+      },
+      "homepage": "https://www.visionengine-tech.com",
+      "repository": "https://github.com/vecai-dev/skills",
+      "license": "MIT",
+      "keywords": [
+        "visionengine",
+        "video",
+        "image",
+        "ai",
+        "tts",
+        "subtitles",
+        "blender",
+        "bgm",
+        "happywan"
+      ],
       "category": "creativity",
       "tags": [
         "visionengine",
         "video",
         "image",
         "ai"
+      ],
+      "skills": [
+        "./skills/visionengine",
+        "./skills/visionengine-bgm",
+        "./skills/visionengine-blender",
+        "./skills/visionengine-happywan",
+        "./skills/visionengine-happywan-pe",
+        "./skills/visionengine-happywan-clay-render",
+        "./skills/visionengine-system"
+      ]
+    },
+    {
+      "name": "vecai-media",
+      "displayName": "VEC AI 媒体创作",
+      "version": "1.0.0",
+      "description": "VEC AI 媒体创作技能组：图片/视频/音频/字幕/资源库/Remotion 渲染、画面配乐（BGM）与云端 Blender 3D 建模渲染，共 3 个技能。",
+      "source": "./",
+      "strict": false,
+      "author": {
+        "name": "VEC AI",
+        "url": "https://www.visionengine-tech.com"
+      },
+      "homepage": "https://www.visionengine-tech.com",
+      "repository": "https://github.com/vecai-dev/skills",
+      "license": "MIT",
+      "keywords": [
+        "visionengine",
+        "video",
+        "image",
+        "ai",
+        "tts",
+        "subtitles",
+        "blender",
+        "bgm"
+      ],
+      "category": "creativity",
+      "tags": [
+        "visionengine",
+        "video",
+        "image",
+        "ai"
+      ],
+      "skills": [
+        "./skills/visionengine",
+        "./skills/visionengine-bgm",
+        "./skills/visionengine-blender"
+      ]
+    },
+    {
+      "name": "vecai-happywan",
+      "displayName": "VEC AI HappyWan",
+      "version": "1.0.0",
+      "description": "VEC AI HappyWan 技能组：HappyWan 全能参考视频、提示词优化与白模预演，共 3 个技能。",
+      "source": "./",
+      "strict": false,
+      "author": {
+        "name": "VEC AI",
+        "url": "https://www.visionengine-tech.com"
+      },
+      "homepage": "https://www.visionengine-tech.com",
+      "repository": "https://github.com/vecai-dev/skills",
+      "license": "MIT",
+      "keywords": [
+        "visionengine",
+        "happywan",
+        "video",
+        "ai"
+      ],
+      "category": "creativity",
+      "tags": [
+        "visionengine",
+        "happywan",
+        "video"
+      ],
+      "skills": [
+        "./skills/visionengine-happywan",
+        "./skills/visionengine-happywan-pe",
+        "./skills/visionengine-happywan-clay-render"
+      ]
+    },
+    {
+      "name": "vecai-system",
+      "displayName": "VEC AI 平台系统",
+      "version": "1.0.0",
+      "description": "VEC AI 平台系统技能：把本地技能包上传/覆盖更新到 VEC AI Skills 的「我的技能」。",
+      "source": "./",
+      "strict": false,
+      "author": {
+        "name": "VEC AI",
+        "url": "https://www.visionengine-tech.com"
+      },
+      "homepage": "https://www.visionengine-tech.com",
+      "repository": "https://github.com/vecai-dev/skills",
+      "license": "MIT",
+      "keywords": [
+        "visionengine",
+        "skills",
+        "upload"
+      ],
+      "category": "productivity",
+      "tags": [
+        "visionengine",
+        "skills",
+        "upload"
+      ],
+      "skills": [
+        "./skills/visionengine-system"
       ]
     }
   ]
