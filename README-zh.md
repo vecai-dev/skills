@@ -149,6 +149,8 @@ skills/                       # 仓库根（GitHub: vecai-dev/skills）
 ├── README.md                 # 英文文档
 ├── README-zh.md              # 本文件
 ├── LICENSE                   # MIT
+├── .claude-plugin/
+│   └── marketplace.json      # 插件市场清单（Claude Code / Codex 共用，含 vecai 总包与 3 个分组插件）
 ├── skills/visionengine/      # 媒体 AI CLI 技能
 │   ├── SKILL.md              # 触发说明、命令地图、核心工作流
 │   ├── README.md             # 技能级说明（安装、配置、能力一览）

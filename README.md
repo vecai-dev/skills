@@ -147,6 +147,8 @@ skills/                       # repo root (GitHub: vecai-dev/skills)
 ├── README.md                 # this file
 ├── README-zh.md              # Chinese documentation
 ├── LICENSE                   # MIT
+├── .claude-plugin/
+│   └── marketplace.json      # plugin marketplace (shared by Claude Code / Codex; all-in-one vecai + 3 groups)
 ├── skills/visionengine/      # the media AI CLI skill
 │   ├── SKILL.md              # triggers, command map, core workflows
 │   ├── README.md             # skill-level docs (install, config, commands)
