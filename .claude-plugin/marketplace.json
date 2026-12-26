@@ -1,15 +1,15 @@
 {
   "name": "vecai",
-  "description": "VisionEngine（视擎科技）官方技能市场：一个插件包含全部 7 个媒体 AI 技能。",
+  "description": "VEC AI 官方技能市场：一个插件包含全部 7 个媒体 AI 技能。",
   "owner": {
-    "name": "VisionEngine 视擎科技",
+    "name": "VEC AI",
     "url": "https://www.visionengine-tech.com"
   },
   "plugins": [
     {
       "name": "vecai",
       "source": "./",
-      "description": "VisionEngine（视擎科技）媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、HappyWan 视频、原创 BGM 与技能包上传。",
+      "description": "VEC AI 媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、HappyWan 视频、原创 BGM 与技能包上传。",
       "category": "creativity",
       "tags": [
         "visionengine",

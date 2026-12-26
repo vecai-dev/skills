@@ -1,9 +1,9 @@
 {
   "name": "vecai",
   "version": "1.0.0",
-  "description": "VisionEngine（视擎科技）媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、HappyWan 视频、原创 BGM 与技能包上传。",
+  "description": "VEC AI 媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、HappyWan 视频、原创 BGM 与技能包上传。",
   "author": {
-    "name": "VisionEngine 视擎科技",
+    "name": "VEC AI",
     "url": "https://www.visionengine-tech.com"
   },
   "homepage": "https://www.visionengine-tech.com",
@@ -22,10 +22,10 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "VisionEngine Skills",
-    "shortDescription": "视擎媒体 AI 技能包（图片/视频/语音/3D/BGM）",
-    "longDescription": "VisionEngine（视擎科技）官方 Agent Skills 合集，包含 7 个技能：visionengine（图片/视频/语音/字幕/资源库/Remotion 渲染）、visionengine-bgm（按画面写原创 BGM）、visionengine-blender（云端 Blender 3D 建模与渲染）、visionengine-happywan（HappyWan 全能参考视频）、visionengine-happywan-pe（HappyWan 提示词优化）、visionengine-happywan-clay-render（白模预演）、visionengine-system（上传技能包到 VEC AI Skills）。需要环境变量 VEC_AI_API_KEY。",
-    "developerName": "VisionEngine 视擎科技",
+    "displayName": "VEC AI Skills",
+    "shortDescription": "VEC AI 媒体 AI 技能包（图片/视频/语音/3D/BGM）",
+    "longDescription": "VEC AI 官方 Agent Skills 合集，包含 7 个技能：visionengine（图片/视频/语音/字幕/资源库/Remotion 渲染）、visionengine-bgm（按画面写原创 BGM）、visionengine-blender（云端 Blender 3D 建模与渲染）、visionengine-happywan（HappyWan 全能参考视频）、visionengine-happywan-pe（HappyWan 提示词优化）、visionengine-happywan-clay-render（白模预演）、visionengine-system（上传技能包到 VEC AI Skills）。需要环境变量 VEC_AI_API_KEY。",
+    "developerName": "VEC AI",
     "category": "Creativity",
     "capabilities": [
       "Read",

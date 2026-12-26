@@ -1,9 +1,9 @@
-# VisionEngine Skills
+# VEC AI Skills
 
 [![English](https://img.shields.io/badge/English-Click-yellow)](README.md)
 [![中文文档](https://img.shields.io/badge/中文文档-点击查看-orange)](README-zh.md)
 
-Agent Skills collection for VisionEngine — packaging the platform's media AI capabilities into skills that Claude Code or any agent can call directly.
+Agent Skills collection for VEC AI — packaging the platform's media AI capabilities into skills that Claude Code or any agent can call directly.
 
 ![icon](skills/visionengine/icon.png)
 

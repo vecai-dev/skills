@@ -1,9 +1,9 @@
-# VisionEngine Skills
+# VEC AI Skills
 
 [![English](https://img.shields.io/badge/English-Click-yellow)](README.md)
 [![中文文档](https://img.shields.io/badge/中文文档-点击查看-orange)](README-zh.md)
 
-VisionEngine（视擎科技）的 Agent Skills 集合：把平台的媒体 AI 能力打包成 Claude Code / 任意 agent 可直接调用的技能。
+VEC AI 的 Agent Skills 集合：把平台的媒体 AI 能力打包成 Claude Code / 任意 agent 可直接调用的技能。
 
 ![icon](skills/visionengine/icon.png)
 
