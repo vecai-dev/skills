@@ -152,6 +152,20 @@ def build_parser():
     p.add_argument("--model")
     _add_output(p)
 
+    p = _leaf(image_sub, "layers", help_text="参考图图层分离（拆成底图 + 透明图层）")
+    p.add_argument("--image", required=True, help="输入参考图（单张，本地路径或 URL）")
+    p.add_argument("--prompt", help="图层拆分指令（可选；不传使用平台默认提示词）")
+    p.add_argument("--max-layers", dest="max_layers", type=int, default=None,
+                   help="最多返回图片数（底图+图层，2-100；默认 12）")
+    p.add_argument("--text-recognition", dest="text_recognition", action="store_true",
+                   help="为规整文字图层返回文字内容、位置与样式")
+    p.add_argument("--size", default="auto", choices=["auto", "1K", "1.5K", "2K"],
+                   help="输出尺寸档位（默认 auto）")
+    p.add_argument("--output-format", dest="output_format", default="png", choices=["png", "jpeg"],
+                   help="底图输出格式（图层恒为 PNG；默认 png）")
+    p.add_argument("--model")
+    _add_output(p)
+
     p = _leaf(image_sub, "generate-from-images", help_text="以参考图生成新图")
     p.add_argument("--prompt", required=True)
     p.add_argument("--image", action="append", required=True, help="参考图片，可重复")

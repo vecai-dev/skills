@@ -248,6 +248,43 @@ def cmd_image(args):
         emit({"success": True, "local_paths": _image_paths(parsed), "raw": parsed})
         return
 
+    if action == "layers":
+        parsed, _ = call(
+            "image-layers",
+            "decompose",
+            {
+                "imagePath": _local_media(args.image),
+                **({"prompt": args.prompt} if args.prompt else {}),
+                **({"maxImages": args.max_layers} if args.max_layers is not None else {}),
+                **({"textRecognition": True} if args.text_recognition else {}),
+                "size": args.size,
+                "outputFormat": args.output_format,
+                "outputDir": str(ctx.output_dir),
+                **({"model": args.model} if getattr(args, "model", None) else {}),
+            },
+            ctx,
+            api_key,
+            timeout=TIMEOUTS["image_layers"],
+        )
+        local_paths = []
+        base = parsed.get("base") if isinstance(parsed, dict) else None
+        if isinstance(base, dict) and base.get("filePath"):
+            local_paths.append(str(base["filePath"]))
+        layers = parsed.get("layers") if isinstance(parsed, dict) else None
+        if isinstance(layers, list):
+            for layer in layers:
+                if isinstance(layer, dict) and layer.get("filePath"):
+                    local_paths.append(str(layer["filePath"]))
+        emit({
+            "success": True,
+            "local_paths": local_paths,
+            "manifest_path": parsed.get("manifestPath") if isinstance(parsed, dict) else None,
+            "layer_count": len(layers) if isinstance(layers, list) else 0,
+            "output_dir": parsed.get("outputDir") if isinstance(parsed, dict) else None,
+            "usage": parsed.get("usage") if isinstance(parsed, dict) else None,
+        })
+        return
+
     if action == "generate-from-images":
         parsed, _ = call(
             "image-generate",

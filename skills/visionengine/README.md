@@ -36,6 +36,7 @@ python <skill>/scripts/ve.py env                       # 诊断 Python/Node/npx/
 python <skill>/scripts/ve.py env --probe               # 启动 MCP 并列出工具
 python <skill>/scripts/ve.py render context            # 判断 本地/VECONLINE/VECSKILL
 python <skill>/scripts/ve.py image generate --prompt "一只橘猫在窗台晒太阳"
+python <skill>/scripts/ve.py image layers --image poster.png --max-layers 12 --text-recognition
 python <skill>/scripts/ve.py audio voices --gender female
 python <skill>/scripts/ve.py audio tts --text "你好，欢迎使用视擎"
 python <skill>/scripts/ve.py matting submit --image photo.png
@@ -55,7 +56,7 @@ python <skill>/scripts/ve.py resources search --kind template --query 模板
 | 组 | 命令 | 说明 |
 |---|---|---|
 | `env` | `env` / `env --probe` | 诊断运行环境、MCP、Key |
-| `image` | `generate` `edit` `edit-advanced` `generate-from-images` `recognize` `prompt-reverse` | 图片生成/编辑/识别/反推 |
+| `image` | `generate` `edit` `edit-advanced` `layers` `generate-from-images` `recognize` `prompt-reverse` | 图片生成/编辑/图层分离/识别/反推 |
 | `audio` | `tts` `voices` | 语音合成 / 音色目录 |
 | `subtitle` | `generate` `align` | 字幕生成 / 强制对齐 |
 | `video` | `img2video` `text2video` `style-transfer` `recognize` × `submit`/`query` | 视频生成与理解 |

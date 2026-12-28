@@ -9,6 +9,7 @@
 |---|---|---|---|
 | `image-generate` | `@visionengine/image-generate` | `ve-image-generate` | `generate` `edit` `generateFromImages` |
 | `image-edit` | `@visionengine/image-edit` | `ve-image-edit` | `edit` |
+| `image-layers` | `@visionengine/image-layers` | `ve-image-layers` | `decompose` |
 | `image-recognize` | `@visionengine/image-recognize` | `ve-image-recognize` | `visual` `text` `prompt_reverse` |
 | `audio-tts` | `@visionengine/audio-tts` | `ve-audio-tts` | `tts` `list-voices` |
 | `audio-generate` | `@visionengine/audio-generate` | `ve-audio-generate` | `audio_generate` `audio_separate` `audio_dub` |
@@ -37,6 +38,7 @@
 | `image generate` | image-generate | `generate` | `prompt` `aspectRatio` `imageSize` `modelId` |
 | `image edit` | image-generate | `edit` | `imagePath`（单图）`prompt` |
 | `image edit-advanced` | image-edit | `edit` | `imagePaths` `prompt` `negativePrompt` `n` `size` `promptExtend` `watermark` `seed` `model` `outputDir` |
+| `image layers` | image-layers | `decompose` | `imagePath` `prompt` `maxImages` `textRecognition` `size` `outputFormat` `outputDir` `model` |
 | `image generate-from-images` | image-generate | `generateFromImages` | `imagePaths` `prompt` `aspectRatio` `imageSize` |
 | `image recognize` | image-recognize | `visual` / `text` | `imagePath` `prompt` `modelId` |
 | `image prompt-reverse` | image-recognize | `prompt_reverse` | `imagePath` `outputLanguage` `userPrompt` |

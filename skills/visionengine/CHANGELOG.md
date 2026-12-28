@@ -2,6 +2,17 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.10.0 — 2026-12-28
+
+新增 `image layers`（参考图图层分离，新 MCP `@visionengine/image-layers`）：
+
+- 把一张参考图拆成 1 张底图 + N 张透明 PNG 图层（底图 + 图层共 2–100 张，`--max-layers` 默认 12，按 `z_index` 排序）
+- 每个图层带 `z_index` / `name` / `description` / `bounding_box`；`--text-recognition` 为规整文字图层返回文字内容、行位置、旋转角与近似字体样式
+- 产物落 `layers_<时间戳>_<随机>/`：`base.<ext>`、`layer_<z_index>_<slug>.png`、`manifest.json`
+- `--size auto|1K|1.5K|2K`、`--output-format png|jpeg`（仅影响底图，图层恒为 PNG）
+- 计费按实际返回张数分档，另收输入图费用；未用完的预扣自动退回
+- 同步更新 `references/image.md`、`references/mcp-commands.md`、`SKILL.md` 与 CLI
+
 ## 2.9.5 — 2026-12-28
 
 进阶图片编辑（`image edit-advanced`）能力更新：

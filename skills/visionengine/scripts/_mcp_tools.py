@@ -19,6 +19,9 @@ SPECS = {
     "image-edit": ServerSpec(
         "image-edit", "@visionengine/image-edit", "ve-image-edit", "进阶图片编辑"
     ),
+    "image-layers": ServerSpec(
+        "image-layers", "@visionengine/image-layers", "ve-image-layers", "图像图层分离"
+    ),
     "image-recognize": ServerSpec(
         "image-recognize", "@visionengine/image-recognize", "ve-image-recognize", "图片识别"
     ),
@@ -81,6 +84,7 @@ SPECS = {
 TIMEOUTS = {
     "initialize": 120.0,
     "image": 180.0,
+    "image_layers": 620.0,
     "tts": 600.0,
     "audio-generate": 620.0,
     "subtitle": 700.0,
