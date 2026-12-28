@@ -138,14 +138,16 @@ def build_parser():
     p.add_argument("--model")
     _add_output(p)
 
-    p = _leaf(image_sub, "edit-advanced", help_text="进阶图片编辑（1-3 张）")
+    p = _leaf(image_sub, "edit-advanced", help_text="进阶图片编辑（1-10 张；透明背景见 references/image.md）")
     p.add_argument("--prompt", required=True, help="编辑指令，1-800 字符")
-    p.add_argument("--image", action="append", required=True, help="输入图片，1-3 张")
+    p.add_argument("--image", action="append", required=True, help="输入图片，1-10 张")
     p.add_argument("--n", type=int, default=1, help="生成张数 1-6（默认 1）")
-    p.add_argument("--negative-prompt", dest="negative_prompt")
+    p.add_argument("--negative-prompt", dest="negative_prompt",
+                   help="反向提示词（当前默认编辑模型不支持，会被忽略）")
     p.add_argument("--size", help="输出尺寸 WIDTH*HEIGHT，如 1024*1024")
     p.add_argument("--seed", type=int)
-    p.add_argument("--no-prompt-extend", dest="prompt_extend", action="store_false")
+    p.add_argument("--no-prompt-extend", dest="prompt_extend", action="store_false",
+                   help="关闭提示词扩写（要求透明背景等精确指令时建议使用）")
     p.add_argument("--watermark", action="store_true")
     p.add_argument("--model")
     _add_output(p)

@@ -2,6 +2,15 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 2.9.5 — 2026-12-28
+
+进阶图片编辑（`image edit-advanced`）能力更新：
+
+- 输入图片上限从 1–3 张放宽到 **1–10 张**（CLI / MCP 同步）
+- 支持**透明背景 PNG 输出**（保留 alpha 通道）：在 `--prompt` 中明确要求透明背景，并加 `--no-prompt-extend` 避免提示词被改写；无独立透明参数
+- `--negative-prompt` 当前默认编辑模型不支持该参数，传入会被忽略（不再生效也不报错）
+- 同步更新 `references/image.md` 与 `SKILL.md` 示例
+
 ## 2.9.4 — 2026-12-17
 
 数字人对口型（`dh lipsync`）调价与预扣口径更新：

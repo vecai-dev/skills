@@ -43,8 +43,12 @@ python <skill>/scripts/ve.py image edit-advanced \
   --image a.png --image b.png --prompt "把两张图合成一张海报" --n 2 --size 1024*1024
 ```
 
-- `--image` 1–3 张；`--n` 1–6；`--size` 形如 `1024*1024`。
-- `--negative-prompt` ≤500 字符；`--no-prompt-extend` 关闭提示词扩写；`--watermark` 加水印。
+- `--image` 1–10 张；`--n` 1–6；`--size` 形如 `1024*1024`（建议每边 512–2048）。
+- `--no-prompt-extend` 关闭提示词扩写；`--watermark` 加水印；`--seed` 随机种子。
+- `--negative-prompt` ≤500 字符，但**当前默认编辑模型不支持该参数**，传入会被忽略（结果里不带报错）。
+- **透明背景**：结果按 PNG 原样保存，可保留 alpha 通道。没有独立的透明开关，需要在
+  `--prompt` 中明确写（如“把背景换成透明背景，输出带透明通道的 PNG”），并加
+  `--no-prompt-extend` 避免提示词被改写而丢掉透明要求。
 - 输出目录固定为 CLI 的 `--out`（默认 `./ve-output`）。
 
 ## recognize

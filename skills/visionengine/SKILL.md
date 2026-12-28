@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或 PATH 上已有的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "2.9.4"
+  version: "2.9.5"
   homepage: "https://www.visionengine-tech.com"
 ---
 
@@ -92,11 +92,13 @@ python <skill>/scripts/ve.py render context
 ```bash
 python <skill>/scripts/ve.py image generate --prompt "一只橘猫在窗台晒太阳" --aspect-ratio 9:16
 python <skill>/scripts/ve.py image edit-advanced --image a.png --prompt "把背景换成雨天"
+python <skill>/scripts/ve.py image edit-advanced --image a.png --prompt "把背景换成透明背景，输出带透明通道的 PNG" --no-prompt-extend
 python <skill>/scripts/ve.py image recognize --image a.png --tool visual
 python <skill>/scripts/ve.py image prompt-reverse --image a.png --output-language zh
 ```
 
-图片生成/编辑产物默认落 `./ve-output`；`image edit` 只接受单张图，多图用 `edit-advanced`。
+图片生成/编辑产物默认落 `./ve-output`；`image edit` 只接受单张图，多图用 `edit-advanced`（1–10 张）。
+要透明背景：在 prompt 里明确要求透明背景/透明通道 PNG，并加 `--no-prompt-extend`；`--negative-prompt` 当前会被忽略。
 
 ### 2. 配音与字幕
 
