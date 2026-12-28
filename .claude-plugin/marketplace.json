@@ -1,6 +1,6 @@
 {
   "name": "vecai",
-  "description": "VEC AI 官方技能市场：可整包安装全部 7 个媒体 AI 技能，或按分组（媒体创作 / HappyWan / 平台系统）按需安装。",
+  "description": "VEC AI 官方技能市场：可整包安装全部 7 个媒体 AI 技能，或按分组（媒体创作 / 全能视频生成 / 平台系统）按需安装。",
   "owner": {
     "name": "VEC AI",
     "url": "https://www.visionengine-tech.com"
@@ -10,7 +10,7 @@
       "name": "vecai",
       "displayName": "VEC AI Skills",
       "version": "1.0.0",
-      "description": "VEC AI 媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、HappyWan 视频、原创 BGM 与技能包上传，共 7 个技能。",
+      "description": "VEC AI 媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、全能视频生成、原创 BGM 与技能包上传，共 7 个技能。",
       "source": "./",
       "strict": false,
       "author": {
@@ -29,7 +29,7 @@
         "subtitles",
         "blender",
         "bgm",
-        "happywan"
+        "video-generate"
       ],
       "category": "creativity",
       "tags": [
@@ -42,9 +42,9 @@
         "./skills/visionengine",
         "./skills/visionengine-bgm",
         "./skills/visionengine-blender",
-        "./skills/visionengine-happywan",
-        "./skills/visionengine-happywan-pe",
-        "./skills/visionengine-happywan-clay-render",
+        "./skills/visionengine-video-generate",
+        "./skills/visionengine-video-generate-pe",
+        "./skills/visionengine-video-generate-clay-render",
         "./skills/visionengine-system"
       ]
     },
@@ -86,10 +86,10 @@
       ]
     },
     {
-      "name": "vecai-happywan",
-      "displayName": "VEC AI HappyWan",
+      "name": "vecai-video-generate",
+      "displayName": "VEC AI 全能视频生成",
       "version": "1.0.0",
-      "description": "VEC AI HappyWan 技能组：HappyWan 全能参考视频、提示词优化与白模预演，共 3 个技能。",
+      "description": "VEC AI 全能视频生成 技能组：全能视频生成 全能参考视频、提示词优化与白模预演，共 3 个技能。",
       "source": "./",
       "strict": false,
       "author": {
@@ -101,20 +101,20 @@
       "license": "MIT",
       "keywords": [
         "visionengine",
-        "happywan",
+        "video-generate",
         "video",
         "ai"
       ],
       "category": "creativity",
       "tags": [
         "visionengine",
-        "happywan",
+        "video-generate",
         "video"
       ],
       "skills": [
-        "./skills/visionengine-happywan",
-        "./skills/visionengine-happywan-pe",
-        "./skills/visionengine-happywan-clay-render"
+        "./skills/visionengine-video-generate",
+        "./skills/visionengine-video-generate-pe",
+        "./skills/visionengine-video-generate-clay-render"
       ]
     },
     {

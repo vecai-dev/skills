@@ -1,6 +1,6 @@
-# visionengine-happywan
+# visionengine-video-generate
 
-VisionEngine（视擎科技）的 HappyWan 技能：零依赖 Python CLI，调用 HappyWan 全能参考视频模型——文生视频、首尾帧、多参考（最多 50 图 / 10 视频 / 10 音频）、视频编辑与延长，单次最长 45 秒。
+VisionEngine（视擎科技）的 全能视频生成 技能：零依赖 Python CLI，调用 全能视频生成 全能参考视频模型——文生视频、首尾帧、多参考（最多 50 图 / 10 视频 / 10 音频）、视频编辑与延长，单次最长 45 秒。
 
 - **零第三方依赖**：Python 3.9+ 标准库即可。
 - **成本透明**：`capabilities` 看当前价目，`estimate` 不扣费试算预扣与余额；`duration=-1`、4K、带参考视频按上限预扣，成功后多退少补，失败全额退款。
@@ -9,15 +9,15 @@ VisionEngine（视擎科技）的 HappyWan 技能：零依赖 Python CLI，调�
 ## 安装
 
 ```bash
-npx skills add vecai-dev/skills --skill visionengine-happywan --agent claude-code --copy -y
+npx skills add vecai-dev/skills --skill visionengine-video-generate --agent claude-code --copy -y
 # 或手动复制
-cp -r skills/visionengine-happywan ~/.claude/skills/visionengine-happywan
+cp -r skills/visionengine-video-generate ~/.claude/skills/visionengine-video-generate
 ```
 
 也可以直接运行：
 
 ```bash
-python scripts/ve_happywan.py --help
+python scripts/ve_video_generate.py --help
 ```
 
 ## 配置
@@ -31,22 +31,22 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 | 变量 | 默认 | 说明 |
 |---|---|---|
 | `VEC_AI_API_KEY` | 无（必填） | 用户 API Key；不会写入文件、日志或输出 |
-| `VEC_AI_HAPPYWAN_URL` | `https://api.visionengine-tech.com/api/v1/happywan` | HappyWan 服务地址覆盖 |
+| `VEC_AI_VIDEO_GENERATE_URL` | `https://api.visionengine-tech.com/api/v1/video-generate` | 全能视频生成 服务地址覆盖 |
 | `VEC_AI_API_URL` | `https://api.visionengine-tech.com` | 后端基地址，用于 `/save` 上传与 `/shared` 链接 |
 | `VEC_AI_FILE_MODE` | `remote` | `remote` 经 `/save` 上传本地文件；`local` 映射 `/shared` |
 | `VE_WORKSPACE_ID` | 自动注入 | `remote` 上传本地文件所需工作区（`conv-<uuid>`） |
 | `VEC_AI_REMOTION_WORK_DIR` | `/vec` | `local` 模式的共享挂载根目录 |
-| `VEC_AI_HAPPYWAN_OUTPUT_DIR` | `ve-output` | 下载目录 |
+| `VEC_AI_VIDEO_GENERATE_OUTPUT_DIR` | `ve-output` | 下载目录 |
 
 ## 快速开始
 
 ```bash
-SK="skills/visionengine-happywan/scripts/ve_happywan.py"
+SK="skills/visionengine-video-generate/scripts/ve_video_generate.py"
 
 python $SK doctor
 python $SK capabilities
-python $SK estimate --prompt "一只橘猫在月光下的屋顶上奔跑" --resolution 720P --duration 5
-python $SK submit   --prompt "一只橘猫在月光下的屋顶上奔跑" --resolution 720P --duration 5
+python $SK estimate --prompt "一只橘猫在月光下的屋顶上奔跑" --resolution 768P --duration 5
+python $SK submit   --prompt "一只橘猫在月光下的屋顶上奔跑" --resolution 768P --duration 5
 python $SK wait --task-id <task_id>
 ```
 
@@ -66,6 +66,6 @@ python $SK wait --task-id <task_id>
 
 ## 相关技能
 
-- `visionengine-happywan-pe`：把创意/分镜改写成结构化提示词。
-- `visionengine-happywan-clay-render`：白模预演，再把预演视频作为参考生成正式成片。
+- `visionengine-video-generate-pe`：把创意/分镜改写成结构化提示词。
+- `visionengine-video-generate-clay-render`：白模预演，再把预演视频作为参考生成正式成片。
 - `visionengine`：普通文生/图生视频（Wan 2.6）等其他平台能力。

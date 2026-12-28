@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""VisionEngine HappyWan CLI（零第三方依赖，Python 3.9+）。
+"""VisionEngine 全能视频生成 CLI（零第三方依赖，Python 3.9+）。
 
-覆盖 happywan 服务的能力查询、试算、提交、查询/等待与下载。
+覆盖全能视频生成（主力版 / 专业版 / 专业优速版）的能力查询、试算、提交、查询/等待与下载。
 服务端密钥与上游地址只在 ve-backend，本脚本只携带 VEC_AI_API_KEY 调用平台接口。
 """
 import argparse
@@ -29,10 +29,10 @@ def api_base():
 
 
 def service_url():
-    override = (os.environ.get("VEC_AI_HAPPYWAN_URL") or "").strip()
+    override = (os.environ.get("VEC_AI_VIDEO_GENERATE_URL") or "").strip()
     if override:
         return override.rstrip("/")
-    return api_base() + "/api/v1/happywan"
+    return api_base() + "/api/v1/video-generate"
 
 
 def api_key():
@@ -40,7 +40,7 @@ def api_key():
 
 
 def output_dir():
-    raw = os.environ.get("VEC_AI_HAPPYWAN_OUTPUT_DIR") or DEFAULT_OUTPUT_DIR
+    raw = os.environ.get("VEC_AI_VIDEO_GENERATE_OUTPUT_DIR") or DEFAULT_OUTPUT_DIR
     os.makedirs(raw, exist_ok=True)
     return raw
 
@@ -102,7 +102,7 @@ def request_json(method, url, body=None, timeout=120):
         raise CliError(str(detail), code=code, hint=hint, payload=parsed)
     except urllib.error.URLError as exc:
         raise CliError("网络请求失败：%s" % exc.reason, code="NETWORK_ERROR",
-                       hint="检查网络或 VEC_AI_API_URL / VEC_AI_HAPPYWAN_URL 配置。")
+                       hint="检查网络或 VEC_AI_API_URL / VEC_AI_VIDEO_GENERATE_URL 配置。")
 
 
 def upload_to_backend(path, kind=None):
@@ -119,7 +119,7 @@ def upload_to_backend(path, kind=None):
         )
     with open(path, "rb") as fh:
         content = fh.read()
-    boundary = "----vehappywan" + uuid.uuid4().hex
+    boundary = "----vevideogen" + uuid.uuid4().hex
     file_name = os.path.basename(path)
     parts = []
     for field, value in (("file_name", file_name), ("path", UPLOAD_PATHS[kind or _kind_of_path(path)]),
@@ -214,11 +214,35 @@ def build_payload(args, upload):
         if not isinstance(payload, dict):
             raise CliError("--payload-json 必须是 JSON 对象", code="INVALID_REQUEST")
         return payload
+    model = args.model
+    prompt = args.prompt
+    if args.prompt_file:
+        with open(args.prompt_file, "r", encoding="utf-8") as fh:
+            prompt = fh.read().strip()
+    media = build_media(args, upload)
+    if model == "main":
+        payload = {
+            "model": "main",
+            "resolution": args.resolution or "768P",
+            "ratio": args.ratio,
+            "duration": args.duration if args.duration is not None else 5,
+            "fast_mode": bool(args.fast_mode),
+            "watermark": args.watermark,
+        }
+        if args.mode:
+            payload["mode"] = args.mode
+        if prompt:
+            payload["prompt"] = prompt
+        if media:
+            payload["media"] = media
+        if args.input_video_duration_hint is not None:
+            payload["input_video_duration_hint"] = args.input_video_duration_hint
+        return payload
     payload = {
-        "model": args.model,
-        "resolution": args.resolution,
+        "model": model,
+        "resolution": args.resolution or "1080P",
         "ratio": args.ratio,
-        "duration": args.duration,
+        "duration": args.duration if args.duration is not None else -1,
         "audio": args.audio,
         "dynamic_range": args.dynamic_range,
         "output_format": args.output_format,
@@ -227,13 +251,8 @@ def build_payload(args, upload):
     }
     if args.mode:
         payload["mode"] = args.mode
-    prompt = args.prompt
-    if args.prompt_file:
-        with open(args.prompt_file, "r", encoding="utf-8") as fh:
-            prompt = fh.read().strip()
     if prompt:
         payload["prompt"] = prompt
-    media = build_media(args, upload)
     if media:
         payload["media"] = media
     if args.input_video_duration_hint is not None:
@@ -242,7 +261,7 @@ def build_payload(args, upload):
 
 
 def add_common_options(parser):
-    parser.add_argument("--model", choices=["standard", "prime"], default="standard")
+    parser.add_argument("--model", choices=["main", "pro", "pro_fast"], default="main")
     parser.add_argument("--mode", choices=["text_to_video", "image_to_video", "reference", "edit", "extend"])
     parser.add_argument("--prompt", help="提示词；长提示词建议用 --prompt-file")
     parser.add_argument("--prompt-file", help="从 UTF-8 文件读取提示词")
@@ -251,15 +270,16 @@ def add_common_options(parser):
     parser.add_argument("--image", action="append", help="参考图片，可重复（按 @图N 顺序）")
     parser.add_argument("--video", action="append", help="参考视频，可重复（按 @视频N 顺序）")
     parser.add_argument("--audio-input", action="append", help="参考音频，可重复（按 @音频N 顺序）")
-    parser.add_argument("--resolution", choices=["480P", "720P", "1080P", "4K"], default="1080P")
+    parser.add_argument("--resolution", choices=["480P", "720P", "768P", "1080P", "2K", "4K"], default=None)
     parser.add_argument("--ratio", default="adaptive",
                         help="adaptive | 21:9 | 16:9 | 4:3 | 1:1 | 3:4 | 9:16 | UHD | DCI")
-    parser.add_argument("--duration", type=int, default=-1, help="输出秒数 2-45，或 -1 智能时长（默认 -1）")
+    parser.add_argument("--duration", type=int, default=None, help="输出秒数（主力版 4-30/4-15；专业版 2-45 或 -1 智能时长）")
     parser.add_argument("--no-audio", dest="audio", action="store_false", help="不生成音轨")
     parser.add_argument("--dynamic-range", choices=["sdr", "hdr"], default="sdr")
     parser.add_argument("--output-format", choices=["mp4", "mov"], default="mp4")
     parser.add_argument("--return-last-frame", action="store_true")
     parser.add_argument("--watermark", action="store_true")
+    parser.add_argument("--fast-mode", action="store_true", help="主力版优先通道（2x 计费）")
     parser.add_argument("--input-video-duration-hint", type=float)
     parser.set_defaults(audio=True)
     # 占位，避免 --audio 被误用为参考音频
@@ -270,7 +290,7 @@ def download(url, dest):
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme not in ("http", "https"):
         raise CliError("只支持 http(s) 下载地址", code="INVALID_URL")
-    req = urllib.request.Request(url, headers={"User-Agent": "ve-happywan-cli"})
+    req = urllib.request.Request(url, headers={"User-Agent": "ve-video-generate-cli"})
     try:
         with urllib.request.urlopen(req, timeout=300) as resp, open(dest, "wb") as out:
             while True:
@@ -294,7 +314,7 @@ def query_once(task_id, download_result=True, output=None):
                 dest = output
             else:
                 ext = "mov" if result.get("output_format") == "mov" else "mp4"
-                dest = os.path.join(output_dir(), "happywan_%s.%s" % (task_id[:8], ext))
+                dest = os.path.join(output_dir(), "video_%s.%s" % (task_id[:8], ext))
             dest = os.path.abspath(dest)
             parent = os.path.dirname(dest)
             if parent:
@@ -376,7 +396,7 @@ def cmd_download(args):
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(description="VisionEngine HappyWan CLI")
+    parser = argparse.ArgumentParser(description="VisionEngine 全能视频生成 CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("doctor", help="检查 Key、服务地址与连通性")
@@ -410,7 +430,7 @@ def build_parser():
     p = sub.add_parser("download", help="下载结果 URL 到本地")
     p.add_argument("--url", required=True)
     p.add_argument("--output")
-    p.add_argument("--filename", default="happywan.mp4")
+    p.add_argument("--filename", default="video.mp4")
     p.set_defaults(func=cmd_download)
     return parser
 

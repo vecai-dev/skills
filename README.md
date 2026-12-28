@@ -23,7 +23,7 @@ cp -r skills/visionengine <project>/.claude/skills/visionengine  # project-level
 /plugin marketplace add vecai-dev/skills
 /plugin install vecai@vecai                 # all 7 skills
 /plugin install vecai-media@vecai           # group: visionengine, visionengine-bgm, visionengine-blender
-/plugin install vecai-happywan@vecai        # group: visionengine-happywan, -pe, -clay-render
+/plugin install vecai-video-generate@vecai        # group: visionengine-video-generate, -pe, -clay-render
 /plugin install vecai-system@vecai          # group: visionengine-system
 # or one-step install (Claude Code 2.1.275+)
 /plugin install vecai --marketplace vecai-dev/skills
@@ -31,10 +31,10 @@ cp -r skills/visionengine <project>/.claude/skills/visionengine  # project-level
 # Codex CLI (v0.117+)
 codex plugin marketplace add vecai-dev/skills
 codex plugin add vecai@vecai                # all 7 skills
-codex plugin add vecai-media@vecai          # grouped plugin; vecai-happywan / vecai-system also available
+codex plugin add vecai-media@vecai          # grouped plugin; vecai-video-generate / vecai-system also available
 ```
 
-Grouped plugins: `vecai-media` (visionengine, visionengine-bgm, visionengine-blender), `vecai-happywan` (visionengine-happywan, visionengine-happywan-pe, visionengine-happywan-clay-render), `vecai-system` (visionengine-system); `vecai` bundles all 7 skills.
+Grouped plugins: `vecai-media` (visionengine, visionengine-bgm, visionengine-blender), `vecai-video-generate` (visionengine-video-generate, visionengine-video-generate-pe, visionengine-video-generate-clay-render), `vecai-system` (visionengine-system); `vecai` bundles all 7 skills.
 
 Interactive install asks which agents and which skills to install. Add `-y` to skip the prompts, and
 `--copy` to copy files instead of symlinking (recommended on Windows, where symlinks require
@@ -93,39 +93,39 @@ Example prompts:
 
 See [skills/visionengine-blender/SKILL.md](skills/visionengine-blender/SKILL.md) for details.
 
-### /visionengine-happywan
+### /visionengine-video-generate
 
-Call HappyWan, the all-in-one reference video model, through a zero-dependency Python CLI: text-to-video, first/last-frame, multi-reference (up to 50 images / 10 videos / 10 audios), video edit and extend, up to 45 seconds per task. Commands cover `doctor`, `capabilities`, no-charge `estimate`, `submit`, `query`/`wait` and download. Precharge is an upper bound (`duration=-1` holds 45 seconds, any reference video holds up to 45 input seconds); successful tasks settle against actual usage and failures refund in full. Pairs with `visionengine-happywan-pe` (prompt optimization) and `visionengine-happywan-clay-render` (previz).
+Call 全能视频生成, the all-in-one reference video model, through a zero-dependency Python CLI: text-to-video, first/last-frame, multi-reference (up to 50 images / 10 videos / 10 audios), video edit and extend, up to 45 seconds per task. Commands cover `doctor`, `capabilities`, no-charge `estimate`, `submit`, `query`/`wait` and download. Precharge is an upper bound (`duration=-1` holds 45 seconds, any reference video holds up to 45 input seconds); successful tasks settle against actual usage and failures refund in full. Pairs with `visionengine-video-generate-pe` (prompt optimization) and `visionengine-video-generate-clay-render` (previz).
 
 Example prompts:
 
-- Generate a 10-second rainy rooftop cat chase with HappyWan at 720P and tell me the credits first
+- Generate a 10-second rainy rooftop cat chase with Omni Video Generation at 768P and tell me the credits first
 - Use these three images and a camera-move clip to make a 15-second video; shot 2 follows the reference camera move
 - Replace the office background in this video with a seaside glass room; keep the person and lip-sync unchanged
 
-See [skills/visionengine-happywan/SKILL.md](skills/visionengine-happywan/SKILL.md) for details.
+See [skills/visionengine-video-generate/SKILL.md](skills/visionengine-video-generate/SKILL.md) for details.
 
-### /visionengine-happywan-pe
+### /visionengine-video-generate-pe
 
-Instruction-only HappyWan prompt optimization skill (no network, no scripts): turns a brief, storyboard, or draft prompt into a structured HappyWan prompt bound to `@图1` / `@视频1` / `@音频1` references, covering text, frames, multi-reference, clay previz, audio-driven, edit and extend.
+Instruction-only 全能视频生成 prompt optimization skill (no network, no scripts): turns a brief, storyboard, or draft prompt into a structured 全能视频生成 prompt bound to `@图1` / `@视频1` / `@音频1` references, covering text, frames, multi-reference, clay previz, audio-driven, edit and extend.
 
 Example prompts:
 
-- Optimize this HappyWan prompt: a cat runs on a rainy rooftop
-- Turn this three-shot storyboard into a HappyWan prompt, 15 seconds, 9:16
+- Optimize this 全能视频生成 prompt: a cat runs on a rainy rooftop
+- Turn this three-shot storyboard into a 全能视频生成 prompt, 15 seconds, 9:16
 
-See [skills/visionengine-happywan-pe/SKILL.md](skills/visionengine-happywan-pe/SKILL.md) for details.
+See [skills/visionengine-video-generate-pe/SKILL.md](skills/visionengine-video-generate-pe/SKILL.md) for details.
 
-### /visionengine-happywan-clay-render
+### /visionengine-video-generate-clay-render
 
-White-model previz workflow: break a brief into layout, blocking, beats and camera; produce a cheap low-resolution previz clip; then feed it back as a reference to generate the final video. Defaults to HappyWan-generated clay previz; when `visionengine-blender` is installed, cloud Blender can build simple models and render key blocking frames. Bundles the HappyWan CLI.
+White-model previz workflow: break a brief into layout, blocking, beats and camera; produce a cheap low-resolution previz clip; then feed it back as a reference to generate the final video. Defaults to 全能视频生成-generated clay previz; when `visionengine-blender` is installed, cloud Blender can build simple models and render key blocking frames. Bundles the 全能视频生成 CLI.
 
 Example prompts:
 
 - Make an 8-second clay previz: the red puppet walks from the door to the table while the blue puppet sits across
 - The previz is approved; use its blocking and camera as reference to generate the final video
 
-See [skills/visionengine-happywan-clay-render/SKILL.md](skills/visionengine-happywan-clay-render/SKILL.md) for details.
+See [skills/visionengine-video-generate-clay-render/SKILL.md](skills/visionengine-video-generate-clay-render/SKILL.md) for details.
 
 ### /visionengine-system
 
@@ -174,16 +174,16 @@ skills/                       # repo root (GitHub: vecai-dev/skills)
     ├── references/           # workflow, bpy cookbook, camera/lighting, look QA, troubleshooting, pricing
     ├── templates/            # ready-to-exec scene starters (product studio, building, landscape)
     └── examples/             # verified lakeside-castle step scripts, runner, preview & render
-├── skills/visionengine-happywan/            # HappyWan all-in-one video CLI skill
+├── skills/visionengine-video-generate/            # 全能视频生成 all-in-one video CLI skill
 │   ├── SKILL.md / README.md / CHANGELOG.md
-│   ├── scripts/ve_happywan.py               # zero-dependency CLI
+│   ├── scripts/ve_video_generate.py               # zero-dependency CLI
 │   └── references/                          # modes, media specs, pricing & precharge
-├── skills/visionengine-happywan-pe/         # instruction-only prompt optimization skill
+├── skills/visionengine-video-generate-pe/         # instruction-only prompt optimization skill
 │   ├── SKILL.md / README.md / CHANGELOG.md
 │   └── references/                          # camera language, sound notation, examples
-└── skills/visionengine-happywan-clay-render/ # clay previz workflow (bundled CLI copy)
+└── skills/visionengine-video-generate-clay-render/ # clay previz workflow (bundled CLI copy)
     ├── SKILL.md / README.md / CHANGELOG.md
-    ├── scripts/ve_happywan.py
+    ├── scripts/ve_video_generate.py
     └── references/clay-prompts.md
 └── skills/visionengine-system/              # platform system actions (upload to My Skills)
     ├── SKILL.md / CHANGELOG.md

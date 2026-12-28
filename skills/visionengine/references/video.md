@@ -26,7 +26,7 @@ python <skill>/scripts/ve.py video <能力> query --task-id <id> [--wait] [--no-
 ## img2video
 
 ```bash
-python <skill>/scripts/ve.py video img2video submit --image first-frame.png --prompt "镜头缓慢推近" --duration 5 --resolution 720P
+python <skill>/scripts/ve.py video img2video submit --image first-frame.png --prompt "镜头缓慢推近" --duration 5 --resolution 768P
 ```
 
 | 参数 | 取值 | 说明 |

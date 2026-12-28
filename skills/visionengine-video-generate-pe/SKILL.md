@@ -1,6 +1,6 @@
 ---
-name: visionengine-happywan-pe
-description: "为 HappyWan 撰写、改写或补全可直接使用的视频提示词：支持文生视频、首尾帧、多参考（主体/场景/运镜/风格/音频）、长视频分镜、白模参考、视频编辑与延长。当用户要优化提示词、把创意/分镜写成镜头脚本、把参考素材写进提示词、或为 visionengine-happywan 准备 prompt 时使用。只咨询接口、价格、配额、报错或只评价成片时直接回答，不要套用本技能。"
+name: visionengine-video-generate-pe
+description: "为 全能视频生成 撰写、改写或补全可直接使用的视频提示词：支持文生视频、首尾帧、多参考（主体/场景/运镜/风格/音频）、长视频分镜、白模参考、视频编辑与延长。当用户要优化提示词、把创意/分镜写成镜头脚本、把参考素材写进提示词、或为 visionengine-video-generate 准备 prompt 时使用。只咨询接口、价格、配额、报错或只评价成片时直接回答，不要套用本技能。"
 license: "MIT"
 compatibility: "纯指令技能，不联网、无脚本、无需 API Key"
 metadata:
@@ -9,9 +9,9 @@ metadata:
   homepage: "https://www.visionengine-tech.com"
 ---
 
-# HappyWan 提示词优化（PE）
+# 全能视频生成 提示词优化（PE）
 
-把用户的创意、分镜草稿或已有提示词，改写成能直接交给 HappyWan（`visionengine-happywan` 技能或 `happywan` MCP）的提示词。默认**只输出提示词正文**，除非用户要求解释改动。
+把用户的创意、分镜草稿或已有提示词，改写成能直接交给 全能视频生成（`visionengine-video-generate` 技能或 `video-generate` MCP）的提示词。默认**只输出提示词正文**，除非用户要求解释改动。
 
 ## 1. 先确认需求与素材
 
@@ -50,9 +50,9 @@ metadata:
 | 视频延长/补齐 | 写清续写方向（前/后/中间）、起始状态、要发生的新事件、如何衔接。 |
 | 音频驱动 | 谁在何时说什么/发什么声，口型与动作对齐；音色或音乐参考用 `@音频N`。 |
 
-完整参数与合法素材组合见 `visionengine-happywan/references/modes.md`；本技能不自造参数。
+完整参数与合法素材组合见 `visionengine-video-generate/references/modes.md`；本技能不自造参数。
 
-## 4. 按 HappyWan 的方法重写
+## 4. 按 全能视频生成 的方法重写
 
 **简明结构**（短片、单镜、素材少）：
 
@@ -93,7 +93,7 @@ metadata:
 4. **声音**：台词、音效、音乐的时机与镜头动作对得上；谁说话、说什么清楚。
 5. **生成范围**：编辑/延长只描述允许改动的部分；没有要求模型做不到的精确控制。
 
-默认只输出提示词正文；用户要解释时，在正文后附一小段“改动说明”。不要输出 JSON 参数或调用命令——那属于 `visionengine-happywan` 技能。
+默认只输出提示词正文；用户要解释时，在正文后附一小段“改动说明”。不要输出 JSON 参数或调用命令——那属于 `visionengine-video-generate` 技能。
 
 ## 示例
 
