@@ -34,18 +34,6 @@ SPECS = {
     "subtitle-generate": ServerSpec(
         "subtitle-generate", "@visionengine/subtitle-generate", "ve-subtitle-generate", "字幕"
     ),
-    "video-style-transfer": ServerSpec(
-        "video-style-transfer",
-        "@visionengine/video-style-transfer",
-        "ve-video-style-transfer",
-        "视频风格重绘",
-    ),
-    "img2video": ServerSpec(
-        "img2video", "@visionengine/img2video", "ve-img2video", "图生视频"
-    ),
-    "text2video": ServerSpec(
-        "text2video", "@visionengine/text2video", "ve-text2video", "文生视频"
-    ),
     "video-matting": ServerSpec(
         "video-matting",
         "@visionengine/video-matting",

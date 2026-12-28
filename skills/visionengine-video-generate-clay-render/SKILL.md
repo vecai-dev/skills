@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 VEC_AI_API_KEY；精确路径另需 visionengine-blender 技能。服务地址默认 https://api.visionengine-tech.com/api/v1/video-generate"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "0.1.0"
+  version: "0.1.1"
   homepage: "https://www.visionengine-tech.com"
 ---
 

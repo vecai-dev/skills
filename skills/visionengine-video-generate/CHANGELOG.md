@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- 迁入原 `visionengine` 主技能的普通视频生成能力：`img2video`、`text2video`、`style-transfer`（含 `submit` / `query --wait`）。
+- 保持原有调用方式：通过 `@visionengine/img2video`、`@visionengine/text2video`、`@visionengine/video-style-transfer` MCP 包（stdio JSON-RPC）调用，支持 `VEC_AI_OUTPUT_DIR` / `VEC_AI_FILE_MODE` / `VE_WORKSPACE_ID` 等上下文契约。
+- 新增 `references/standard-video.md`，文档与描述覆盖全能视频生成 + 普通视频生成。
+
 ## 0.1.0
 
 - 首个版本：零依赖 Python CLI（`scripts/ve_video_generate.py`），通过 `ve-backend` `/api/v1/video-generate` 提供：

@@ -89,7 +89,7 @@
       "name": "vecai-video-generate",
       "displayName": "VEC AI 全能视频生成",
       "version": "1.0.0",
-      "description": "VEC AI 全能视频生成 技能组：全能视频生成 全能参考视频、提示词优化与白模预演，共 3 个技能。",
+      "description": "VEC AI 视频生成技能组：全能视频生成（主力版 / 专业版 / 专业优速版）、普通图生视频 / 文生视频 / 视频风格重绘、提示词优化与白模预演，共 3 个技能。",
       "source": "./",
       "strict": false,
       "author": {

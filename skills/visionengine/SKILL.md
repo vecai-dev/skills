@@ -1,11 +1,11 @@
 ---
 name: visionengine
-description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、参考图图层分离（拆成底图与透明图层）、图片/视频 AI 抠像（去背景，无损 alpha）、图片转可编辑 SVG（矢量化：照片/插画/书法/科研图表/CAD/建筑户型图）、语音合成与音色克隆、音频生成（文生音频/多模态参考生音频/音频分轨/视频翻配）、字幕生成与打轴、图生视频/文生视频/视频风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型/音效/背景音乐/开源 Remotion 模板/管理员整包上传的资源包）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片或视频、抠像/去背景、把图片转成 SVG 或矢量化、给视频配音、克隆音色、生成创意音频/音效/配乐、音频分轨、视频翻配（翻译配音）、做数字人、生成字幕或转写、找字体或图库素材、找音效或背景音乐、找 Remotion 模板或资源包、做视频风格迁移、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
+description: "VisionEngine（视擎科技）平台能力命令行：通过 npx/PATH 上的平台 MCP 调用图片生成/编辑/识别/提示词反推、参考图图层分离（拆成底图与透明图层）、图片/视频 AI 抠像（去背景，无损 alpha）、图片转可编辑 SVG（矢量化：照片/插画/书法/科研图表/CAD/建筑户型图）、语音合成与音色克隆、音频生成（文生音频/多模态参考生音频/音频分轨/视频翻配）、字幕生成与打轴、视频理解、数字人对口型、公共资源库检索与下载（字体/图片素材/视频素材/3D 模型/音效/背景音乐/开源 Remotion 模板/管理员整包上传的资源包）、Remotion 工作区文件管理与云端渲染。当用户要求生成图片、视频理解、抠像/去背景、把图片转成 SVG 或矢量化、给视频配音、克隆音色、生成创意音频/音效/配乐、音频分轨、视频翻配（翻译配音）、做数字人、生成字幕或转写、找字体或图库素材、找音效或背景音乐、找 Remotion 模板或资源包、把素材上传到 Remotion 工作区、渲染 Remotion 成片、反推图片提示词，或提到 VisionEngine / 视擎 / ve 的媒体任务时使用本技能——即使用户没有点名 VisionEngine，只要任务落在上述媒体 AI 能力范围内也应使用。不适用于视频生成（请使用 visionengine-video-generate 技能）、与 VisionEngine 平台无关的纯本地 ffmpeg 处理或通用编码任务。"
 license: "MIT"
 compatibility: "Python 3.9+（仅标准库）；需要 Node.js 18+ 与 npx，或 PATH 上已有的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "2.10.0"
+  version: "3.0.0"
   homepage: "https://www.visionengine-tech.com"
 ---
 
@@ -73,7 +73,7 @@ python <skill>/scripts/ve.py render context
 | `image` | `generate` `edit` `edit-advanced` `layers` `generate-from-images` `recognize` `prompt-reverse` | 图片生成/编辑/图层分离/识别/反推 | ² |
 | `audio` | `tts` `voices` `generate` `separate` `dub` | 语音合成 / 音色目录 / 音频生成 / 音频分轨 / 视频翻配 | ³ |
 | `subtitle` | `generate` `align` | 字幕生成 / 强制对齐 | ³ |
-| `video` | `img2video\|text2video\|style-transfer\|recognize` × `submit\|query` | 视频生成与理解 | ⁴ |
+| `video` | `recognize` × `submit\|query\|result` | 视频理解 | ⁴ |
 | `matting` | `submit` / `query` | 图片/视频 AI 抠像（无损 alpha） | ⁹ |
 | `svg` | `generate` | 图片转可编辑 SVG（照片/插画/书法/图表/CAD/户型图） | ¹⁰ |
 | `dh` | `clone\|voice\|lipsync` × `submit\|query` | 音色克隆 / 克隆音色合成 / 对口型 | ⁵ |
@@ -116,12 +116,9 @@ python <skill>/scripts/ve.py subtitle generate --audio talk.mp4 --language zh-CN
 字幕 MCP 内部同步轮询；`--no-wait` 无法提前返回。字幕文件会落到 `./ve-output`。
 旁白配音选择：追求真人感、情绪层次时用 `audio generate`（纯口播时用干声模板 + 参考音色）；要求逐字准确、低成本、数字人口型驱动或频繁改字时用 `audio tts` / `voice_clone`。
 
-### 3. 视频与数字人
+### 3. 视频理解与数字人
 
 ```bash
-python <skill>/scripts/ve.py video img2video submit --image first.png --prompt "镜头推进"
-python <skill>/scripts/ve.py video img2video query --task-id <id> --wait --download
-python <skill>/scripts/ve.py video text2video submit --prompt "海边日落，电影感"
 python <skill>/scripts/ve.py video recognize submit --video talk.mp4 --task-type understand
 python <skill>/scripts/ve.py dh clone submit --video talk.mp4 --name "我的音色"
 python <skill>/scripts/ve.py dh voice submit --text "大家好" --avatar-id <avatar_id>
@@ -131,6 +128,9 @@ python <skill>/scripts/ve.py dh lipsync submit --video human.mp4 --audio speech.
 异步任务 `submit` 立即返回 `task_id`；`query` 默认只查一次，加 `--wait` 轮询到终态。
 超时不丢任务，用同一个 `task_id` 继续查。数字人 `voice submit --avatar-id` 会自动补全
 参考音频与逐字稿。
+
+> 视频生成（全能视频生成、图生视频、文生视频、视频风格重绘）已迁移至
+> `visionengine-video-generate` 技能，本技能不再提供视频生成命令。
 
 ### 3.1 图片 / 视频抠像（matting）
 
@@ -292,7 +292,7 @@ python <skill>/scripts/ve.py matting query --task-id <id> --wait
 1. [故障排查、环境变量与 MCP 启动](references/troubleshooting.md)
 2. [图片能力参数](references/image.md)
 3. [语音与字幕参数](references/audio-subtitle.md)
-4. [视频能力参数](references/video.md)
+4. [视频理解参数](references/video-recognize.md)
 5. [数字人能力参数](references/digital-human.md)
 6. [工作区文件与 Remotion 渲染](references/files-render.md)
 7. [CLI→MCP 全量映射](references/mcp-commands.md)
@@ -315,7 +315,7 @@ python <skill>/scripts/ve.py matting query --task-id <id> --wait
 
 ## 已知限制
 
-- `video-generate` 暂无对应 MCP 包，不提供命令；图片/视频抠像走 `matting` 组。
+- 视频生成（全能视频生成、图生视频、文生视频、视频风格重绘）请使用 `visionengine-video-generate` 技能；图片/视频抠像走 `matting` 组。
 - `video recognize` 的 MCP 没有 cancel 工具；`video recognize cancel` 会明确报错。
 - VECSKILL 渲染不支持 `image-sequence`。
 - VECONLINE 的技能动态装载 API 在当前版本可能不稳定；本技能只依赖启动时已发现的

@@ -1,17 +1,19 @@
 ---
 name: visionengine-video-generate
-description: "调用全能视频生成（主力版 / 专业版 / 专业优速版）：文生视频、首尾帧图生视频、多参考生视频、视频编辑与视频延长，单次最长 45 秒（主力版 4–30 秒）。主力版便宜适合 B-roll/常用视频/动画作为主力；专业版/专业优速版能力更强适合 3D 人物转场、卡点等复杂镜头，专业优速版支持 4K/HDR。当用户要求生成视频、做长镜头/多参考/音频驱动视频、按参考视频改画面或续写视频，或需要白模预演后的正式成片时使用。提示词优化用 visionengine-video-generate-pe，白模预演用 visionengine-video-generate-clay-render。不适用于 Wan 2.6 普通图生/文生视频（用 visionengine 技能的 video 命令）或纯图片生成/编辑。"
+description: "VisionEngine 视频生成统一入口：全能视频生成（主力版 / 专业版 / 专业优速版，支持文生、首尾帧、多参考、编辑、延长，最长 45 秒）与普通视频生成（img2video 图生视频、text2video 文生视频、style-transfer 视频风格重绘）。当用户要求生成视频、做长镜头/多参考/音频驱动视频、按参考视频改画面或续写视频、图生视频、文生视频、视频风格重绘，或需要白模预演后的正式成片时使用。主力版便宜适合 B-roll/常用视频/动画；专业版/专业优速版适合 3D 人物转场、卡点等复杂镜头，专业优速版支持 4K/HDR。提示词优化用 visionengine-video-generate-pe，白模预演用 visionengine-video-generate-clay-render。不适用于视频理解（用 visionengine 技能的 video recognize）或纯图片生成/编辑。"
 license: "MIT"
-compatibility: "Python 3.9+（仅标准库，零第三方依赖）；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）；服务地址默认 https://api.visionengine-tech.com/api/v1/video-generate，可用 VEC_AI_VIDEO_GENERATE_URL 覆盖"
+compatibility: "Python 3.9+；全能视频生成零第三方依赖（仅标准库）；普通视频生成（img2video / text2video / style-transfer）通过平台 MCP 调用，需要 Node.js 18+ 与 npx，或 PATH 上已有的 ve-* MCP 命令；需要 VisionEngine API Key（环境变量 VEC_AI_API_KEY）；全能服务地址默认 https://api.visionengine-tech.com/api/v1/video-generate，可用 VEC_AI_VIDEO_GENERATE_URL 覆盖"
 metadata:
   author: "VisionEngine 视擎科技"
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: "https://www.visionengine-tech.com"
 ---
 
-# VisionEngine 全能视频生成
+# VisionEngine 视频生成
 
-通过零依赖 CLI 调用全能视频生成：三档模型（`main` 主力版 / `pro` 专业版 / `pro_fast` 专业优速版），按用量计费、先预扣后结算。
+通过 CLI 统一提供视频生成能力：
+- **全能视频生成**（零依赖直连 `/api/v1/video-generate`）：三档模型（`main` 主力版 / `pro` 专业版 / `pro_fast` 专业优速版），按用量计费、先预扣后结算；
+- **普通视频生成**（平台 MCP）：`img2video` 图生视频、`text2video` 文生视频、`style-transfer` 视频风格重绘，调用方式与 `visionengine` 主技能原先一致。
 
 ```bash
 python <skill>/scripts/ve_video_generate.py <command> [options]
@@ -36,7 +38,8 @@ python <skill>/scripts/ve_video_generate.py <command> [options]
 - `VEC_AI_API_URL`：后端基地址，用于本地文件上传 `/save` 与 `/shared`，默认 `https://api.visionengine-tech.com`
 - `VE_WORKSPACE_ID`：`FILE_MODE=remote`（默认）上传本地文件时必需；平台云端会自动注入
 - `VEC_AI_FILE_MODE`：`remote`（上传 `/save`）或 `local`（映射到 `/shared`）
-- `VEC_AI_VIDEO_GENERATE_OUTPUT_DIR`：下载目录，默认 `ve-output`
+- `VEC_AI_VIDEO_GENERATE_OUTPUT_DIR`：全能视频生成下载目录，默认 `ve-output`
+- `VEC_AI_OUTPUT_DIR`：普通视频生成产物目录（默认 `ve-output`，`--out` 可覆盖）
 
 先自检：
 
@@ -92,6 +95,22 @@ python <skill>/scripts/ve_video_generate.py wait --task-id <task_id>
 - `--input-video-duration-hint <秒>`：已知参考视频总时长时收紧预扣（结算仍按实际）
 - `--prompt-file <path>`：长提示词从文件读取（主力版上限 10,000 字，专业版 25,000 字）
 - `--payload-json '<json>'`：直接传完整请求体（不做本地文件上传）
+
+## 普通视频生成（MCP）
+
+除全能视频生成外，本技能还提供三个普通视频生成命令；它们通过平台 MCP 包调用（`@visionengine/img2video`、`@visionengine/text2video`、`@visionengine/video-style-transfer`），与 `visionengine` 主技能原先的调用方式一致：
+
+```bash
+python <skill>/scripts/ve_video_generate.py img2video submit --image first.png --prompt "镜头推进" --duration 5 --resolution 720P
+python <skill>/scripts/ve_video_generate.py img2video query --task-id <id> --wait
+python <skill>/scripts/ve_video_generate.py text2video submit --prompt "海边日落，电影感"
+python <skill>/scripts/ve_video_generate.py style-transfer submit --video clip.mp4 --style 3 --fps 20
+```
+
+- 普通视频生成使用 `img2video|text2video|style-transfer submit|query`；`query` 默认只查一次并下载产物，加 `--wait` 轮询到终态，支持 `--no-download` 与 `--out`。
+- 全能视频生成使用顶层 `estimate/submit/query/wait`，两者不要混淆。
+- 参数、限制、本地文件处理与 MCP 环境契约（`VEC_AI_OUTPUT_DIR`、`VEC_AI_FILE_MODE`、`VE_WORKSPACE_ID`、`VE_MCP_BIN_*`）见 [references/standard-video.md](references/standard-video.md)。
+- 首次使用普通视频生成时，若 PATH 上没有 `ve-*` 命令，会由 `npx -y @visionengine/<pkg>@latest` 启动 MCP，可能比全能命令慢。
 
 ## 写提示词
 

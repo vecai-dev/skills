@@ -2,6 +2,14 @@
 
 本文件记录 visionengine 技能包的用户可见变更。版本号遵循语义化版本（`major.minor.patch`）。
 
+## 3.0.0 — 2026-12-29
+
+视频生成能力整体迁移至 `visionengine-video-generate` 技能包：
+
+- 移除 `video img2video`、`video text2video`、`video style-transfer` 命令及其 MCP 映射/文档；
+- 图生视频、文生视频、视频风格重绘改由 `visionengine-video-generate` 的 `img2video`、`text2video`、`style-transfer` 子命令提供，仍通过原有 MCP 包调用；
+- `video` 组仅保留 `video recognize`（视频理解）；视频生成参数文档迁移为 `visionengine-video-generate/references/standard-video.md`。
+
 ## 2.10.0 — 2026-12-28
 
 新增 `image layers`（参考图图层分离，新 MCP `@visionengine/image-layers`）：

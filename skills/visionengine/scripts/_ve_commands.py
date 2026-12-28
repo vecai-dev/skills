@@ -693,79 +693,35 @@ def cmd_video(args):
     api_key = _key()
     kind = args.action
     op = args.op
-    key = {
-        "img2video": "img2video",
-        "text2video": "text2video",
-        "style-transfer": "video-style-transfer",
-        "recognize": "video-recognize",
-    }[kind]
+    key = {"recognize": "video-recognize"}[kind]
 
     if op == "cancel":
         raise VeError("视频 MCP 暂未提供取消工具。", code="MCP_TOOL_MISSING")
 
     if op == "submit":
-        if kind == "img2video":
-            payload = {
-                "imagePath": prepare_media_input(args.image, ctx, "image"),
-                **({"prompt": args.prompt} if args.prompt else {}),
-                **({"negativePrompt": args.negative_prompt} if args.negative_prompt else {}),
-                **({"audioPath": prepare_media_input(args.audio_input, ctx, "audio")} if args.audio_input else {}),
-                **({"duration": args.duration} if args.duration is not None else {}),
-                **({"resolution": args.resolution} if args.resolution else {}),
-                "audio": args.audio,
-                **({"shotType": args.shot_type} if args.shot_type else {}),
-                "promptExtend": args.prompt_extend,
-                "watermark": args.watermark,
-                **({"seed": args.seed} if args.seed is not None else {}),
-                **({"modelId": args.model} if getattr(args, "model", None) else {}),
-            }
-        elif kind == "text2video":
-            payload = {
-                "prompt": args.prompt,
-                **({"negativePrompt": args.negative_prompt} if args.negative_prompt else {}),
-                **({"audioPath": prepare_media_input(args.audio_input, ctx, "audio")} if args.audio_input else {}),
-                **({"size": args.size} if args.size else {}),
-                **({"duration": args.duration} if args.duration is not None else {}),
-                **({"shotType": args.shot_type} if args.shot_type else {}),
-                "promptExtend": args.prompt_extend,
-                "watermark": args.watermark,
-                **({"seed": args.seed} if args.seed is not None else {}),
-                **({"modelId": args.model} if getattr(args, "model", None) else {}),
-            }
-        elif kind == "style-transfer":
-            payload = {
-                "videoPath": prepare_media_input(args.video, ctx, "video"),
-                **({"style": args.style} if args.style is not None else {}),
-                **({"videoFps": args.fps} if args.fps is not None else {}),
-                **({"minLen": args.min_len} if args.min_len is not None else {}),
-                "animateEmotion": args.animate_emotion,
-                "useSR": args.use_sr,
-                **({"modelId": args.model} if getattr(args, "model", None) else {}),
-            }
-        else:  # recognize
-            analysis_range = None
-            if args.start_sec is not None or args.end_sec is not None:
-                analysis_range = {"type": "time"}
-                if args.start_sec is not None:
-                    analysis_range["startSec"] = args.start_sec
-                if args.end_sec is not None:
-                    analysis_range["endSec"] = args.end_sec
-            payload = {
-                "video": prepare_media_input(args.video, ctx, "video"),
-                "taskType": args.task_type,
-                **({"promptMode": args.prompt_mode} if args.prompt_mode else {}),
-                **({"userPrompt": args.prompt} if args.prompt else {}),
-                **({"analysisRange": analysis_range} if analysis_range else {}),
-                "responseFormat": "json_object",
-                "stream": False,
-                **({"modelId": args.model} if getattr(args, "model", None) else {}),
-            }
+        analysis_range = None
+        if args.start_sec is not None or args.end_sec is not None:
+            analysis_range = {"type": "time"}
+            if args.start_sec is not None:
+                analysis_range["startSec"] = args.start_sec
+            if args.end_sec is not None:
+                analysis_range["endSec"] = args.end_sec
+        payload = {
+            "video": prepare_media_input(args.video, ctx, "video"),
+            "taskType": args.task_type,
+            **({"promptMode": args.prompt_mode} if args.prompt_mode else {}),
+            **({"userPrompt": args.prompt} if args.prompt else {}),
+            **({"analysisRange": analysis_range} if analysis_range else {}),
+            "responseFormat": "json_object",
+            "stream": False,
+            **({"modelId": args.model} if getattr(args, "model", None) else {}),
+        }
 
         parsed, _ = call(key, "submit", payload, ctx, api_key, timeout=TIMEOUTS["video-submit"])
         task_id = _task_id(parsed)
-        if kind == "recognize" and not getattr(args, "no_wait", False):
+        if not getattr(args, "no_wait", False):
             parsed = _poll_video(key, task_id, ctx, api_key, args)
-        emit(_video_result(parsed, task_id, kind))
+        emit(_video_result(parsed, task_id))
         return
 
     task_id = getattr(args, "task_id", None)
@@ -774,7 +730,7 @@ def cmd_video(args):
     if op in ("query", "result"):
         if op == "query" and getattr(args, "wait", False):
             parsed = _poll_video(key, task_id, ctx, api_key, args)
-        elif kind == "recognize":
+        else:
             parsed, _ = call(
                 key,
                 "query",
@@ -784,22 +740,7 @@ def cmd_video(args):
                 timeout=TIMEOUTS["video-query"],
                 raise_on_failure=False,
             )
-        else:
-            download = getattr(args, "download", True)
-            output_path = ctx.output_dir / f"{kind}-{task_id[:8]}.mp4"
-            parsed, _ = call(
-                key,
-                "query",
-                {
-                    "taskId": task_id,
-                    **({"downloadResult": download, "outputPath": str(output_path)} if download else {}),
-                },
-                ctx,
-                api_key,
-                timeout=TIMEOUTS["video-query"],
-                raise_on_failure=False,
-            )
-        emit(_video_result(parsed, task_id, kind))
+        emit(_video_result(parsed, task_id))
         return
 
     raise VeError(f"未知的 video 操作：{op}", code="UNKNOWN_ACTION")
@@ -826,14 +767,14 @@ def _poll_video(key, task_id, ctx, api_key, args):
         if time.time() >= deadline:
             raise VeError(
                 f"轮询超时（{getattr(args, 'timeout', None) or 600}s）。任务仍在运行，"
-                f"可稍后用 `video {args.action} query --task-id {task_id}` 继续查询。",
+                f"可稍后用 `video recognize query --task-id {task_id}` 继续查询。",
                 code="POLL_TIMEOUT",
                 payload=last,
             )
         time.sleep(interval)
 
 
-def _video_result(parsed, task_id, kind):
+def _video_result(parsed, task_id):
     parsed = parsed or {}
     status = pick(parsed, "taskStatus", "task_status", "status")
     local = pick(
@@ -853,7 +794,7 @@ def _video_result(parsed, task_id, kind):
         "result": pick(parsed, "result"),
         "usage": pick(parsed, "usage"),
         "error": sanitize_text(pick(parsed, "error", "message")),
-        "raw": parsed if kind == "recognize" and not local else None,
+        "raw": parsed if not local else None,
     }
 
 

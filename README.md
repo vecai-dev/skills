@@ -52,7 +52,7 @@ export VEC_AI_API_KEY=<get yours at https://www.visionengine-tech.com/keys>
 
 ### /visionengine
 
-A zero-dependency Python CLI (standard library only) covering image generation / editing / recognition / prompt reverse, image/video matting, image-to-editable-SVG vectorisation, text-to-speech and voice cloning, subtitle generation and forced alignment, image-to-video / text-to-video / style transfer / video understanding, digital-human lip sync, the public asset library (fonts / stock images / stock videos / 3D models / sound effects / background music / Remotion templates), Remotion workspace file management and remote rendering, and LLM copywriting.
+A zero-dependency Python CLI (standard library only) covering image generation / editing / recognition / prompt reverse, image/video matting, image-to-editable-SVG vectorisation, text-to-speech and voice cloning, subtitle generation and forced alignment, video understanding, digital-human lip sync, the public asset library (fonts / stock images / stock videos / 3D models / sound effects / background music / Remotion templates), Remotion workspace file management and remote rendering, and LLM copywriting.
 
 Example prompts:
 
@@ -95,7 +95,7 @@ See [skills/visionengine-blender/SKILL.md](skills/visionengine-blender/SKILL.md)
 
 ### /visionengine-video-generate
 
-Call 全能视频生成, the all-in-one reference video model, through a zero-dependency Python CLI: text-to-video, first/last-frame, multi-reference (up to 50 images / 10 videos / 10 audios), video edit and extend, up to 45 seconds per task. Commands cover `doctor`, `capabilities`, no-charge `estimate`, `submit`, `query`/`wait` and download. Precharge is an upper bound (`duration=-1` holds 45 seconds, any reference video holds up to 45 input seconds); successful tasks settle against actual usage and failures refund in full. Pairs with `visionengine-video-generate-pe` (prompt optimization) and `visionengine-video-generate-clay-render` (previz).
+Unified video generation entry point: 全能视频生成 (main / pro / pro_fast tiers) through a zero-dependency Python CLI for text-to-video, first/last-frame, multi-reference (up to 50 images / 10 videos / 10 audios), video edit and extend, up to 45 seconds per task, plus standard video generation via MCP: `img2video` (image-to-video), `text2video` (text-to-video) and `style-transfer` (video style transfer). Commands cover `doctor`, `capabilities`, no-charge `estimate`, `submit`, `query`/`wait`, download, and the three MCP-backed video types. Precharge is an upper bound (`duration=-1` holds 45 seconds, any reference video holds up to 45 input seconds); successful tasks settle against actual usage and failures refund in full. Pairs with `visionengine-video-generate-pe` (prompt optimization) and `visionengine-video-generate-clay-render` (previz).
 
 Example prompts:
 

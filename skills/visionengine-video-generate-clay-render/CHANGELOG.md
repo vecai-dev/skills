@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- 同步 `scripts/ve_video_generate.py` 及其 MCP 依赖模块（新增 `img2video` / `text2video` / `style-transfer` 子命令）。
+
 ## 0.1.0
 
 - 首个版本：白模预演工作流。

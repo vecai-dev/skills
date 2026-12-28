@@ -51,7 +51,7 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 
 ### /visionengine
 
-零依赖 Python CLI（仅标准库），覆盖图片生成/编辑/识别/反推、图片/视频 AI 抠像、图片转可编辑 SVG（矢量化）、语音合成与音色克隆、字幕生成与打轴、图生视频/文生视频/风格重绘/视频理解、数字人对口型、公共资源库检索与下载（字体/图片/视频/3D 模型/音效/背景音乐/Remotion 模板）、Remotion 工作区文件管理与远端渲染、LLM 文案生成。
+零依赖 Python CLI（仅标准库），覆盖图片生成/编辑/识别/反推、图片/视频 AI 抠像、图片转可编辑 SVG（矢量化）、语音合成与音色克隆、字幕生成与打轴、视频理解、数字人对口型、公共资源库检索与下载（字体/图片/视频/3D 模型/音效/背景音乐/Remotion 模板）、Remotion 工作区文件管理与远端渲染、LLM 文案生成。
 
 示例提示词：
 
@@ -94,7 +94,7 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 
 ### /visionengine-video-generate
 
-通过零依赖 Python CLI 调用 全能视频生成 全能参考视频模型：文生、首尾帧、多参考（最多 50 图 / 10 视频 / 10 音频）、视频编辑与延长，单次最长 45 秒。支持 `doctor`、`capabilities`、`estimate` 试算、`submit`、`query`/`wait` 与下载；预扣按上限冻结（`duration=-1` 按 45 秒、带参考视频再按 45 秒输入），成功后按实际用量多退少补，失败自动退款。与同仓库的 `visionengine-video-generate-pe`（提示词优化）和 `visionengine-video-generate-clay-render`（白模预演）配合使用。
+视频生成统一入口：全能视频生成（主力版 / 专业版 / 专业优速版）通过零依赖 Python CLI 支持文生、首尾帧、多参考（最多 50 图 / 10 视频 / 10 音频）、视频编辑与延长，单次最长 45 秒；同时通过平台 MCP 提供普通视频生成 `img2video`（图生视频）、`text2video`（文生视频）、`style-transfer`（视频风格重绘）。支持 `doctor`、`capabilities`、`estimate` 试算、`submit`、`query`/`wait` 与下载；全能视频生成预扣按上限冻结（`duration=-1` 按 45 秒、带参考视频再按 45 秒输入），成功后按实际用量多退少补，失败自动退款。与同仓库的 `visionengine-video-generate-pe`（提示词优化）和 `visionengine-video-generate-clay-render`（白模预演）配合使用。
 
 示例提示词：
 

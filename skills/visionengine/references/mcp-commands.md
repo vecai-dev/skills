@@ -14,9 +14,6 @@
 | `audio-tts` | `@visionengine/audio-tts` | `ve-audio-tts` | `tts` `list-voices` |
 | `audio-generate` | `@visionengine/audio-generate` | `ve-audio-generate` | `audio_generate` `audio_separate` `audio_dub` |
 | `subtitle-generate` | `@visionengine/subtitle-generate` | `ve-subtitle-generate` | `subtitle_generate` `subtitle_align` |
-| `video-style-transfer` | `@visionengine/video-style-transfer` | `ve-video-style-transfer` | `submit` `query` |
-| `img2video` | `@visionengine/img2video` | `ve-img2video` | `submit` `query` |
-| `text2video` | `@visionengine/text2video` | `ve-text2video` | `submit` `query` |
 | `video-matting` | `@visionengine/video-matting` | `ve-video-matting` | `submit` `query` |
 | `image-to-svg` | `@visionengine/image-to-svg` | `ve-image-to-svg` | `generate` |
 | `video-recognize` | `@visionengine/video-recognize` | `ve-video-recognize` | `submit` `query` |
@@ -49,15 +46,9 @@
 | `audio dub` | audio-generate | `audio_dub` | `video` `targetLanguage` `customSubtitle` `dialogueEnhancement` `glossaries` `include` `outputFormat` `sampleRate` `modelId` `outputDir` |
 | `subtitle generate` | subtitle-generate | `subtitle_generate` | `audioPath` `language` `wordsPerLine` `maxLines` `useItn` `captionType` `usePunc` `useDdc` `withSpeakerInfo` |
 | `subtitle align` | subtitle-generate | `subtitle_align` | `audioPath` `subtitleText` `captionType` `staPuncMode` |
-| `video img2video submit` | img2video | `submit` | `imagePath` `prompt` `negativePrompt` `audioPath` `duration` `resolution` `audio` `shotType` `promptExtend` `watermark` `seed` |
-| `video img2video query` | img2video | `query` | `taskId` `downloadResult` `outputPath` |
-| `video text2video submit` | text2video | `submit` | `prompt` `negativePrompt` `audioPath` `size` `duration` `shotType` `promptExtend` `watermark` `seed` |
-| `video text2video query` | text2video | `query` | `taskId` `downloadResult` `outputPath` |
 | `matting submit` | video-matting | `submit` | `imagePath` 或 `videoPath` `alphaFormat` `preview` `durationSeconds` `model` |
 | `matting query` | video-matting | `query` | `taskId` `downloadResult` `outputPath` |
 | `svg generate` | image-to-svg | `generate` | `imagePath` `temperature` `maxNewTokens` `model` `outputPath` |
-| `video style-transfer submit` | video-style-transfer | `submit` | `videoPath` `style` `videoFps` `minLen` `animateEmotion` `useSR` |
-| `video style-transfer query` | video-style-transfer | `query` | `taskId` `downloadResult` `outputPath` |
 | `video recognize submit` | video-recognize | `submit` | `video` `taskType` `promptMode` `userPrompt` `analysisRange` `responseFormat` `stream` |
 | `video recognize query/result` | video-recognize | `query` | `taskId` |
 | `dh clone submit` | digital-human | `clone_submit` | `videoPath` `name` |

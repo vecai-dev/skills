@@ -1,8 +1,8 @@
 # VisionEngine 技能包（visionengine）
 
 VisionEngine（视擎科技）平台能力的命令行技能包：零依赖 Python CLI + 平台 MCP（stdio）。
-覆盖图片、语音、字幕、视频、图片/视频抠像、数字人、公共资源库（字体/图片/视频/3D/音效/背景音乐/模板）、Remotion 工作区与云端渲染，
-供 Claude Code / 任意 agent 调用。
+覆盖图片、语音、字幕、视频理解、图片/视频抠像、数字人、公共资源库（字体/图片/视频/3D/音效/背景音乐/模板）、Remotion 工作区与云端渲染，
+供 Claude Code / 任意 agent 调用。视频生成能力已迁移至 `visionengine-video-generate` 技能。
 
 ## 安装
 
@@ -59,7 +59,7 @@ python <skill>/scripts/ve.py resources search --kind template --query 模板
 | `image` | `generate` `edit` `edit-advanced` `layers` `generate-from-images` `recognize` `prompt-reverse` | 图片生成/编辑/图层分离/识别/反推 |
 | `audio` | `tts` `voices` | 语音合成 / 音色目录 |
 | `subtitle` | `generate` `align` | 字幕生成 / 强制对齐 |
-| `video` | `img2video` `text2video` `style-transfer` `recognize` × `submit`/`query` | 视频生成与理解 |
+| `video` | `recognize` × `submit`/`query`/`result` | 视频理解 |
 | `matting` | `submit` / `query` | 图片/视频 AI 抠像（无损 alpha） |
 | `dh` | `clone` / `voice` / `lipsync` × `submit`/`query` | 音色克隆 / 克隆音色合成 / 对口型 |
 | `files` | `workspaces` `quota` `create` `get` `rename` `install` `upload-project` `list` `read` `upload` `save` `download` `delete` | Remotion 工作区文件（VECONLINE/本地） |
@@ -103,7 +103,7 @@ visionengine/
 ## 文档
 
 - `SKILL.md` —— 触发说明、命令地图、核心工作流
-- `references/image.md`、`audio-subtitle.md`、`video.md`、`matting.md`、`digital-human.md`、
+- `references/image.md`、`audio-subtitle.md`、`video-recognize.md`、`matting.md`、`digital-human.md`、
   `files-render.md`、`troubleshooting.md`、`mcp-commands.md`、`resources.md`
 
 ## 许可

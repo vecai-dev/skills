@@ -108,7 +108,7 @@ def build_parser():
     ctx = _context_options()
     parser = argparse.ArgumentParser(
         prog="ve",
-        description="VisionEngine CLI —— 图片/语音/字幕/视频/数字人/Remotion 渲染（MCP）",
+        description="VisionEngine CLI —— 图片/语音/字幕/视频理解/数字人/Remotion 渲染（MCP）",
         parents=[common],
     )
     groups = parser.add_subparsers(dest="group", required=True, metavar="<组>")
@@ -292,46 +292,8 @@ def build_parser():
     _add_wait(p, default_off=False)
 
     # ---- video --------------------------------------------------
-    video = groups.add_parser("video", parents=[common], help="图生视频/文生视频/风格重绘/视频理解")
+    video = groups.add_parser("video", parents=[common], help="视频理解")
     video_sub = video.add_subparsers(dest="action", required=True, metavar="<能力>")
-
-    p = _video_ops(video_sub, "img2video", "图片生成视频")
-    submit = p._ve_submit
-    submit.add_argument("--image", required=True)
-    submit.add_argument("--prompt")
-    submit.add_argument("--negative-prompt", dest="negative_prompt")
-    submit.add_argument("--audio-input", dest="audio_input")
-    submit.add_argument("--duration", type=int)
-    submit.add_argument("--resolution", choices=["720P", "1080P"])
-    submit.add_argument("--audio", action="store_true")
-    submit.add_argument("--shot-type", dest="shot_type", choices=["single", "multi"])
-    submit.add_argument("--no-prompt-extend", dest="prompt_extend", action="store_false")
-    submit.add_argument("--watermark", action="store_true")
-    submit.add_argument("--seed", type=int)
-    submit.add_argument("--model")
-
-    p = _video_ops(video_sub, "text2video", "文本生成视频")
-    submit = p._ve_submit
-    submit.add_argument("--prompt", required=True)
-    submit.add_argument("--negative-prompt", dest="negative_prompt")
-    submit.add_argument("--audio-input", dest="audio_input")
-    submit.add_argument("--size")
-    submit.add_argument("--duration", type=int)
-    submit.add_argument("--shot-type", dest="shot_type", choices=["single", "multi"])
-    submit.add_argument("--no-prompt-extend", dest="prompt_extend", action="store_false")
-    submit.add_argument("--watermark", action="store_true")
-    submit.add_argument("--seed", type=int)
-    submit.add_argument("--model")
-
-    p = _video_ops(video_sub, "style-transfer", "视频风格重绘")
-    submit = p._ve_submit
-    submit.add_argument("--video", required=True)
-    submit.add_argument("--style", type=int, choices=range(0, 8), metavar="{0-7}")
-    submit.add_argument("--fps", type=int)
-    submit.add_argument("--min-len", dest="min_len", type=int, choices=[540, 720])
-    submit.add_argument("--no-animate-emotion", dest="animate_emotion", action="store_false")
-    submit.add_argument("--use-sr", dest="use_sr", action="store_true")
-    submit.add_argument("--model")
 
     p = _video_ops(video_sub, "recognize", "视频理解", recognize=True)
     submit = p._ve_submit

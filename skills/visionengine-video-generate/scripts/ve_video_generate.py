@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""VisionEngine 全能视频生成 CLI（零第三方依赖，Python 3.9+）。
+"""VisionEngine 视频生成 CLI（Python 3.9+）。
 
-覆盖全能视频生成（主力版 / 专业版 / 专业优速版）的能力查询、试算、提交、查询/等待与下载。
-服务端密钥与上游地址只在 ve-backend，本脚本只携带 VEC_AI_API_KEY 调用平台接口。
+覆盖：
+- 全能视频生成（主力版 / 专业版 / 专业优速版）：直连平台 `/api/v1/video-generate`，零第三方依赖；
+- 普通视频生成（img2video / text2video / style-transfer）：通过平台 MCP 包（stdio JSON-RPC）调用，
+  与 `visionengine` 主技能原先的调用方式保持一致。
+服务端密钥与上游地址只在 ve-backend，本脚本只携带 VEC_AI_API_KEY。
 """
 import argparse
 import json
@@ -13,6 +16,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+
+from _mcp_client import close_all
+from _mcp_video import run_mcp_video
+from _ve_util import VeError, sanitize_text
 
 DEFAULT_API_BASE = "https://api.visionengine-tech.com"
 DEFAULT_OUTPUT_DIR = "ve-output"
@@ -395,8 +402,102 @@ def cmd_download(args):
     return {"downloaded": True, "local_path": dest}
 
 
+def _legacy_option_parents():
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument(
+        "--timeout", type=float, default=argparse.SUPPRESS, help="单次 MCP 调用超时秒数"
+    )
+    ctx = argparse.ArgumentParser(add_help=False)
+    ctx.add_argument(
+        "--usage-type",
+        dest="usage_type",
+        choices=["auto", "veconline", "skills", "standalone"],
+        default="auto",
+        help="运行环境；默认自动识别",
+    )
+    ctx.add_argument("--system", choices=["veconline", "skills"], help="覆盖 system")
+    ctx.add_argument("--workspace-id", dest="workspace_id", help="VECONLINE 工作区 ID（conv-<uuid>）")
+    ctx.add_argument(
+        "--artifact-identifier",
+        dest="artifact_identifier",
+        help="VECSKILL 当前技能标识符（默认取技能包目录名）",
+    )
+    ctx.add_argument(
+        "--round-timestamp",
+        dest="round_timestamp",
+        type=int,
+        help="VECSKILL 本轮 10 位 Unix 秒（用户消息末尾 Timestamp: 后的数字）",
+    )
+    ctx.add_argument("--workspace-root", dest="workspace_root", help="覆盖工作区根目录")
+    return [common, ctx]
+
+
+def _legacy_leaf(subparsers, name, help_text=None):
+    return subparsers.add_parser(
+        name,
+        parents=_legacy_option_parents(),
+        help=help_text or name,
+    )
+
+
+def _add_legacy_ops(subparsers, kind, help_text):
+    parser = _legacy_leaf(subparsers, kind, help_text)
+    ops = parser.add_subparsers(dest="op", required=True, metavar="<操作>")
+    submit = _legacy_leaf(ops, "submit", "提交任务")
+    query = _legacy_leaf(ops, "query", "查询任务")
+    query.add_argument("--task-id", dest="task_id", required=True)
+    query.add_argument("--wait", action="store_true", help="轮询到终态（默认只查一次）")
+    query.add_argument("--interval", type=float, default=15.0, help="轮询间隔秒数（默认 15）")
+    query.add_argument("--wait-timeout", dest="wait_timeout", type=float, default=None,
+                       help="轮询总预算秒数（默认 600）")
+    query.add_argument("--download", dest="download", action="store_true", default=True)
+    query.add_argument("--no-download", dest="download", action="store_false")
+    query.add_argument("--out", "-o", help="产物落盘目录（默认 VEC_AI_OUTPUT_DIR 或 ./ve-output）")
+    handler = lambda args, k=kind: run_mcp_video(args, k)
+    submit.set_defaults(func=handler)
+    query.set_defaults(func=handler)
+    return submit
+
+
+def _add_mcp_video_commands(sub):
+    submit = _add_legacy_ops(sub, "img2video", "图生视频（MCP）")
+    submit.add_argument("--image", required=True)
+    submit.add_argument("--prompt")
+    submit.add_argument("--negative-prompt", dest="negative_prompt")
+    submit.add_argument("--audio-input", dest="audio_input")
+    submit.add_argument("--duration", type=int)
+    submit.add_argument("--resolution", choices=["720P", "1080P"])
+    submit.add_argument("--audio", action="store_true")
+    submit.add_argument("--shot-type", dest="shot_type", choices=["single", "multi"])
+    submit.add_argument("--no-prompt-extend", dest="prompt_extend", action="store_false")
+    submit.add_argument("--watermark", action="store_true")
+    submit.add_argument("--seed", type=int)
+    submit.add_argument("--model")
+
+    submit = _add_legacy_ops(sub, "text2video", "文生视频（MCP）")
+    submit.add_argument("--prompt", required=True)
+    submit.add_argument("--negative-prompt", dest="negative_prompt")
+    submit.add_argument("--audio-input", dest="audio_input")
+    submit.add_argument("--size")
+    submit.add_argument("--duration", type=int)
+    submit.add_argument("--shot-type", dest="shot_type", choices=["single", "multi"])
+    submit.add_argument("--no-prompt-extend", dest="prompt_extend", action="store_false")
+    submit.add_argument("--watermark", action="store_true")
+    submit.add_argument("--seed", type=int)
+    submit.add_argument("--model")
+
+    submit = _add_legacy_ops(sub, "style-transfer", "视频风格重绘（MCP）")
+    submit.add_argument("--video", required=True)
+    submit.add_argument("--style", type=int, choices=range(0, 8), metavar="{0-7}")
+    submit.add_argument("--fps", type=int)
+    submit.add_argument("--min-len", dest="min_len", type=int, choices=[540, 720])
+    submit.add_argument("--no-animate-emotion", dest="animate_emotion", action="store_false")
+    submit.add_argument("--use-sr", dest="use_sr", action="store_true")
+    submit.add_argument("--model")
+
+
 def build_parser():
-    parser = argparse.ArgumentParser(description="VisionEngine 全能视频生成 CLI")
+    parser = argparse.ArgumentParser(description="VisionEngine 视频生成 CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("doctor", help="检查 Key、服务地址与连通性")
@@ -432,6 +533,8 @@ def build_parser():
     p.add_argument("--output")
     p.add_argument("--filename", default="video.mp4")
     p.set_defaults(func=cmd_download)
+
+    _add_mcp_video_commands(sub)
     return parser
 
 
@@ -445,6 +548,14 @@ def main(argv=None):
         if isinstance(result, dict) and result.get("ok") is False:
             ok = False
         return 0 if ok else 1
+    except VeError as exc:
+        print(json.dumps({
+            "ok": False,
+            "error_code": exc.code or "ERROR",
+            "message": sanitize_text(exc.message),
+            "hint": None,
+        }, ensure_ascii=False, indent=2))
+        return 1
     except CliError as exc:
         print(json.dumps({
             "ok": False,
@@ -455,6 +566,8 @@ def main(argv=None):
         return 1
     except KeyboardInterrupt:
         return 130
+    finally:
+        close_all()
 
 
 if __name__ == "__main__":
