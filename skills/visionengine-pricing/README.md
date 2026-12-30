@@ -8,7 +8,8 @@
 - 连通性自检：`doctor`
 
 数据来自 Supabase 公开只读 RPC `get_public_pricing` / `get_billing_catalog`，使用公开 anon key，
-不需要 `VEC_AI_API_KEY`；价格口径为对客积分（1 元 = 100 积分）与人民币折算。
+不需要 `VEC_AI_API_KEY`。价格以对客积分展示；积分是统一计量单位，不同套餐/积分包折算的积分价格不同，
+实际购买价格以 `plans` 返回的套餐与积分包为准。
 
 ```bash
 python scripts/ve_pricing.py doctor

@@ -6,7 +6,8 @@
   - 订阅套餐与积分包（RPC get_billing_catalog）
 
 价格来自 Supabase 公开只读 RPC，使用公开 anon key，不需要 VEC_AI_API_KEY。
-所有数字均为对客积分 / 人民币展示口径，不包含成本价与上浮率。
+所有数字均为平台对客展示口径。积分是统一计量单位，不同套餐/积分包折算的积分价格不同，
+实际购买价格以平台套餐与积分包为准（可用 plans 命令查看）。
 """
 import argparse
 import json
@@ -417,7 +418,6 @@ def build_rates_output(pricing, items):
         "schema_version": pricing.get("schema_version"),
         "generated_at": pricing.get("generated_at"),
         "price_updated_at": pricing.get("price_updated_at"),
-        "credit_rates": pricing.get("credit_rates") or [],
         "card_count": len(cards),
         "services": [
             {
@@ -450,8 +450,10 @@ def cmd_rates(args):
         print("没有匹配的服务。可用 --group voice|avatar|video|image|text|subtitle|other，或 --service / --query 筛选。")
         return 0
     updated = parse_iso(pricing.get("price_updated_at"))
-    print(f"按量计费单价（共 {len(cards)} 项服务；价目更新于 {fmt_ctime(updated) if updated else '-'}）")
-    print("积分口径：1 元 = 100 积分；标「参考价」的为预估价，实际按真实用量结算。")
+    print(
+        f"按量计费单价（共 {len(cards)} 项服务；价目更新于 {fmt_ctime(updated) if updated else '-'}）"
+    )
+    print("积分为平台统一计量单位，实际购买价格以套餐/积分包为准；标「参考价」的为预估价，实际按真实用量结算。")
     grouped = {}
     for card in cards:
         category = (card["first"].get("category") or "other").lower()
