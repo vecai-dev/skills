@@ -21,20 +21,20 @@ cp -r skills/visionengine <项目根>/.claude/skills/visionengine   # 项目级
 # 方式三：作为插件安装（支持整包安装或按分组安装）
 # Claude Code
 /plugin marketplace add vecai-dev/skills
-/plugin install vecai@vecai                 # 全部 7 个技能
+/plugin install vecai@vecai                 # 全部 8 个技能
 /plugin install vecai-media@vecai           # 分组：visionengine、visionengine-bgm、visionengine-blender
 /plugin install vecai-video-generate@vecai        # 分组：visionengine-video-generate、-pe、-clay-render
-/plugin install vecai-system@vecai          # 分组：visionengine-system
+/plugin install vecai-system@vecai          # 分组：visionengine-system、visionengine-pricing
 # 或一步安装（Claude Code 2.1.275+）
 /plugin install vecai --marketplace vecai-dev/skills
 
 # Codex CLI（v0.117+）
 codex plugin marketplace add vecai-dev/skills
-codex plugin add vecai@vecai                # 全部 7 个技能
+codex plugin add vecai@vecai                # 全部 8 个技能
 codex plugin add vecai-media@vecai          # 分组插件，同样支持 vecai-video-generate / vecai-system
 ```
 
-分组插件：`vecai-media`（visionengine、visionengine-bgm、visionengine-blender）、`vecai-video-generate`（visionengine-video-generate、visionengine-video-generate-pe、visionengine-video-generate-clay-render）、`vecai-system`（visionengine-system）；`vecai` 是包含全部 7 个技能的总包。
+分组插件：`vecai-media`（visionengine、visionengine-bgm、visionengine-blender）、`vecai-video-generate`（visionengine-video-generate、visionengine-video-generate-pe、visionengine-video-generate-clay-render）、`vecai-system`（visionengine-system、visionengine-pricing）；`vecai` 是包含全部 8 个技能的总包。
 
 交互式安装会询问装到哪些 agent、装哪些技能；加 `-y` 跳过询问，加 `--copy` 以复制代替符号链接
 （Windows 上符号链接需要开发者模式或管理员权限，推荐用 `--copy`）。
@@ -142,6 +142,19 @@ export VEC_AI_API_KEY=<在 https://www.visionengine-tech.com/keys 获取的密�
 
 详见 [skills/visionengine-system/SKILL.md](skills/visionengine-system/SKILL.md)。
 
+### /visionengine-pricing
+
+查询平台公开价目表：按量计费服务的细分单价（含智能体输入 / 输出 / 缓存命中 / 缓存写入分项参考价与高峰时段），以及月付 / 年付套餐与积分包价格。零依赖 Python CLI，数据来自公开只读 RPC，不需要 API Key。
+
+示例提示词：
+
+- Opus 5.6 怎么计费？输入输出分别是多少
+- 生成一张图片 / 一段 10 秒 768P 视频大概要多少积分
+- 现在的套餐和积分包都是什么价格
+- 把平台所有视频生成服务的单价列出来
+
+详见 [skills/visionengine-pricing/SKILL.md](skills/visionengine-pricing/SKILL.md)。
+
 ## 目录结构
 
 ```
@@ -187,10 +200,13 @@ skills/                       # 仓库根（GitHub: vecai-dev/skills）
     ├── SKILL.md / README.md / CHANGELOG.md
     ├── scripts/ve_video_generate.py
     └── references/clay-prompts.md
-└── skills/visionengine-system/              # 平台系统操作（上传技能包到「我的技能」）
-    ├── SKILL.md / CHANGELOG.md
-    ├── scripts/ve_system.py                 # 零依赖 CLI（只用 VEC_AI_API_KEY）
-    └── references/skill-upload.md           # 打包规则、分类写法与错误码
+├── skills/visionengine-system/              # 平台系统操作（上传技能包到「我的技能」）
+│   ├── SKILL.md / CHANGELOG.md
+│   ├── scripts/ve_system.py                 # 零依赖 CLI（只用 VEC_AI_API_KEY）
+│   └── references/skill-upload.md           # 打包规则、分类写法与错误码
+└── skills/visionengine-pricing/             # 平台价目表查询（按量单价 / 套餐 / 积分包）
+    ├── SKILL.md / README.md / CHANGELOG.md
+    └── scripts/ve_pricing.py                # 零依赖 CLI（公开只读 RPC，无需 API Key）
 ```
 
 ## 许可

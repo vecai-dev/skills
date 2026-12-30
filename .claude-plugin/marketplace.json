@@ -1,6 +1,6 @@
 {
   "name": "vecai",
-  "description": "VEC AI 官方技能市场：可整包安装全部 7 个媒体 AI 技能，或按分组（媒体创作 / 全能视频生成 / 平台系统）按需安装。",
+  "description": "VEC AI 官方技能市场：可整包安装全部 8 个媒体 AI 技能，或按分组（媒体创作 / 全能视频生成 / 平台系统）按需安装。",
   "owner": {
     "name": "VEC AI",
     "url": "https://www.visionengine-tech.com"
@@ -10,7 +10,7 @@
       "name": "vecai",
       "displayName": "VEC AI Skills",
       "version": "1.0.0",
-      "description": "VEC AI 媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、全能视频生成、原创 BGM 与技能包上传，共 7 个技能。",
+      "description": "VEC AI 媒体 AI 技能包：图片/视频生成与编辑、抠像、矢量化、语音克隆、字幕、云端 Blender 3D、全能视频生成、原创 BGM 与技能包上传，共 8 个技能。",
       "source": "./",
       "strict": false,
       "author": {
@@ -29,7 +29,8 @@
         "subtitles",
         "blender",
         "bgm",
-        "video-generate"
+        "video-generate",
+        "pricing"
       ],
       "category": "creativity",
       "tags": [
@@ -45,7 +46,8 @@
         "./skills/visionengine-video-generate",
         "./skills/visionengine-video-generate-pe",
         "./skills/visionengine-video-generate-clay-render",
-        "./skills/visionengine-system"
+        "./skills/visionengine-system",
+        "./skills/visionengine-pricing"
       ]
     },
     {
@@ -121,7 +123,7 @@
       "name": "vecai-system",
       "displayName": "VEC AI 平台系统",
       "version": "1.0.0",
-      "description": "VEC AI 平台系统技能：把本地技能包上传/覆盖更新到 VEC AI Skills 的「我的技能」。",
+      "description": "VEC AI 平台系统技能：查询平台公开价目表与细分服务单价（套餐 / 积分包 / 按量计费 / 智能体 token 分项价）；把本地技能包上传/覆盖更新到 VEC AI Skills 的「我的技能」。",
       "source": "./",
       "strict": false,
       "author": {
@@ -134,7 +136,9 @@
       "keywords": [
         "visionengine",
         "skills",
-        "upload"
+        "upload",
+        "pricing",
+        "price"
       ],
       "category": "productivity",
       "tags": [
@@ -143,7 +147,8 @@
         "upload"
       ],
       "skills": [
-        "./skills/visionengine-system"
+        "./skills/visionengine-system",
+        "./skills/visionengine-pricing"
       ]
     }
   ]

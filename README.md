@@ -21,20 +21,20 @@ cp -r skills/visionengine <project>/.claude/skills/visionengine  # project-level
 # Option 3: install as a plugin (all-in-one or grouped plugins)
 # Claude Code
 /plugin marketplace add vecai-dev/skills
-/plugin install vecai@vecai                 # all 7 skills
+/plugin install vecai@vecai                 # all 8 skills
 /plugin install vecai-media@vecai           # group: visionengine, visionengine-bgm, visionengine-blender
 /plugin install vecai-video-generate@vecai        # group: visionengine-video-generate, -pe, -clay-render
-/plugin install vecai-system@vecai          # group: visionengine-system
+/plugin install vecai-system@vecai          # group: visionengine-system, visionengine-pricing
 # or one-step install (Claude Code 2.1.275+)
 /plugin install vecai --marketplace vecai-dev/skills
 
 # Codex CLI (v0.117+)
 codex plugin marketplace add vecai-dev/skills
-codex plugin add vecai@vecai                # all 7 skills
+codex plugin add vecai@vecai                # all 8 skills
 codex plugin add vecai-media@vecai          # grouped plugin; vecai-video-generate / vecai-system also available
 ```
 
-Grouped plugins: `vecai-media` (visionengine, visionengine-bgm, visionengine-blender), `vecai-video-generate` (visionengine-video-generate, visionengine-video-generate-pe, visionengine-video-generate-clay-render), `vecai-system` (visionengine-system); `vecai` bundles all 7 skills.
+Grouped plugins: `vecai-media` (visionengine, visionengine-bgm, visionengine-blender), `vecai-video-generate` (visionengine-video-generate, visionengine-video-generate-pe, visionengine-video-generate-clay-render), `vecai-system` (visionengine-system, visionengine-pricing); `vecai` bundles all 8 skills.
 
 Interactive install asks which agents and which skills to install. Add `-y` to skip the prompts, and
 `--copy` to copy files instead of symlinking (recommended on Windows, where symlinks require
@@ -140,6 +140,19 @@ Example prompts:
 
 See [skills/visionengine-system/SKILL.md](skills/visionengine-system/SKILL.md) for details.
 
+### /visionengine-pricing
+
+Look up the public price list: granular per-service usage rates (including per-token breakdowns for agent models and peak/off-peak windows), plus monthly/annual plans and credit packs. Zero-dependency Python CLI backed by public read-only RPCs; no API key required.
+
+Example prompts:
+
+- How is Opus 5.6 billed? What are the input and output rates?
+- Roughly how many credits does one image / a 10-second 768P video cost?
+- What are the current plan and credit pack prices?
+- List the unit prices of all video generation services
+
+See [skills/visionengine-pricing/SKILL.md](skills/visionengine-pricing/SKILL.md) for details.
+
 ## Repository layout
 
 ```
@@ -185,10 +198,13 @@ skills/                       # repo root (GitHub: vecai-dev/skills)
     ├── SKILL.md / README.md / CHANGELOG.md
     ├── scripts/ve_video_generate.py
     └── references/clay-prompts.md
-└── skills/visionengine-system/              # platform system actions (upload to My Skills)
-    ├── SKILL.md / CHANGELOG.md
-    ├── scripts/ve_system.py                 # zero-dependency CLI (only uses VEC_AI_API_KEY)
-    └── references/skill-upload.md           # package rules, taxonomy and error codes
+├── skills/visionengine-system/              # platform system actions (upload to My Skills)
+│   ├── SKILL.md / CHANGELOG.md
+│   ├── scripts/ve_system.py                 # zero-dependency CLI (only uses VEC_AI_API_KEY)
+│   └── references/skill-upload.md           # package rules, taxonomy and error codes
+└── skills/visionengine-pricing/             # public pricing lookup (usage rates / plans / packs)
+    ├── SKILL.md / README.md / CHANGELOG.md
+    └── scripts/ve_pricing.py                # zero-dependency CLI (public read-only RPC, no API key)
 ```
 
 ## License
